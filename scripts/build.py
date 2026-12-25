@@ -116,7 +116,7 @@ def render_seo_model_page(m, db):
     <strong>Architecture:</strong> {html.escape(m.get('archFamily', m.get('arch', '')))} |
     <strong>Format:</strong> {html.escape(m.get('weightFormat', 'fp16-bf16'))} |
     <strong>Context:</strong> {m.get('contextK')}K |
-    <strong>Intelligence Index:</strong> {intel.get('intelIndex')}/100 |
+    <strong>Intelligence Index:</strong> {(str(intel.get('intelIndex')) + '/100') if intel.get('intelIndex') is not None else 'Unmeasured'} |
     <strong>KV @ 128K q8_0:</strong> {attn.get('kvGiBPer128kQ8') or 'Cloud'} GiB
   </div>
   {f"<h2>Hardware Fit Matrix (128K Context)</h2><table><thead><tr><th>Hardware Rig</th><th>Usable VRAM</th><th>System RAM</th><th>Est. Footprint</th><th>Placement</th></tr></thead><tbody>{rows}</tbody></table>" if rows else "<p>Closed-weight model available via Cloud API.</p>"}
@@ -131,7 +131,7 @@ def render_seo_rig_page(hw, db):
     desc = f"Top open-weight, MoE, and 1.58-bit ternary LLMs ranked for {hw['name']} ({vram_g} GiB VRAM, {hw['ramGiB']} GiB RAM)."
     deep_link = f"../../#rig={hw['id']}&mode=2d"
     rows = ""
-    open_models = sorted([m for m in db["models"] if m["weights"] != "closed" and m.get("totalParamsB")], key=lambda x: x.get("capabilityScore", 0), reverse=True)
+    open_models = sorted([m for m in db["models"] if m["weights"] != "closed" and m.get("totalParamsB")], key=lambda x: -1 if x.get("capabilityScore") is None else x.get("capabilityScore"), reverse=True)
     for m in open_models[:20]:
         bpw = 1.65 if m.get("weightFormat") == "ternary-1.58" else 4.25
         kv_g = (m.get("attention") or {}).get("kvGiBPer128kQ8") or 1.5

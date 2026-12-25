@@ -4,8 +4,8 @@
     "lastUpdated": "2026-12-25",
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
-    "seedVersion": 8,
-    "syncRevision": "2026-12-25T05:35:59Z"
+    "seedVersion": 9,
+    "syncRevision": "2026-12-25T06:36:44Z"
   },
   "activeHardwareId": "rtx-5060-ti-16g",
   "activeEngineId": "llama-server",
@@ -1746,7 +1746,9 @@
         "agentic": 49,
         "math": 61,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -1830,7 +1832,9 @@
         "agentic": 67,
         "math": 80,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.6,
       "apiOutputPerM": 6.4,
@@ -1904,11 +1908,13 @@
         "agentic": 84,
         "math": 79,
         "verified": true,
-        "source": "LIVE: SWE-bench Verified",
+        "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 70.8,
           "syncedAt": "2026-12-25"
-        }
+        },
+        "evidenceTier": "single-benchmark-live",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.6,
       "apiOutputPerM": 3.0,
@@ -1993,7 +1999,9 @@
         "agentic": 62,
         "math": 75,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.1,
       "apiOutputPerM": 0.3,
@@ -2077,7 +2085,9 @@
         "agentic": 69,
         "math": 74,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.12,
       "apiOutputPerM": 0.8,
@@ -2163,11 +2173,13 @@
         "agentic": 86,
         "math": 83,
         "verified": true,
-        "source": "LIVE: SWE-bench Verified",
+        "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 75.6,
           "syncedAt": "2026-12-25"
-        }
+        },
+        "evidenceTier": "single-benchmark-live",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 5.0,
       "apiOutputPerM": 25.0,
@@ -2242,7 +2254,9 @@
         "agentic": 73,
         "math": 82,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.75,
       "apiOutputPerM": 14.0,
@@ -2315,11 +2329,13 @@
         "agentic": 84,
         "math": 80,
         "verified": true,
-        "source": "LIVE: SWE-bench Verified",
+        "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 72.8,
           "syncedAt": "2026-12-25"
-        }
+        },
+        "evidenceTier": "single-benchmark-live",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.6,
       "apiOutputPerM": 1.92,
@@ -2404,11 +2420,13 @@
         "agentic": 86,
         "math": 77,
         "verified": true,
-        "source": "LIVE: SWE-bench Verified",
+        "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 75.8,
           "syncedAt": "2026-12-25"
-        }
+        },
+        "evidenceTier": "single-benchmark-live",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.3,
       "apiOutputPerM": 1.2,
@@ -2493,7 +2511,9 @@
         "agentic": 69,
         "math": 81,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.45,
       "apiOutputPerM": 3.0,
@@ -2578,7 +2598,9 @@
         "agentic": 73,
         "math": 80,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 3,
       "apiOutputPerM": 15,
@@ -2651,7 +2673,9 @@
         "agentic": 67,
         "math": 76,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.0,
       "apiOutputPerM": 0.0,
@@ -2728,7 +2752,9 @@
         "agentic": 75,
         "math": 84,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2.0,
       "apiOutputPerM": 12.0,
@@ -2802,7 +2828,9 @@
         "agentic": 36,
         "math": 44,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.0,
       "apiOutputPerM": 0.0,
@@ -2887,7 +2915,9 @@
         "agentic": 43,
         "math": 51,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.02,
       "apiOutputPerM": 0.1,
@@ -2972,7 +3002,9 @@
         "agentic": 51,
         "math": 60,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.1,
       "apiOutputPerM": 0.5,
@@ -3057,7 +3089,9 @@
         "agentic": 59,
         "math": 67,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.085,
       "apiOutputPerM": 0.125,
@@ -3142,7 +3176,9 @@
         "agentic": 61,
         "math": 75,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.6,
       "apiOutputPerM": 13.0,
@@ -3217,7 +3253,9 @@
         "agentic": 60,
         "math": 70,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.25,
       "apiOutputPerM": 1.5,
@@ -3291,7 +3329,9 @@
         "agentic": 78,
         "math": 86,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2.5,
       "apiOutputPerM": 15.0,
@@ -3364,7 +3404,9 @@
         "agentic": 64,
         "math": 76,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.12,
       "apiOutputPerM": 0.52,
@@ -3449,7 +3491,9 @@
         "agentic": 63,
         "math": 75,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.15,
       "apiOutputPerM": 0.6,
@@ -3534,7 +3578,9 @@
         "agentic": 65,
         "math": 77,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.75,
       "apiOutputPerM": 4.5,
@@ -3607,7 +3653,9 @@
         "agentic": 55,
         "math": 68,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.2,
       "apiOutputPerM": 1.25,
@@ -3680,7 +3728,9 @@
         "agentic": 67,
         "math": 79,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.6,
       "apiOutputPerM": 1.8,
@@ -3766,7 +3816,9 @@
         "agentic": 45,
         "math": 53,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -3853,7 +3905,9 @@
         "agentic": 52,
         "math": 61,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.15,
       "apiOutputPerM": 0.6,
@@ -3939,7 +3993,9 @@
         "agentic": 63,
         "math": 74,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.05,
       "apiOutputPerM": 0.29,
@@ -4025,7 +4081,9 @@
         "agentic": 67,
         "math": 75,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.428,
       "apiOutputPerM": 0.642,
@@ -4099,18 +4157,18 @@
         "estAcceptanceRate": 0.65,
         "speedupFactor": 1.55
       },
-      "capabilityScore": 86,
-      "codingScore": 82,
-      "verifiedIntelligence": true,
+      "capabilityScore": 82,
+      "codingScore": 74,
+      "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 86,
-        "elo": 1451,
-        "reasoning": 83,
-        "coding": 82,
-        "agentic": 89,
-        "math": 95,
-        "verified": true,
-        "source": "LIVE: LiveBench",
+        "intelIndex": 82,
+        "elo": 1433,
+        "reasoning": 82,
+        "coding": 74,
+        "agentic": 75,
+        "math": 83,
+        "verified": false,
+        "source": "Baseline (LiveBench 2026-06 stale; raw kept)",
         "liveBenchmarks": {
           "livebenchGlobal": 66.05,
           "livebenchTable": "table_2026_06_25.csv",
@@ -4119,7 +4177,9 @@
           "livebenchCoding": 57.82,
           "livebenchReasoning": 78.25,
           "livebenchMath": 93.86
-        }
+        },
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.09,
       "apiOutputPerM": 0.18,
@@ -4193,18 +4253,18 @@
         "estAcceptanceRate": 0.65,
         "speedupFactor": 1.55
       },
-      "capabilityScore": 90,
-      "codingScore": 86,
-      "verifiedIntelligence": true,
+      "capabilityScore": 87,
+      "codingScore": 79,
+      "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 90,
-        "elo": 1470,
-        "reasoning": 93,
-        "coding": 86,
-        "agentic": 90,
-        "math": 95,
-        "verified": true,
-        "source": "LIVE: LiveBench",
+        "intelIndex": 87,
+        "elo": 1456,
+        "reasoning": 87,
+        "coding": 79,
+        "agentic": 80,
+        "math": 88,
+        "verified": false,
+        "source": "Baseline (LiveBench 2026-06 stale; raw kept)",
         "liveBenchmarks": {
           "livebenchGlobal": 72.55,
           "livebenchTable": "table_2026_06_25.csv",
@@ -4213,7 +4273,9 @@
           "livebenchCoding": 63.33,
           "livebenchReasoning": 94.67,
           "livebenchMath": 94.9
-        }
+        },
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.89,
       "apiOutputPerM": 1.5069,
@@ -4287,18 +4349,18 @@
         "estAcceptanceRate": 0.0,
         "speedupFactor": 1.0
       },
-      "capabilityScore": 88,
-      "codingScore": 88,
-      "verifiedIntelligence": true,
+      "capabilityScore": 83,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 88,
-        "elo": 1460,
-        "reasoning": 93,
-        "coding": 88,
-        "agentic": 87,
-        "math": 95,
-        "verified": true,
-        "source": "LIVE: LiveBench",
+        "intelIndex": 83,
+        "elo": 1438,
+        "reasoning": 83,
+        "coding": 78,
+        "agentic": 75,
+        "math": 84,
+        "verified": false,
+        "source": "Baseline (LiveBench 2026-06 stale; raw kept)",
         "liveBenchmarks": {
           "livebenchGlobal": 68.76,
           "livebenchTable": "table_2026_06_25.csv",
@@ -4307,7 +4369,9 @@
           "livebenchCoding": 65.97,
           "livebenchReasoning": 95.33,
           "livebenchMath": 93.81
-        }
+        },
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.63,
       "apiOutputPerM": 3.5,
@@ -4382,18 +4446,18 @@
         "estAcceptanceRate": 0.0,
         "speedupFactor": 1.0
       },
-      "capabilityScore": 84,
-      "codingScore": 84,
-      "verifiedIntelligence": true,
+      "capabilityScore": 78,
+      "codingScore": 71,
+      "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 84,
-        "elo": 1442,
-        "reasoning": 82,
-        "coding": 84,
-        "agentic": 87,
-        "math": 92,
-        "verified": true,
-        "source": "LIVE: LiveBench",
+        "intelIndex": 78,
+        "elo": 1415,
+        "reasoning": 76,
+        "coding": 71,
+        "agentic": 68,
+        "math": 77,
+        "verified": false,
+        "source": "Baseline (LiveBench 2026-06 stale; raw kept)",
         "liveBenchmarks": {
           "livebenchGlobal": 64.18,
           "livebenchTable": "table_2026_06_25.csv",
@@ -4402,7 +4466,9 @@
           "livebenchCoding": 61.19,
           "livebenchReasoning": 76.97,
           "livebenchMath": 89.16
-        }
+        },
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.45,
       "apiOutputPerM": 3.2,
@@ -4486,7 +4552,9 @@
         "agentic": 63,
         "math": 75,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.3,
       "apiOutputPerM": 1.5,
@@ -4572,7 +4640,9 @@
         "agentic": 60,
         "math": 70,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -4646,18 +4716,18 @@
         "estAcceptanceRate": 0.65,
         "speedupFactor": 1.55
       },
-      "capabilityScore": 91,
-      "codingScore": 91,
-      "verifiedIntelligence": true,
+      "capabilityScore": 84,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 91,
-        "elo": 1474,
-        "reasoning": 87,
-        "coding": 91,
-        "agentic": 89,
-        "math": 95,
-        "verified": true,
-        "source": "LIVE: LiveBench",
+        "intelIndex": 84,
+        "elo": 1442,
+        "reasoning": 84,
+        "coding": 78,
+        "agentic": 79,
+        "math": 85,
+        "verified": false,
+        "source": "Baseline (LiveBench 2026-06 stale; raw kept)",
         "liveBenchmarks": {
           "livebenchGlobal": 73.38,
           "livebenchTable": "table_2026_06_25.csv",
@@ -4666,7 +4736,9 @@
           "livebenchCoding": 69.77,
           "livebenchReasoning": 84.5,
           "livebenchMath": 94.38
-        }
+        },
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.62,
       "apiOutputPerM": 2.42,
@@ -4752,7 +4824,9 @@
         "agentic": 80,
         "math": 87,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.192,
       "apiOutputPerM": 15.9,
@@ -4837,7 +4911,9 @@
         "agentic": 71,
         "math": 80,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.06,
       "apiOutputPerM": 1.96,
@@ -4923,7 +4999,9 @@
         "agentic": 72,
         "math": 83,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.0,
       "apiOutputPerM": 0.0,
@@ -5008,7 +5086,9 @@
         "agentic": 83,
         "math": 90,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2.0,
       "apiOutputPerM": 6.0,
@@ -5092,7 +5172,9 @@
         "agentic": 72,
         "math": 85,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 3.0,
       "apiOutputPerM": 12.0,
@@ -5165,7 +5247,9 @@
         "agentic": 82,
         "math": 89,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.32,
       "apiOutputPerM": 3.96,
@@ -5250,7 +5334,9 @@
         "agentic": 81,
         "math": 88,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.45,
       "apiOutputPerM": 2.0,
@@ -5335,7 +5421,9 @@
         "agentic": 67,
         "math": 77,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.3,
       "apiOutputPerM": 1.2,
@@ -5421,7 +5509,9 @@
         "agentic": 85,
         "math": 93,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 10,
       "apiOutputPerM": 50,
@@ -5494,7 +5584,9 @@
         "agentic": 83,
         "math": 90,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.13,
       "apiOutputPerM": 0.59,
@@ -5580,7 +5672,9 @@
         "agentic": 80,
         "math": 89,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2,
       "apiOutputPerM": 6,
@@ -5654,7 +5748,9 @@
         "agentic": 81,
         "math": 89,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2,
       "apiOutputPerM": 10,
@@ -5728,7 +5824,9 @@
         "agentic": 71,
         "math": 80,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.1,
       "apiOutputPerM": 0.5,
@@ -5802,7 +5900,9 @@
         "agentic": 86,
         "math": 93,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 4,
       "apiOutputPerM": 20,
@@ -5876,7 +5976,9 @@
         "agentic": 83,
         "math": 90,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2,
       "apiOutputPerM": 10,
@@ -5950,7 +6052,9 @@
         "agentic": 82,
         "math": 90,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2,
       "apiOutputPerM": 10,
@@ -6026,7 +6130,9 @@
         "agentic": 84,
         "math": 92,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 4,
       "apiOutputPerM": 20,
@@ -6100,7 +6206,9 @@
         "agentic": 78,
         "math": 90,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.7,
       "apiOutputPerM": 2.1,
@@ -6185,7 +6293,9 @@
         "agentic": 74,
         "math": 81,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.1,
       "apiOutputPerM": 0.5,
@@ -6258,7 +6368,9 @@
         "agentic": 67,
         "math": 78,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.15,
       "apiOutputPerM": 0.6,
@@ -6343,7 +6455,9 @@
         "agentic": 81,
         "math": 89,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 4,
       "apiOutputPerM": 20,
@@ -6417,7 +6531,9 @@
         "agentic": 84,
         "math": 91,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.098,
       "apiOutputPerM": 0.294,
@@ -6502,7 +6618,9 @@
         "agentic": 83,
         "math": 91,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.15,
       "apiOutputPerM": 0.6,
@@ -6587,7 +6705,9 @@
         "agentic": 87,
         "math": 94,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.3,
       "apiOutputPerM": 8.0,
@@ -6673,7 +6793,9 @@
         "agentic": 83,
         "math": 91,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.0,
       "apiOutputPerM": 5.0,
@@ -6747,7 +6869,9 @@
         "agentic": 90,
         "math": 97,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 8,
       "apiOutputPerM": 40,
@@ -6821,7 +6945,9 @@
         "agentic": 89,
         "math": 96,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 8,
       "apiOutputPerM": 40,
@@ -6897,7 +7023,9 @@
         "agentic": 88,
         "math": 96,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 4,
       "apiOutputPerM": 20,
@@ -6973,7 +7101,9 @@
         "agentic": 81,
         "math": 89,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.5,
       "apiOutputPerM": 7.5,
@@ -7047,7 +7177,9 @@
         "agentic": 75,
         "math": 87,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.417,
       "apiOutputPerM": 1.2505,
@@ -7132,7 +7264,9 @@
         "agentic": 89,
         "math": 96,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 8,
       "apiOutputPerM": 40,
@@ -7206,7 +7340,9 @@
         "agentic": 84,
         "math": 92,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 2,
       "apiOutputPerM": 10,
@@ -7282,7 +7418,9 @@
         "agentic": 86,
         "math": 94,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 3,
       "apiOutputPerM": 15,
@@ -7356,7 +7494,9 @@
         "agentic": 88,
         "math": 95,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 1.425,
       "apiOutputPerM": 4.275,
@@ -7430,7 +7570,17 @@
         "agentic": 81,
         "math": 87,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "reasoningTier": "xhigh",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5",
+        "externalMetrics": {
+          "aaIntelligenceIndexV511Xhigh": 25,
+          "aaIntelligenceIndexV511NonReasoning": 14,
+          "aaBriefcaseEloRange": "1486-1489",
+          "deepSweV11": 61.8,
+          "scaleNote": "AA v5.1.1 (separate from 0-100 intelIndex) and AA-Briefcase Elo (separate from Arena Elo); user-cited Dec 2026 snapshots"
+        }
       },
       "apiInputPerM": 0.02,
       "apiOutputPerM": 0.15,
@@ -7516,7 +7666,9 @@
         "agentic": 56,
         "math": 73,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -7601,7 +7753,9 @@
         "agentic": 88,
         "math": 95,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.8,
       "apiOutputPerM": 3.1,
@@ -7687,7 +7841,9 @@
         "agentic": 79,
         "math": 87,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.07,
       "apiOutputPerM": 0.35,
@@ -7763,7 +7919,9 @@
         "agentic": 93,
         "math": 98,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 8,
       "apiOutputPerM": 40,
@@ -7837,7 +7995,9 @@
         "agentic": 87,
         "math": 93,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.013,
       "apiOutputPerM": 0.21,
@@ -7927,7 +8087,9 @@
         "agentic": 88,
         "math": 83,
         "verified": true,
-        "source": "Curated 2026 Multi-Benchmark"
+        "source": "Curated 2026 Multi-Benchmark",
+        "evidenceTier": "multi-suite-curated",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": 0.3,
       "apiOutputPerM": 1.2,
@@ -8015,7 +8177,9 @@
         "agentic": 39,
         "math": 49,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -8099,7 +8263,9 @@
         "agentic": 34,
         "math": 43,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -8183,7 +8349,9 @@
         "agentic": 44,
         "math": 53,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -8266,7 +8434,9 @@
         "agentic": 55,
         "math": 63,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -8349,7 +8519,9 @@
         "agentic": 43,
         "math": 52,
         "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "source": "Baseline Scalar + Derived Subscores",
+        "evidenceTier": "baseline-estimate",
+        "dataCoverage": "5/5"
       },
       "apiInputPerM": null,
       "apiOutputPerM": null,
@@ -8406,13 +8578,15 @@
       "verifiedIntelligence": false,
       "intelligence": {
         "intelIndex": 79,
-        "elo": 1416,
+        "elo": null,
         "reasoning": 77,
         "coding": 71,
         "agentic": 69,
         "math": 78,
         "verified": false,
-        "source": "Parent-scaled (qwen3.8-27b x 97.4%)"
+        "source": "Parent-scaled (qwen3.8-27b x 97.4%)",
+        "evidenceTier": "parent-scaled",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8492,13 +8666,15 @@
       "verifiedIntelligence": false,
       "intelligence": {
         "intelIndex": 78,
-        "elo": 1411,
+        "elo": null,
         "reasoning": 76,
         "coding": 70,
         "agentic": 68,
         "math": 77,
         "verified": false,
-        "source": "Parent-scaled (qwen3.8-27b x 96.0%)"
+        "source": "Parent-scaled (qwen3.8-27b x 96.0%)",
+        "evidenceTier": "parent-scaled",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8572,18 +8748,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 72,
+      "capabilityScore": 69,
       "codingScore": 64,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 72,
-        "elo": 1360,
+        "intelIndex": 69,
+        "elo": null,
         "reasoning": 70,
         "coding": 64,
         "agentic": 64,
         "math": 71,
         "verified": false,
-        "source": "Unverified Estimate"
+        "source": "Unverified Estimate",
+        "evidenceTier": "unverified-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8655,18 +8833,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 66,
+      "capabilityScore": 63,
       "codingScore": 58,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 66,
-        "elo": 1315,
+        "intelIndex": 63,
+        "elo": null,
         "reasoning": 64,
         "coding": 58,
         "agentic": 58,
         "math": 65,
         "verified": false,
-        "source": "Unverified Estimate"
+        "source": "Unverified Estimate",
+        "evidenceTier": "unverified-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8738,18 +8918,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 60,
+      "capabilityScore": 57,
       "codingScore": 52,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 60,
-        "elo": 1275,
+        "intelIndex": 57,
+        "elo": null,
         "reasoning": 58,
         "coding": 52,
         "agentic": 53,
         "math": 59,
         "verified": false,
-        "source": "Unverified Estimate"
+        "source": "Unverified Estimate",
+        "evidenceTier": "unverified-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8822,18 +9004,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 75,
-      "codingScore": 74,
+      "capabilityScore": 70,
+      "codingScore": 62,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 75,
-        "elo": 1398,
-        "reasoning": 73,
-        "coding": 74,
-        "agentic": 78,
-        "math": 82,
+        "intelIndex": 70,
+        "elo": null,
+        "reasoning": 68,
+        "coding": 62,
+        "agentic": 61,
+        "math": 69,
         "verified": false,
-        "source": "Parent-scaled (qwen3.6-27b x 89.5%)"
+        "source": "Parent-scaled (qwen3.6-27b x 89.5%)",
+        "evidenceTier": "parent-scaled",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8905,18 +9089,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": 74,
+      "codingScore": 66,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1416,
-        "reasoning": 78,
-        "coding": 78,
-        "agentic": 82,
-        "math": 87,
+        "intelIndex": 74,
+        "elo": null,
+        "reasoning": 72,
+        "coding": 66,
+        "agentic": 64,
+        "math": 73,
         "verified": false,
-        "source": "Parent-scaled (qwen3.6-27b x 94.6%)"
+        "source": "Parent-scaled (qwen3.6-27b x 94.6%)",
+        "evidenceTier": "parent-scaled",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8988,18 +9174,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 69,
+      "capabilityScore": 66,
       "codingScore": 61,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 69,
-        "elo": 1340,
+        "intelIndex": 66,
+        "elo": null,
         "reasoning": 67,
         "coding": 61,
         "agentic": 60,
         "math": 68,
         "verified": false,
-        "source": "Unverified Estimate"
+        "source": "Unverified Estimate",
+        "evidenceTier": "unverified-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -9068,18 +9256,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 83,
-      "codingScore": 82,
+      "capabilityScore": 77,
+      "codingScore": 78,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 83,
-        "elo": 1410,
-        "reasoning": 84,
-        "coding": 82,
-        "agentic": 85,
-        "math": 84,
+        "intelIndex": 77,
+        "elo": null,
+        "reasoning": 80,
+        "coding": 78,
+        "agentic": 81,
+        "math": 80,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -9155,18 +9345,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 70,
-      "codingScore": 68,
+      "capabilityScore": 64,
+      "codingScore": 64,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 70,
-        "elo": 1300,
-        "reasoning": 66,
-        "coding": 68,
-        "agentic": 79,
-        "math": 68,
+        "intelIndex": 64,
+        "elo": null,
+        "reasoning": 62,
+        "coding": 64,
+        "agentic": 75,
+        "math": 64,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -9239,18 +9431,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 82,
+      "capabilityScore": 79,
       "codingScore": 81,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 82,
-        "elo": 1422,
+        "intelIndex": 79,
+        "elo": null,
         "reasoning": 82,
         "coding": 81,
         "agentic": 82,
         "math": 81,
         "verified": false,
-        "source": "Unverified Estimate"
+        "source": "Unverified Estimate",
+        "evidenceTier": "unverified-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -9323,18 +9517,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 90,
+      "capabilityScore": 87,
       "codingScore": 89,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 90,
-        "elo": 1468,
+        "intelIndex": 87,
+        "elo": null,
         "reasoning": 90,
         "coding": 89,
         "agentic": 89,
         "math": 90,
         "verified": false,
-        "source": "Unverified Estimate"
+        "source": "Unverified Estimate",
+        "evidenceTier": "unverified-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -9405,18 +9601,27 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 90,
-      "codingScore": 93,
+      "capabilityScore": 70,
+      "codingScore": 74,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 90,
-        "elo": 1460,
-        "reasoning": 89,
-        "coding": 93,
-        "agentic": 91,
-        "math": 88,
+        "intelIndex": 70,
+        "elo": null,
+        "reasoning": null,
+        "coding": 74,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor-only coding (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "1/5",
+        "externalMetrics": {
+          "deepSweV11Vendor": 40.4,
+          "deepSweV11ThirdParty": 19.5,
+          "terminalBench21Vendor": 70.2,
+          "terminalBench21ThirdPartyRange": "33.7-46.1",
+          "note": "Independent runs trail Poolside internal harness; no Arena or AA Elo"
+        }
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -9491,18 +9696,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 81,
-      "codingScore": 84,
+      "capabilityScore": 75,
+      "codingScore": 80,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 81,
-        "elo": 1395,
-        "reasoning": 80,
-        "coding": 84,
-        "agentic": 82,
-        "math": 79,
+        "intelIndex": 75,
+        "elo": null,
+        "reasoning": 76,
+        "coding": 80,
+        "agentic": 78,
+        "math": 75,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -9574,18 +9781,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 89,
-      "codingScore": 88,
+      "capabilityScore": 83,
+      "codingScore": 84,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 89,
-        "elo": 1450,
-        "reasoning": 89,
-        "coding": 88,
-        "agentic": 88,
-        "math": 89,
+        "intelIndex": 83,
+        "elo": null,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 84,
+        "math": 85,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -9658,18 +9867,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 77,
-      "codingScore": 77,
+      "capabilityScore": 71,
+      "codingScore": 73,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 77,
-        "elo": 1365,
-        "reasoning": 76,
-        "coding": 77,
-        "agentic": 79,
-        "math": 75,
+        "intelIndex": 71,
+        "elo": null,
+        "reasoning": 72,
+        "coding": 73,
+        "agentic": 75,
+        "math": 71,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -9740,18 +9951,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 92,
-      "codingScore": 94,
+      "capabilityScore": 86,
+      "codingScore": 90,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 92,
-        "elo": 1475,
-        "reasoning": 92,
-        "coding": 94,
-        "agentic": 93,
-        "math": 91,
+        "intelIndex": 86,
+        "elo": null,
+        "reasoning": 88,
+        "coding": 90,
+        "agentic": 89,
+        "math": 87,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -9825,18 +10038,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 86,
-      "codingScore": 87,
+      "capabilityScore": 80,
+      "codingScore": 83,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 86,
-        "elo": 1430,
-        "reasoning": 86,
-        "coding": 87,
-        "agentic": 85,
-        "math": 86,
+        "intelIndex": 80,
+        "elo": null,
+        "reasoning": 82,
+        "coding": 83,
+        "agentic": 81,
+        "math": 82,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -9907,18 +10122,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 83,
-      "codingScore": 84,
+      "capabilityScore": 77,
+      "codingScore": 80,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 83,
-        "elo": 1415,
-        "reasoning": 83,
-        "coding": 84,
-        "agentic": 82,
-        "math": 83,
+        "intelIndex": 77,
+        "elo": null,
+        "reasoning": 79,
+        "coding": 80,
+        "agentic": 78,
+        "math": 79,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "diffusion",
@@ -9982,18 +10199,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 88,
-      "codingScore": 88,
+      "capabilityScore": 82,
+      "codingScore": 84,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 88,
-        "elo": 1448,
-        "reasoning": 88,
-        "coding": 88,
-        "agentic": 87,
-        "math": 88,
+        "intelIndex": 82,
+        "elo": null,
+        "reasoning": 84,
+        "coding": 84,
+        "agentic": 83,
+        "math": 84,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "diffusion",
@@ -10057,18 +10276,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 72,
-      "codingScore": 70,
+      "capabilityScore": 66,
+      "codingScore": 66,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 72,
-        "elo": 1320,
-        "reasoning": 71,
-        "coding": 70,
-        "agentic": 68,
-        "math": 72,
+        "intelIndex": 66,
+        "elo": null,
+        "reasoning": 67,
+        "coding": 66,
+        "agentic": 64,
+        "math": 68,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "recurrent-state",
@@ -10137,18 +10358,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 73,
-      "codingScore": 71,
+      "capabilityScore": 67,
+      "codingScore": 67,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 73,
-        "elo": 1328,
-        "reasoning": 72,
-        "coding": 71,
-        "agentic": 69,
-        "math": 73,
+        "intelIndex": 67,
+        "elo": null,
+        "reasoning": 68,
+        "coding": 67,
+        "agentic": 65,
+        "math": 69,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Vendor/Curated 2026 (sparsity-discounted)",
+        "evidenceTier": "vendor-only",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "recurrent-state",
@@ -10216,18 +10439,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 78,
-      "codingScore": 77,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 78,
-        "elo": 1407,
-        "reasoning": 78,
-        "coding": 77,
-        "agentic": 75,
-        "math": 79,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -10295,18 +10520,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 76,
-      "codingScore": 75,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 76,
-        "elo": 1398,
-        "reasoning": 76,
-        "coding": 75,
-        "agentic": 73,
-        "math": 77,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -10371,18 +10598,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 71,
-      "codingScore": 70,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 71,
-        "elo": 1376,
-        "reasoning": 71,
-        "coding": 70,
-        "agentic": 68,
-        "math": 72,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -10450,18 +10679,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 66,
-      "codingScore": 65,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 66,
-        "elo": 1354,
-        "reasoning": 66,
-        "coding": 65,
-        "agentic": 63,
-        "math": 67,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -10526,18 +10757,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 59,
-      "codingScore": 58,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 59,
-        "elo": 1323,
-        "reasoning": 59,
-        "coding": 58,
-        "agentic": 56,
-        "math": 60,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -10602,18 +10835,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 64,
-      "codingScore": 63,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 64,
-        "elo": 1345,
-        "reasoning": 64,
-        "coding": 63,
-        "agentic": 61,
-        "math": 65,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -10678,18 +10913,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 70,
-      "codingScore": 69,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 70,
-        "elo": 1372,
-        "reasoning": 70,
-        "coding": 69,
-        "agentic": 67,
-        "math": 71,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF Hub)"
+        "source": "Auto-Discovered (HF Hub)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -10757,18 +10994,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -10830,18 +11069,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -10902,18 +11143,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 91,
-      "codingScore": 90,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 91,
-        "elo": 1465,
-        "reasoning": 91,
-        "coding": 90,
-        "agentic": 88,
-        "math": 92,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -10973,18 +11216,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11044,18 +11289,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11116,18 +11363,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11189,18 +11438,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 91,
-      "codingScore": 90,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 91,
-        "elo": 1465,
-        "reasoning": 91,
-        "coding": 90,
-        "agentic": 88,
-        "math": 92,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11262,18 +11513,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 91,
-      "codingScore": 90,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 91,
-        "elo": 1465,
-        "reasoning": 91,
-        "coding": 90,
-        "agentic": 88,
-        "math": 92,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11335,18 +11588,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11408,18 +11663,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11481,18 +11738,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11554,18 +11813,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11627,18 +11888,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11699,18 +11962,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11771,18 +12036,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11844,18 +12111,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11916,18 +12185,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -11987,18 +12258,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12059,18 +12332,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12132,18 +12407,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12204,18 +12481,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12276,18 +12555,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12349,18 +12630,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12421,18 +12704,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12493,18 +12778,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12565,18 +12852,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12637,18 +12926,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12710,18 +13001,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -12782,18 +13075,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 74,
+      "capabilityScore": 71,
       "codingScore": 70,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 74,
-        "elo": 1378,
+        "intelIndex": 71,
+        "elo": null,
         "reasoning": 76,
         "coding": 70,
         "agentic": 60,
         "math": 79,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -12866,18 +13161,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 64,
+      "capabilityScore": 61,
       "codingScore": 62,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 64,
-        "elo": 1315,
+        "intelIndex": 61,
+        "elo": null,
         "reasoning": 65,
         "coding": 62,
         "agentic": 56,
         "math": 67,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -12946,18 +13243,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 61,
+      "capabilityScore": 58,
       "codingScore": 58,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 61,
-        "elo": 1295,
+        "intelIndex": 58,
+        "elo": null,
         "reasoning": 62,
         "coding": 58,
         "agentic": 54,
         "math": 63,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -13026,18 +13325,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 55,
+      "capabilityScore": 52,
       "codingScore": 51,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 55,
-        "elo": 1255,
+        "intelIndex": 52,
+        "elo": null,
         "reasoning": 55,
         "coding": 51,
         "agentic": 49,
         "math": 57,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -13107,18 +13408,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 77,
+      "capabilityScore": 74,
       "codingScore": 78,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 77,
-        "elo": 1392,
+        "intelIndex": 74,
+        "elo": null,
         "reasoning": 76,
         "coding": 78,
         "agentic": 72,
         "math": 76,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "diffusion",
@@ -13190,18 +13493,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 78,
+      "capabilityScore": 75,
       "codingScore": 77,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 78,
-        "elo": 1398,
+        "intelIndex": 75,
+        "elo": null,
         "reasoning": 78,
         "coding": 77,
         "agentic": 74,
         "math": 79,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "diffusion",
@@ -13273,18 +13578,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 80,
+      "capabilityScore": 77,
       "codingScore": 79,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 80,
-        "elo": 1412,
+        "intelIndex": 77,
+        "elo": null,
         "reasoning": 80,
         "coding": 79,
         "agentic": 75,
         "math": 81,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "swa-gqa",
@@ -13356,18 +13663,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 83,
+      "capabilityScore": 80,
       "codingScore": 80,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 83,
-        "elo": 1430,
+        "intelIndex": 80,
+        "elo": null,
         "reasoning": 82,
         "coding": 80,
         "agentic": 86,
         "math": 82,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -13437,18 +13746,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 84,
+      "capabilityScore": 81,
       "codingScore": 83,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 84,
-        "elo": 1436,
+        "intelIndex": 81,
+        "elo": null,
         "reasoning": 84,
         "coding": 83,
         "agentic": 89,
         "math": 84,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -13519,18 +13830,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 68,
+      "capabilityScore": 65,
       "codingScore": 66,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 68,
-        "elo": 1345,
+        "intelIndex": 65,
+        "elo": null,
         "reasoning": 67,
         "coding": 66,
         "agentic": 75,
         "math": 66,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -13601,18 +13914,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 74,
+      "capabilityScore": 71,
       "codingScore": 72,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 74,
-        "elo": 1372,
+        "intelIndex": 71,
+        "elo": null,
         "reasoning": 74,
         "coding": 72,
         "agentic": 69,
         "math": 75,
         "verified": false,
-        "source": "Unverified Estimate (HF Card)"
+        "source": "Unverified Estimate (HF Card)",
+        "evidenceTier": "hf-card-estimate",
+        "dataCoverage": "4/5"
       },
       "attention": {
         "kvArch": "recurrent-state",
@@ -13681,18 +13996,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 84,
-      "codingScore": 83,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 84,
-        "elo": 1434,
-        "reasoning": 84,
-        "coding": 83,
-        "agentic": 81,
-        "math": 85,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF trending)"
+        "source": "Auto-Discovered (HF trending)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -13758,18 +14075,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 65,
-      "codingScore": 64,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 65,
-        "elo": 1349,
-        "reasoning": 65,
-        "coding": 64,
-        "agentic": 62,
-        "math": 66,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF binary_1bit)"
+        "source": "Auto-Discovered (HF binary_1bit)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "mha",
@@ -13837,18 +14156,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 58,
-      "codingScore": 57,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 58,
-        "elo": 1318,
-        "reasoning": 58,
-        "coding": 57,
-        "agentic": 55,
-        "math": 59,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF binary_1bit)"
+        "source": "Auto-Discovered (HF binary_1bit)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "mha",
@@ -13916,18 +14237,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 59,
-      "codingScore": 58,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 59,
-        "elo": 1323,
-        "reasoning": 59,
-        "coding": 58,
-        "agentic": 56,
-        "math": 60,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF binary_1bit)"
+        "source": "Auto-Discovered (HF binary_1bit)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "mha",
@@ -13995,18 +14318,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 78,
-      "codingScore": 77,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 78,
-        "elo": 1407,
-        "reasoning": 78,
-        "coding": 77,
-        "agentic": 75,
-        "math": 79,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF ternary_158)"
+        "source": "Auto-Discovered (HF ternary_158)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14077,18 +14402,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 63,
-      "codingScore": 62,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 63,
-        "elo": 1340,
-        "reasoning": 63,
-        "coding": 62,
-        "agentic": 60,
-        "math": 64,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF ternary_158)"
+        "source": "Auto-Discovered (HF ternary_158)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14156,18 +14483,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 63,
-      "codingScore": 62,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 63,
-        "elo": 1340,
-        "reasoning": 63,
-        "coding": 62,
-        "agentic": 60,
-        "math": 64,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF ternary_158)"
+        "source": "Auto-Discovered (HF ternary_158)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14235,18 +14564,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 71,
-      "codingScore": 70,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 71,
-        "elo": 1376,
-        "reasoning": 71,
-        "coding": 70,
-        "agentic": 68,
-        "math": 72,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF diffusion_llm)"
+        "source": "Auto-Discovered (HF diffusion_llm)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14313,18 +14644,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 66,
-      "codingScore": 65,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 66,
-        "elo": 1354,
-        "reasoning": 66,
-        "coding": 65,
-        "agentic": 63,
-        "math": 67,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF diffusion_llm)"
+        "source": "Auto-Discovered (HF diffusion_llm)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14391,18 +14724,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 71,
-      "codingScore": 70,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 71,
-        "elo": 1376,
-        "reasoning": 71,
-        "coding": 70,
-        "agentic": 68,
-        "math": 72,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF recurrent_ssm)"
+        "source": "Auto-Discovered (HF recurrent_ssm)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14469,18 +14804,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 64,
-      "codingScore": 63,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 64,
-        "elo": 1345,
-        "reasoning": 64,
-        "coding": 63,
-        "agentic": 61,
-        "math": 65,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF recurrent_ssm)"
+        "source": "Auto-Discovered (HF recurrent_ssm)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14546,18 +14883,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 74,
-      "codingScore": 73,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 74,
-        "elo": 1389,
-        "reasoning": 74,
-        "coding": 73,
-        "agentic": 71,
-        "math": 75,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF agent_coding)"
+        "source": "Auto-Discovered (HF agent_coding)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14623,18 +14962,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 61,
-      "codingScore": 60,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 61,
-        "elo": 1331,
-        "reasoning": 61,
-        "coding": 60,
-        "agentic": 58,
-        "math": 62,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (HF agent_coding)"
+        "source": "Auto-Discovered (HF agent_coding)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14700,22 +15041,24 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 78,
-      "codingScore": 77,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 78,
-        "elo": 1407,
-        "reasoning": 78,
-        "coding": 77,
-        "agentic": 75,
-        "math": 79,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
         "source": "Auto-Discovered (HF agent_coding)",
         "liveBenchmarks": {
           "sweBenchVerified": 42.2,
           "syncedAt": "2026-12-25"
-        }
+        },
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "gqa",
@@ -14782,18 +15125,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -14855,18 +15200,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -14928,18 +15275,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -15000,18 +15349,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -15071,18 +15422,20 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -15143,18 +15496,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1412,
-        "reasoning": 79,
-        "coding": 78,
-        "agentic": 76,
-        "math": 80,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -15216,18 +15571,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",
@@ -15289,18 +15646,20 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 85,
-      "codingScore": 84,
+      "capabilityScore": null,
+      "codingScore": null,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 85,
-        "elo": 1438,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 82,
-        "math": 86,
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
         "verified": false,
-        "source": "Auto-Discovered (OpenRouter)"
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
       },
       "attention": {
         "kvArch": "cloud",

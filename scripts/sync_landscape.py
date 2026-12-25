@@ -508,22 +508,6 @@ def build_uniform_record(
     is_closed = weights == "closed"
     is_bin = wfmt == "binary-1bit"
     is_ter = wfmt == "ternary-1.58"
-    est_intel = 78
-    if is_closed:
-        if api_out is not None and api_out >= 10:
-            est_intel = 91
-        elif api_out is not None and api_out >= 2:
-            est_intel = 85
-        else:
-            est_intel = 79
-    elif tot_b:
-        est_intel = clamp_int(58 + math.log10(max(1.0, tot_b)) * 13.5, 58, 91)
-    est_elo = clamp_int(1060 + est_intel * 4.45, 1140, 1495)
-    est_code = clamp_int(est_intel - 1, 45, 92)
-    est_reason = clamp_int(est_intel, 45, 92)
-    est_agent = clamp_int(est_code - 2, 45, 91)
-    est_math = clamp_int(est_reason + 1, 45, 93)
-
     kv_arch = (geo or {}).get("kvArch") or ("cloud" if is_closed else "gqa")
     kv128 = None if is_closed else ((geo or {}).get("kvGiBPer128kQ8") or 2.0)
     bpw_ref = 1.125 if is_bin else (1.71 if is_ter else 4.5)
@@ -550,18 +534,20 @@ def build_uniform_record(
         "linearOrSparseAttn": kv_arch not in ("gqa", "mha", "cloud"),
         "hasMtp": False,
         "multimodal": ["text", "vision"] if "vision" in tags else ["text"],
-        "capabilityScore": est_intel,
-        "codingScore": est_code,
+        "capabilityScore": None,
+        "codingScore": None,
         "verifiedIntelligence": False,
         "intelligence": {
-            "intelIndex": est_intel,
-            "elo": est_elo,
-            "reasoning": est_reason,
-            "coding": est_code,
-            "agentic": est_agent,
-            "math": est_math,
+            "intelIndex": None,
+            "elo": None,
+            "reasoning": None,
+            "coding": None,
+            "agentic": None,
+            "math": None,
             "verified": False,
             "source": source_label,
+            "evidenceTier": "unmeasured",
+            "dataCoverage": "0/5",
         },
         "attention": {
             "kvArch": kv_arch,
@@ -584,7 +570,7 @@ def build_uniform_record(
             "recommendedQuants": rec_quants,
             "recommendedKvType": "Hosted Cloud" if is_closed else ("q4_0" if (ctx_k or 128) >= 256 else "q8_0"),
             "minZeroSwapGiB": min_zero,
-            "deepRecallNotes": "Auto-discovered live metadata.",
+            "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
             "knownGotchas": notes[:220],
             "supportedEngines": engines,
         },
@@ -854,10 +840,18 @@ def apply_live_benchmarks(db: dict, lb_idx: dict, swe_idx: dict, ollb_idx: dict)
         if applied_fresh:
             intel["verified"] = True
             intel["source"] = "LIVE: " + " + ".join(sources)
+            intel["evidenceTier"] = "multi-suite-live" if len(sources) >= 2 else ("single-benchmark-live" if "SWE-bench Verified" in sources else "multi-suite-live")
+            present_n = sum(1 for k in ("reasoning", "coding", "agentic", "math", "elo") if isinstance(intel.get(k), (int, float)))
+            intel["dataCoverage"] = f"{present_n}/5"
             m["verifiedIntelligence"] = True
             m["capabilityScore"] = intel["intelIndex"]
             m["codingScore"] = intel["coding"]
             direct_verified.add(m["id"])
+        elif lb_hit and live_meta.get("livebenchStale") and str(intel.get("source") or "").startswith("LIVE: LiveBench"):
+            intel["verified"] = False
+            intel["source"] = "Baseline (LiveBench stale; raw kept)"
+            intel["evidenceTier"] = "baseline-estimate"
+            m["verifiedIntelligence"] = False
         matched += 1
 
     by_id = {m["id"]: m for m in db["models"]}
@@ -870,15 +864,17 @@ def apply_live_benchmarks(db: dict, lb_idx: dict, swe_idx: dict, ollb_idx: dict)
         ratio = max(0.70, min(0.99, parse_float(m.get("retentionRatio")) or 0.95))
         pi = parent.get("intelligence") or {}
         ci = m.setdefault("intelligence", {})
-        new_ii = min(int(pi.get("intelIndex", 75)) - 1, clamp_int(pi.get("intelIndex", 75) * ratio, 40, 96))
-        new_re = min(int(pi.get("reasoning", 75)), clamp_int(pi.get("reasoning", 75) * ratio, 40, 96))
-        new_co = min(int(pi.get("coding", 70)), clamp_int(pi.get("coding", 70) * max(0.85, ratio - 0.02), 38, 96))
-        new_ag = min(int(pi.get("agentic", 70)), clamp_int(pi.get("agentic", 70) * ratio, 38, 96))
-        new_ma = min(int(pi.get("math", 75)), clamp_int(pi.get("math", 75) * ratio, 40, 96))
-        new_elo = min(int(pi.get("elo", 1380)) - 6, clamp_int(1060 + new_ii * 4.5, 1140, 1505))
+        if not isinstance(pi.get("intelIndex"), (int, float)):
+            continue
+        new_ii = min(int(pi["intelIndex"]) - 1, clamp_int(pi["intelIndex"] * ratio, 40, 96))
+        new_re = min(int(pi["reasoning"]), clamp_int(pi["reasoning"] * ratio, 40, 96)) if isinstance(pi.get("reasoning"), (int, float)) else None
+        new_co = min(int(pi["coding"]), clamp_int(pi["coding"] * max(0.85, ratio - 0.02), 38, 96)) if isinstance(pi.get("coding"), (int, float)) else None
+        new_ag = min(int(pi["agentic"]), clamp_int(pi["agentic"] * ratio, 38, 96)) if isinstance(pi.get("agentic"), (int, float)) else None
+        new_ma = min(int(pi["math"]), clamp_int(pi["math"] * ratio, 40, 96)) if isinstance(pi.get("math"), (int, float)) else None
         if ci.get("intelIndex") != new_ii or ci.get("coding") != new_co:
             parent_rescaled += 1
-        ci.update({"intelIndex": new_ii, "reasoning": new_re, "coding": new_co, "agentic": new_ag, "math": new_ma, "elo": new_elo, "verified": False, "source": f"Parent-scaled ({pid} x {round(ratio * 100, 1)}%)"})
+        present_n = sum(1 for v in (new_re, new_co, new_ag, new_ma) if v is not None)
+        ci.update({"intelIndex": new_ii, "reasoning": new_re, "coding": new_co, "agentic": new_ag, "math": new_ma, "elo": None, "verified": False, "source": f"Parent-scaled ({pid} x {round(ratio * 100, 1)}%)", "evidenceTier": "parent-scaled", "dataCoverage": f"{present_n}/5"})
         m["verifiedIntelligence"] = False
         m["capabilityScore"] = new_ii
         m["codingScore"] = new_co
@@ -910,12 +906,14 @@ def validate_db(db: dict, min_models: int):
             if not (isinstance(m.get("activeParamsB"), (int, float)) and m["activeParamsB"] > 0):
                 raise ValueError(f"Open model {mid} missing positive activeParamsB")
         intel = m.get("intelligence") or {}
-        if not isinstance(intel.get("intelIndex"), (int, float)):
-            raise ValueError(f"Model {mid} missing intelligence.intelIndex")
+        if intel.get("intelIndex") is not None and not isinstance(intel.get("intelIndex"), (int, float)):
+            raise ValueError(f"Model {mid} has invalid intelligence.intelIndex")
     for m in models:
         pid = m.get("baseModelId")
         if pid and pid in by_id and not m.get("verifiedIntelligence"):
-            if m["intelligence"]["intelIndex"] > by_id[pid]["intelligence"]["intelIndex"]:
+            ci_v = m["intelligence"].get("intelIndex")
+            pi_v = by_id[pid]["intelligence"].get("intelIndex")
+            if ci_v is not None and pi_v is not None and ci_v > pi_v:
                 raise ValueError(f"Derivative {m['id']} exceeds parent {pid} intelIndex")
     serialized = json.dumps(db, ensure_ascii=False)
     for banned in ("/home/", "/Users/", "/root/"):

@@ -157,8 +157,8 @@
       if (cx == null || cy == null || Number.isNaN(cx) || Number.isNaN(cy)) { hidden++; continue; }
       plotted++;
       let r = 5;
-      if (UI.sizeBy === 'intelIndex') r = Math.max(3.5, Math.min(9.5, 3.5 + ((m.intelligence.intelIndex - 40) / 60) * 5.5));
-      else if (UI.sizeBy === 'elo') r = Math.max(3.5, Math.min(9.5, 3.5 + ((m.intelligence.elo - 1100) / 420) * 5.5));
+      if (UI.sizeBy === 'intelIndex') r = m.intelligence.intelIndex != null ? Math.max(3.5, Math.min(9.5, 3.5 + ((m.intelligence.intelIndex - 40) / 60) * 5.5)) : 3.4;
+      else if (UI.sizeBy === 'elo') r = m.intelligence.elo != null ? Math.max(3.5, Math.min(9.5, 3.5 + ((m.intelligence.elo - 1100) / 420) * 5.5)) : 3.2;
       else if (UI.sizeBy === 'activeParamsB') r = m.activeParamsB ? Math.max(3.5, Math.min(9.5, 3.2 + Math.log10(m.activeParamsB + 1) * 3.0)) : 4.5;
       else if (UI.sizeBy === 'totalParamsB') r = m.totalParamsB ? Math.max(3.5, Math.min(9.5, 3.0 + Math.log10(m.totalParamsB + 1) * 2.0)) : 4.5;
       else if (UI.sizeBy === 'contextK') r = Math.max(3.5, Math.min(9, 3 + Math.log10(Math.max(10, m.contextK || 128)) * 1.9));
@@ -243,12 +243,12 @@
         const isDimmed = hasGlobalSearch && UI.searchMode === 'highlight' && !isMatch && !isSel;
         if (isDimmed) return false;
         if (UI.labelMode === 'all') return true;
-        return isSel || isMatch || m.sim.isEmpirical || paretoSet.has(m.id) || (m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') || (UI.zoom >= 1.8 && m.intelligence.intelIndex >= 86);
+        return isSel || isMatch || m.sim.isEmpirical || paretoSet.has(m.id) || (m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') || (UI.zoom >= 1.8 && (m.intelligence.intelIndex ?? -1) >= 86);
       }).sort((a, b) => {
         const prio = (p) => (p.m.id === UI.selectedModelId ? 1000 : 0) +
           (hasGlobalSearch && matchesQuery(p.m, UI.searchQuery) ? 500 : 0) +
           (p.m.sim.isEmpirical ? 300 : 0) +
-          (paretoSet.has(p.m.id) ? 200 : 0) + p.m.intelligence.intelIndex;
+          (paretoSet.has(p.m.id) ? 200 : 0) + (p.m.intelligence.intelIndex ?? 0);
         return prio(b) - prio(a);
       });
 

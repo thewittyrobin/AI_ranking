@@ -39,26 +39,39 @@
 
   // ---------- 1. MIGRATION & PERSISTENCE ----------
   function ensureUniformModel(m) {
-    const base = typeof m.capabilityScore === 'number' ? m.capabilityScore : 70;
-    const codeBase = typeof m.codingScore === 'number' ? m.codingScore : Math.max(30, Math.min(98, base - 7));
-    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
-    const ex = m.intelligence || {};
+    const numOrNull = (v) => (typeof v === 'number' && Number.isFinite(v)) ? v : null;
+    const hasIntelObj = m.intelligence && typeof m.intelligence === 'object';
+    const ex = hasIntelObj ? m.intelligence : {};
     const verified = m.verifiedIntelligence === true || ex.verified === true;
     const archStr = String(m.arch || 'Dense');
     const isMoE = archStr.includes('MoE');
-    const intelIndex = ex.intelIndex ?? clamp(base, 35, 99);
-    const elo = ex.elo ?? clamp(1060 + intelIndex * 4.55, 1120, 1520);
-    const coding = ex.coding ?? clamp(codeBase + 4, 30, 98);
-    const reasoning = ex.reasoning ?? clamp(intelIndex - 2 + (isMoE ? 2 : 0), 30, 99);
-    const agentic = ex.agentic ?? clamp(coding - 3 + ((m.contextK || 128) >= 500 ? 4 : 0), 25, 97);
-    const math = ex.math ?? clamp(reasoning + 1, 30, 99);
+    const intelIndex = hasIntelObj ? numOrNull(ex.intelIndex) : numOrNull(m.capabilityScore);
+    const elo = hasIntelObj ? numOrNull(ex.elo) : null;
+    const coding = hasIntelObj ? numOrNull(ex.coding) : numOrNull(m.codingScore);
+    const reasoning = hasIntelObj ? numOrNull(ex.reasoning) : null;
+    const agentic = hasIntelObj ? numOrNull(ex.agentic) : null;
+    const math = hasIntelObj ? numOrNull(ex.math) : null;
+    const measuredCount = [reasoning, coding, agentic, math, elo].filter(v => v != null).length;
+    const evidenceTier = ex.evidenceTier || (verified ? 'single-benchmark-live' : (measuredCount === 0 && intelIndex == null ? 'unmeasured' : 'baseline-estimate'));
 
-    m.intelligence = { intelIndex, elo, reasoning, coding, agentic, math, verified, source: ex.source || (verified ? 'Verified' : 'Derived') };
+    m.intelligence = {
+      ...ex,
+      intelIndex,
+      elo,
+      reasoning,
+      coding,
+      agentic,
+      math,
+      verified,
+      source: ex.source || (verified ? 'Verified' : (intelIndex == null ? 'Unmeasured' : 'Estimate')),
+      evidenceTier,
+      dataCoverage: ex.dataCoverage || `${measuredCount}/5`
+    };
     m.capabilityScore = intelIndex;
     m.codingScore = coding;
     m.verifiedIntelligence = verified;
     if (!m.weightFormat) m.weightFormat = 'fp16-bf16';
-    if (!m.archFamily) m.archFamily = m.weightFormat === 'binary-1bit' ? 'Binary-Dense' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? 'Ternary-Dense' : (isMoE ? 'MoE' : 'Dense'));
+    if (!m.archFamily) m.archFamily = m.weightFormat === 'binary-1bit' ? 'Binary-Dense' : (m.weightFormat === 'ternary-1.58' ? 'Ternary-Dense' : (isMoE ? 'MoE' : 'Dense'));
     if (!m.kvArch) m.kvArch = m.attention?.kvArch || (m.linearOrSparseAttn ? 'linear-sparse' : 'gqa');
     if (!m.attention) m.attention = { kvArch: m.kvArch, kvGiBPer128kQ8: m.kvGiBPer128kQ8 ?? null, nLayers: m.nLayers ?? null, nKvHeads: m.nKvHeads ?? null, headDim: m.headDim ?? null, swaLayers: m.swaLayers ?? 0, swaWindow: m.swaWindow ?? 0, kvVerified: false };
     if (!m.speculative) m.speculative = { hasMtp: Boolean(m.hasMtp), mtpMaxCtx: m.hasMtp ? 131072 : 0, drafterName: m.hasMtp ? 'Native MTP' : null, estAcceptanceRate: m.hasMtp ? 0.65 : 0, speedupFactor: m.hasMtp ? 1.55 : 1.0 };
@@ -285,7 +298,7 @@
     if (key === 'kvGiB') return m.sim.kvGiB;
     if (key === 'decodeTps') return m.sim.decodeTps;
     if (key === 'prefillTps') return m.sim.prefillTps;
-    if (key === 'intelPerGiB') return (m.sim.footprintGiB && m.sim.footprintGiB > 0) ? +(m.intelligence.intelIndex / m.sim.footprintGiB).toFixed(2) : null;
+    if (key === 'intelPerGiB') return (m.intelligence.intelIndex != null && m.sim.footprintGiB && m.sim.footprintGiB > 0) ? +(m.intelligence.intelIndex / m.sim.footprintGiB).toFixed(2) : null;
     if (key === 'apiBlendedPerM') return (m.apiInputPerM != null && m.apiOutputPerM != null) ? +((m.apiInputPerM * 0.75) + (m.apiOutputPerM * 0.25)).toFixed(3) : null;
     if (m.intelligence && key in m.intelligence) return m.intelligence[key];
     return m[key];
@@ -324,6 +337,7 @@
     if (UI.colorBy === 'format') return m.weightFormat === 'binary-1bit' ? '#fb7185' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? '#f59e0b' : (m.weights === 'closed' ? '#a78bfa' : '#22d3ee'));
     if (UI.colorBy === 'intel') {
       const s = m.intelligence.intelIndex;
+      if (s == null) return '#64748b';
       return s >= 92 ? '#22d3ee' : s >= 85 ? '#10b981' : s >= 75 ? '#f59e0b' : '#f43f5e';
     }
     if (UI.colorBy === 'arch') return m.weightFormat === 'binary-1bit' ? '#fb7185' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? '#f59e0b' : (String(m.archFamily || m.arch).includes('MoE') ? '#22d3ee' : '#10b981'));
@@ -639,25 +653,27 @@
         ${m.hasMtp ? `<span class="badge MEASURED">MTP/Draft</span>` : ''}
       </div>
       <div class="kpi-grid">
-        <div class="kpi"><div class="k">Intel Index</div><div class="v" style="color:var(--cyan)">${m.intelligence.intelIndex}</div></div>
-        <div class="kpi"><div class="k">Arena Elo</div><div class="v" style="color:var(--violet)">${dPrefix}${m.intelligence.elo}</div></div>
+        <div class="kpi"><div class="k">Intel Index</div><div class="v" style="color:var(--cyan)">${m.intelligence.intelIndex ?? '—'}</div></div>
+        <div class="kpi"><div class="k">Arena Elo</div><div class="v" style="color:var(--violet)">${m.intelligence.elo != null ? dPrefix + m.intelligence.elo : '—'}</div></div>
         <div class="kpi"><div class="k">Total / Act</div><div class="v">${m.totalParamsB ? `${m.totalParamsB}B/${m.activeParamsB}B` : 'Closed'}</div></div>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span>Intelligence Profile</span>
-          <span class="badge ${m.verifiedIntelligence ? 'MEASURED' : 'subtle'}">${esc(m.intelligence.source || (m.verifiedIntelligence ? 'VERIFIED' : '~DERIVED'))}</span>
+          <span class="badge ${m.verifiedIntelligence ? 'MEASURED' : 'subtle'}">${esc(m.intelligence.evidenceTier || 'estimate')} · ${esc(m.intelligence.dataCoverage || '—')}${m.intelligence.reasoningTier ? ' · ' + esc(m.intelligence.reasoningTier) : ''}</span>
         </div>
+        <div class="muted mono" style="font-size:9.5px;margin-bottom:6px;">${esc(m.intelligence.source || (m.verifiedIntelligence ? 'VERIFIED' : 'Unverified'))}</div>
         <div class="intel-bars">
           ${[['Reasoning', m.intelligence.reasoning, '#22d3ee'],['Coding', m.intelligence.coding, '#10b981'],['Agentic', m.intelligence.agentic, '#f59e0b'],['Math', m.intelligence.math, '#a78bfa']].map(([lbl, val, col]) => `
             <div class="intel-bar-row">
               <span class="dim">${lbl}</span>
-              <div class="intel-bar-track"><div class="intel-bar-fill" style="width:${val}%;background:${col};"></div></div>
-              <span style="text-align:right;font-weight:700;color:${col}">${dPrefix}${val}</span>
+              <div class="intel-bar-track"><div class="intel-bar-fill" style="width:${val != null ? val : 0}%;background:${val != null ? col : '#334155'};"></div></div>
+              <span style="text-align:right;font-weight:700;color:${val != null ? col : '#64748b'}">${val != null ? dPrefix + val : 'N/A'}</span>
             </div>
           `).join('')}
         </div>
+        ${m.intelligence.externalMetrics ? `<div class="muted mono" style="font-size:9.2px;margin-top:6px;line-height:1.35;">Raw external (separate scale): ${esc(Object.entries(m.intelligence.externalMetrics).filter(([k]) => !k.toLowerCase().includes('note')).map(([k, v]) => k + '=' + v).join(' · '))}</div>` : ''}
       </div>
 
       <div class="card">
@@ -825,7 +841,7 @@
           <tbody class="mono">
             <tr><td class="dim">Format / Arch / KV</td>${pinned.map(m => `<td>${m.weightFormat==='binary-1bit'?'1b':(m.weightFormat==='ternary-1.58'?'1.58b':'FP16')} · ${esc(m.archFamily)} · ${esc(m.kvArch)}</td>`).join('')}</tr>
             <tr><td class="dim">Total / Active</td>${pinned.map(m => `<td>${m.totalParamsB ? `${m.totalParamsB}B / ${m.activeParamsB}B` : 'Closed'}</td>`).join('')}</tr>
-            <tr><td class="dim">Intel / Elo / Code</td>${pinned.map(m => `<td style="color:var(--cyan);">${m.intelligence.intelIndex} / ${m.intelligence.elo} / ${m.intelligence.coding}</td>`).join('')}</tr>
+            <tr><td class="dim">Intel / Elo / Code</td>${pinned.map(m => `<td style="color:var(--cyan);">${m.intelligence.intelIndex ?? '—'} / ${m.intelligence.elo ?? '—'} / ${m.intelligence.coding ?? '—'}</td>`).join('')}</tr>
             <tr><td class="dim">Decode / Prefill</td>${pinned.map(m => `<td style="color:var(--emerald);font-weight:700;">${m.sim.decodeTps ? `${m.sim.decodeTps} / ${m.sim.prefillTps} t/s` : 'API-Only'}</td>`).join('')}</tr>
             <tr><td class="dim">Footprint (W + KV)</td>${pinned.map(m => `<td style="color:var(--amber);">${m.sim.footprintGiB ? `${m.sim.footprintGiB}G (${m.sim.weightsGiB}G + ${m.sim.kvGiB}G)` : '—'}</td>`).join('')}</tr>
             <tr><td class="dim">Est. TCO Break-Even</td>${tcos.map(t => `<td>${t && t.breakEvenMonths ? `${t.breakEvenMonths} mo ($${t.monthlyElecUsd}/mo elec)` : '—'}</td>`).join('')}</tr>
@@ -868,8 +884,8 @@
         <td class="mono dim">${m.releaseDate}</td>
         <td class="mono">${esc(m.archFamily)} ${m.weightFormat==='binary-1bit' ? '<span class="badge TERNARY" style="border-color:#fb7185;color:#fecdd3;background:rgba(251,113,133,0.16);">1b</span>' : (m.weightFormat==='ternary-1.58' ? '<span class="badge TERNARY">1.58b</span>' : `<span class="muted">(${esc(m.kvArch)})</span>`)}</td>
         <td class="mono">${m.totalParamsB ? `${m.totalParamsB}B / ${m.activeParamsB}B` : 'Closed'}</td>
-        <td class="mono" style="color:var(--cyan);font-weight:700;">${m.intelligence.intelIndex}</td>
-        <td class="mono" style="color:var(--emerald);">${m.verifiedIntelligence ? '' : '~'}${m.intelligence.coding}</td>
+        <td class="mono" style="color:var(--cyan);font-weight:700;">${m.intelligence.intelIndex ?? '—'}</td>
+        <td class="mono" style="color:var(--emerald);">${m.intelligence.coding != null ? (m.verifiedIntelligence ? '' : '~') + m.intelligence.coding : '—'}</td>
         <td class="mono dim">${m.sim.kvGiB ? m.sim.kvGiB + 'G' : '—'}</td>
         <td class="mono" style="color:var(--amber);">${m.sim.footprintGiB ? m.sim.footprintGiB + 'G' : '—'}</td>
         <td class="mono" style="color:var(--emerald);font-weight:700;">${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : '—'}</td>
@@ -922,12 +938,12 @@
         <div class="field"><label>Active Params (B)</label><input id="ed-act" type="number" step="0.1" value="${m.activeParamsB ?? ''}"></div>
         <div class="field"><label>KV GiB @ 128K q8</label><input id="ed-kv128" type="number" step="0.01" value="${m.attention?.kvGiBPer128kQ8 ?? m.kvGiBPer128kQ8 ?? ''}"></div>
         <div class="field"><label>Context (K)</label><input id="ed-ctx" type="number" value="${m.contextK}"></div>
-        <div class="field"><label>Intel Index</label><input id="ed-intel" type="number" value="${m.intelligence.intelIndex}"></div>
-        <div class="field"><label>Arena Elo</label><input id="ed-elo" type="number" value="${m.intelligence.elo}"></div>
-        <div class="field"><label>Reasoning</label><input id="ed-reason" type="number" value="${m.intelligence.reasoning}"></div>
-        <div class="field"><label>Coding</label><input id="ed-code" type="number" value="${m.intelligence.coding}"></div>
-        <div class="field"><label>Agentic</label><input id="ed-agent" type="number" value="${m.intelligence.agentic}"></div>
-        <div class="field"><label>Math</label><input id="ed-math" type="number" value="${m.intelligence.math}"></div>
+        <div class="field"><label>Intel Index</label><input id="ed-intel" type="number" placeholder="N/A" value="${m.intelligence.intelIndex ?? ''}"></div>
+        <div class="field"><label>Arena Elo</label><input id="ed-elo" type="number" placeholder="N/A" value="${m.intelligence.elo ?? ''}"></div>
+        <div class="field"><label>Reasoning</label><input id="ed-reason" type="number" placeholder="N/A" value="${m.intelligence.reasoning ?? ''}"></div>
+        <div class="field"><label>Coding</label><input id="ed-code" type="number" placeholder="N/A" value="${m.intelligence.coding ?? ''}"></div>
+        <div class="field"><label>Agentic</label><input id="ed-agent" type="number" placeholder="N/A" value="${m.intelligence.agentic ?? ''}"></div>
+        <div class="field"><label>Math</label><input id="ed-math" type="number" placeholder="N/A" value="${m.intelligence.math ?? ''}"></div>
         <div class="field"><label>Native MTP</label><select id="ed-mtp"><option value="true" ${m.hasMtp?'selected':''}>Yes</option><option value="false" ${!m.hasMtp?'selected':''}>No</option></select></div>
         <div class="field"><label>HF Repo</label><input id="ed-hf" type="text" value="${esc(m.hfRepo || '')}"></div>
       </div>
@@ -935,12 +951,15 @@
     `, `<button onclick="document.getElementById('modal-backdrop').classList.remove('open')">Cancel</button><button class="primary" id="btn-save-model">Save Model</button>`);
 
     $('btn-save-model').onclick = () => {
+      const parseOptNum = (id) => { const raw = $(id).value.trim(); if (raw === '') return null; const n = Number(raw); return Number.isFinite(n) ? n : null; };
       const intelObj = {
-        intelIndex: Number($('ed-intel').value) || 70, elo: Number($('ed-elo').value) || 1300,
-        reasoning: Number($('ed-reason').value) || 70, coding: Number($('ed-code').value) || 70,
-        agentic: Number($('ed-agent').value) || 70, math: Number($('ed-math').value) || 70,
-        verified: true, source: 'User Edited'
+        ...(m.intelligence || {}),
+        intelIndex: parseOptNum('ed-intel'), elo: parseOptNum('ed-elo'),
+        reasoning: parseOptNum('ed-reason'), coding: parseOptNum('ed-code'),
+        agentic: parseOptNum('ed-agent'), math: parseOptNum('ed-math'),
+        verified: true, source: 'User Edited', evidenceTier: 'user-edited'
       };
+      intelObj.dataCoverage = `${[intelObj.reasoning, intelObj.coding, intelObj.agentic, intelObj.math, intelObj.elo].filter(v => v != null).length}/5`;
       const kvArch = $('ed-kvarch').value;
       const kv128 = $('ed-kv128').value === '' ? null : Number($('ed-kv128').value);
       const updated = ensureUniformModel({
@@ -955,7 +974,7 @@
         activeParamsDecodeB: $('ed-act').value === '' ? null : Number($('ed-act').value),
         contextK: Number($('ed-ctx').value) || 128,
         capabilityScore: intelObj.intelIndex, codingScore: intelObj.coding,
-        intelligence: intelObj, verifiedIntelligence: true,
+        intelligence: intelObj, verifiedIntelligence: true, _userEdited: true,
         linearOrSparseAttn: kvArch !== 'gqa', hasMtp: $('ed-mtp').value === 'true',
         hfRepo: $('ed-hf').value.trim() || null, notes: $('ed-notes').value.trim()
       });
@@ -1367,7 +1386,7 @@
           const idx = currentPaletteItems.length;
           currentPaletteItems.push({ kind: 'model', model: m });
           html += `<div class="search-dd-item" data-pal-idx="${idx}">
-            <div style="min-width:0;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.name)}</div><div class="mono muted" style="font-size:10px;">${esc(m.org)} · Intel ${m.intelligence.intelIndex} · ${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : 'API'}</div></div>
+            <div style="min-width:0;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.name)}</div><div class="mono muted" style="font-size:10px;">${esc(m.org)} · Intel ${m.intelligence.intelIndex ?? 'N/A'} · ${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : 'API'}</div></div>
             <span class="badge ${m.sim.tier}">${TIER_META[m.sim.tier].short}</span>
           </div>`;
         }

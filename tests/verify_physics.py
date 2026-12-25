@@ -30,7 +30,23 @@ def check_static_invariants(db: dict):
     for m in models:
         pid = m.get("baseModelId")
         if pid and pid in by_id and not m.get("verifiedIntelligence"):
-            assert m["intelligence"]["intelIndex"] <= by_id[pid]["intelligence"]["intelIndex"], f"Derivative {m['id']} exceeds parent {pid}"
+            ci_v = m["intelligence"].get("intelIndex")
+            pi_v = by_id[pid]["intelligence"].get("intelIndex")
+            if ci_v is not None and pi_v is not None:
+                assert ci_v <= pi_v, f"Derivative {m['id']} exceeds parent {pid}"
+
+    for m in models:
+        intel = m["intelligence"]
+        assert intel.get("evidenceTier"), f"Missing evidenceTier on {m['id']}"
+        assert intel.get("dataCoverage"), f"Missing dataCoverage on {m['id']}"
+        assert not (str(intel.get("source") or "").startswith("LIVE: LiveBench") and (intel.get("liveBenchmarks") or {}).get("livebenchStale")), f"Stale LiveBench label on {m['id']}"
+    if "laguna-s-2.1" in by_id and "qwen4-35b-a3b" in by_id:
+        lag = by_id["laguna-s-2.1"]["intelligence"]
+        q4 = by_id["qwen4-35b-a3b"]["intelligence"]
+        if lag.get("evidenceTier") != "multi-suite-live":
+            assert lag.get("elo") is None, "Unverified laguna-s-2.1 must not fabricate Elo"
+            assert (lag.get("intelIndex") or 0) < (q4.get("intelIndex") or 0), "Unverified laguna-s-2.1 must not outrank qwen4-35b-a3b"
+        assert q4.get("reasoningTier") == "xhigh" and isinstance(q4.get("externalMetrics"), dict), "qwen4-35b-a3b missing xhigh externalMetrics"
 
     for c in db.get("calibrationAnchors", []):
         for k in ("id", "hardwareId", "modelId", "engineId", "quantId", "ctxTokens", "ppTps", "tgTps"):

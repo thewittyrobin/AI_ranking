@@ -918,8 +918,8 @@
       const proj = P(nx, ny, nz);
       const floor = P(nx, 0, nz);
       let r = 5.2;
-      if (UI.sizeBy === 'intelIndex') r = Math.max(3.8, Math.min(9.5, 3.8 + ((m.intelligence.intelIndex - 40) / 60) * 5.2));
-      else if (UI.sizeBy === 'elo') r = Math.max(3.8, Math.min(9.5, 3.8 + ((m.intelligence.elo - 1100) / 420) * 5.2));
+      if (UI.sizeBy === 'intelIndex') r = m.intelligence.intelIndex != null ? Math.max(3.8, Math.min(9.5, 3.8 + ((m.intelligence.intelIndex - 40) / 60) * 5.2)) : 3.6;
+      else if (UI.sizeBy === 'elo') r = m.intelligence.elo != null ? Math.max(3.8, Math.min(9.5, 3.8 + ((m.intelligence.elo - 1100) / 420) * 5.2)) : 3.3;
       else if (UI.sizeBy === 'activeParamsB') r = m.activeParamsB ? Math.max(3.8, Math.min(9.5, 3.5 + Math.log10(m.activeParamsB + 1) * 2.8)) : 4.5;
       else if (UI.sizeBy === 'totalParamsB') r = m.totalParamsB ? Math.max(3.8, Math.min(9.5, 3.3 + Math.log10(m.totalParamsB + 1) * 2.0)) : 4.5;
       else if (UI.sizeBy === 'contextK') r = Math.max(3.8, Math.min(9.0, 3.2 + Math.log10(Math.max(10, m.contextK || 128)) * 1.9));
