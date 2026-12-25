@@ -24,6 +24,12 @@ def check_static_invariants(db: dict):
         for k in required_model_keys:
             assert k in m, f"Model {m.get('id')} missing required field {k}"
 
+    by_id = {m["id"]: m for m in models}
+    for m in models:
+        pid = m.get("baseModelId")
+        if pid and pid in by_id and not m.get("verifiedIntelligence"):
+            assert m["intelligence"]["intelIndex"] <= by_id[pid]["intelligence"]["intelIndex"], f"Derivative {m['id']} exceeds parent {pid}"
+
     for c in db.get("calibrationAnchors", []):
         for k in ("id", "hardwareId", "modelId", "engineId", "quantId", "ctxTokens", "ppTps", "tgTps"):
             assert k in c, f"Calibration anchor {c.get('id')} missing {k}"

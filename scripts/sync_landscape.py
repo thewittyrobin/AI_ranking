@@ -1,5 +1,7 @@
 import argparse
+import csv
 import datetime
+import io
 import json
 import math
 import os
@@ -15,13 +17,16 @@ MODELS_DEV_URL = "https://models.dev/models.json"
 MODELS_DEV_API_URL = "https://models.dev/api.json"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/models?output_modalities=all"
 HF_RAW_URL = "https://huggingface.co/{repo}/raw/main/config.json"
+LIVEBENCH_CONTENTS_URL = "https://api.github.com/repos/LiveBench/livebench.github.io/contents"
+SWEBENCH_URL = "https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/master/data/leaderboards.json"
+HF_OLLB_URL = "https://datasets-server.huggingface.co/rows?dataset=open-llm-leaderboard%2Fcontents&config=default&split=train&offset=0&length=100"
 HF_DISCOVERY_URLS = [
     "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=35&full=true",
     "https://huggingface.co/api/models?search=bonsai&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
     "https://huggingface.co/api/models?search=ternary&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
     "https://huggingface.co/api/models?search=1.58&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
 ]
-UA = "llm-landscape-sync/2.1 (+https://github.com/thewittyrobin/AI_ranking)"
+UA = "llm-landscape-sync/2.2 (+https://github.com/thewittyrobin/AI_ranking)"
 SKIP_HF_ORGS = {
     "unsloth", "bartowski", "lmstudio-community", "mlx-community", "thebloke",
     "mradermacher", "quantfactory", "ggml-org", "tensorblock", "maziyarpanahi",
@@ -34,10 +39,17 @@ SKIP_REPO_TOKENS = (
 SKIP_OR_SUFFIXES = (":free", ":beta", ":extended", ":nitro", ":floor", ":online")
 
 
-def fetch_json(url: str, timeout: int = 25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+def fetch_text(url: str, timeout: int = 25, use_gh_token: bool = False) -> str:
+    headers = {"User-Agent": UA, "Accept": "application/json,text/csv,*/*"}
+    if use_gh_token and os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        return resp.read().decode("utf-8")
+
+
+def fetch_json(url: str, timeout: int = 25, use_gh_token: bool = False):
+    return json.loads(fetch_text(url, timeout=timeout, use_gh_token=use_gh_token))
 
 
 def norm_key(s: str) -> str:
@@ -49,28 +61,190 @@ def slugify(s: str) -> str:
     return re.sub(r"-{2,}", "-", val)[:72]
 
 
-def parse_or_price_per_m(val):
+def clamp_int(val: float, lo: int, hi: int) -> int:
+    return max(lo, min(hi, int(round(val))))
+
+
+def parse_float(val):
     if val is None or val == "":
         return None
     try:
-        num = float(val)
+        num = float(str(val).strip().rstrip("%"))
     except (TypeError, ValueError):
         return None
-    if num < 0 or math.isnan(num) or math.isinf(num):
+    if math.isnan(num) or math.isinf(num):
+        return None
+    return num
+
+
+def parse_or_price_per_m(val):
+    num = parse_float(val)
+    if num is None or num < 0:
         return None
     return round(num * 1_000_000.0, 4)
 
 
 def parse_models_dev_price(val):
-    if val is None or val == "":
-        return None
-    try:
-        num = float(val)
-    except (TypeError, ValueError):
-        return None
-    if num < 0 or math.isnan(num) or math.isinf(num):
+    num = parse_float(val)
+    if num is None or num < 0:
         return None
     return round(num, 4)
+
+
+def fetch_livebench_index():
+    idx = {}
+    items = fetch_json(LIVEBENCH_CONTENTS_URL, timeout=20, use_gh_token=True)
+    if not isinstance(items, list):
+        return idx, None
+    csv_files = []
+    for it in items:
+        if isinstance(it, dict):
+            nm = str(it.get("name") or "")
+            if re.match(r"^table_\d{4}_\d{2}_\d{2}\.csv$", nm) and it.get("download_url"):
+                csv_files.append((nm, it["download_url"]))
+    if not csv_files:
+        for sub in ("public", "src", "data"):
+            try:
+                sub_items = fetch_json(LIVEBENCH_CONTENTS_URL + "/" + sub, timeout=15, use_gh_token=True)
+                if isinstance(sub_items, list):
+                    for it in sub_items:
+                        nm = str((it or {}).get("name") or "")
+                        if re.match(r"^table_\d{4}_\d{2}_\d{2}\.csv$", nm) and it.get("download_url"):
+                            csv_files.append((nm, it["download_url"]))
+            except Exception:
+                pass
+    if not csv_files:
+        return idx, None
+    csv_files.sort(key=lambda x: x[0])
+    latest_name, latest_url = csv_files[-1]
+    raw_csv = fetch_text(latest_url, timeout=25)
+    reader = csv.DictReader(io.StringIO(raw_csv))
+    rows = list(reader)
+    if not rows:
+        return idx, latest_name
+
+    parsed = []
+    for row in rows:
+        mname = row.get("model") or row.get("Model") or next(iter(row.values()), "")
+        mname = str(mname or "").strip()
+        if not mname:
+            continue
+        buckets = {"reasoning": [], "coding": [], "math": [], "agentic": [], "all": []}
+        direct_global = None
+        for col, val in row.items():
+            if not col or col.lower() in ("model", "organization", "release_date", "license"):
+                continue
+            num = parse_float(val)
+            if num is None:
+                continue
+            cl = col.lower()
+            if "global" in cl and "avg" in cl or cl == "global_average":
+                direct_global = num
+                continue
+            buckets["all"].append(num)
+            if any(k in cl for k in ("reason", "zebra", "spatial", "web_of_lies", "connections")):
+                buckets["reasoning"].append(num)
+            if any(k in cl for k in ("code", "coding", "lcb", "python", "completion")):
+                buckets["coding"].append(num)
+            if any(k in cl for k in ("math", "amps", "olympiad", "smc")):
+                buckets["math"].append(num)
+            if any(k in cl for k in ("if", "instruction", "agent", "data_analysis", "table", "simplify")):
+                buckets["agentic"].append(num)
+        glob = direct_global if direct_global is not None else (sum(buckets["all"]) / len(buckets["all"]) if buckets["all"] else None)
+        if glob is None:
+            continue
+        parsed.append({
+            "name": mname,
+            "global": glob,
+            "reasoning": sum(buckets["reasoning"]) / len(buckets["reasoning"]) if buckets["reasoning"] else glob,
+            "coding": sum(buckets["coding"]) / len(buckets["coding"]) if buckets["coding"] else glob,
+            "math": sum(buckets["math"]) / len(buckets["math"]) if buckets["math"] else glob,
+            "agentic": sum(buckets["agentic"]) / len(buckets["agentic"]) if buckets["agentic"] else glob,
+        })
+
+    if not parsed:
+        return idx, latest_name
+    top_g = max(72.0, max(p["global"] for p in parsed))
+    top_r = max(72.0, max(p["reasoning"] for p in parsed))
+    top_c = max(72.0, max(p["coding"] for p in parsed))
+    top_m = max(72.0, max(p["math"] for p in parsed))
+    top_a = max(72.0, max(p["agentic"] for p in parsed))
+
+    for p in parsed:
+        rec = {
+            "intelIndex": clamp_int(38 + (p["global"] / top_g) * 58, 42, 97),
+            "reasoning": clamp_int(36 + (p["reasoning"] / top_r) * 60, 40, 97),
+            "coding": clamp_int(36 + (p["coding"] / top_c) * 60, 40, 97),
+            "math": clamp_int(36 + (p["math"] / top_m) * 60, 40, 97),
+            "agentic": clamp_int(36 + (p["agentic"] / top_a) * 60, 40, 97),
+            "rawGlobal": round(p["global"], 2),
+            "rawCoding": round(p["coding"], 2),
+            "rawReasoning": round(p["reasoning"], 2),
+            "rawMath": round(p["math"], 2),
+            "sourceName": latest_name,
+        }
+        for key_candidate in (p["name"], p["name"].split("/")[-1], re.sub(r"-\d{4}-\d{2}-\d{2}$", "", p["name"])):
+            nk = norm_key(key_candidate)
+            if nk and (nk not in idx or rec["rawGlobal"] > idx[nk]["rawGlobal"]):
+                idx[nk] = rec
+    return idx, latest_name
+
+
+def fetch_swebench_index():
+    idx = {}
+    payload = fetch_json(SWEBENCH_URL, timeout=20)
+    boards = payload.get("leaderboards", []) if isinstance(payload, dict) else []
+    for board in boards:
+        bname = str((board or {}).get("name") or "").lower()
+        if "verified" not in bname:
+            continue
+        for res in (board.get("results") or []):
+            if not isinstance(res, dict):
+                continue
+            resolved = parse_float(res.get("resolved"))
+            if resolved is None:
+                continue
+            names = [str(res.get("name") or "")]
+            if isinstance(res.get("tags"), list):
+                for t in res["tags"]:
+                    if isinstance(t, str) and t.lower().startswith("model:"):
+                        names.append(t.split(":", 1)[1].strip())
+            for raw_n in names:
+                nk = norm_key(raw_n)
+                if nk and (nk not in idx or resolved > idx[nk]):
+                    idx[nk] = round(resolved, 2)
+    return idx
+
+
+def fetch_hf_ollb_index():
+    idx = {}
+    payload = fetch_json(HF_OLLB_URL, timeout=20)
+    rows = payload.get("rows", []) if isinstance(payload, dict) else []
+    for wrap in rows:
+        row = (wrap or {}).get("row") or {}
+        if not isinstance(row, dict):
+            continue
+        full = str(row.get("fullname") or row.get("eval_name") or "").strip()
+        if not full:
+            continue
+        avg = parse_float(row.get("Average ⬆️") or row.get("Average"))
+        if avg is None:
+            continue
+        math_s = parse_float(row.get("MATH Lvl 5"))
+        bbh = parse_float(row.get("BBH"))
+        ifeval = parse_float(row.get("IFEval"))
+        rec = {
+            "rawAvg": round(avg, 2),
+            "intelIndex": clamp_int(42 + (avg / 75.0) * 50, 44, 94),
+            "reasoning": clamp_int(40 + ((bbh if bbh is not None else avg) / 85.0) * 54, 42, 95),
+            "math": clamp_int(40 + ((math_s if math_s is not None else avg) / 85.0) * 54, 42, 95),
+            "agentic": clamp_int(40 + ((ifeval if ifeval is not None else avg) / 92.0) * 52, 42, 95),
+        }
+        for k in (full, full.split("/")[-1]):
+            nk = norm_key(k)
+            if nk and (nk not in idx or rec["rawAvg"] > idx[nk]["rawAvg"]):
+                idx[nk] = rec
+    return idx
 
 
 def build_openrouter_index(payload):
@@ -119,7 +293,6 @@ def build_models_dev_index(models_payload, api_payload):
                 "input_m": parse_models_dev_price(cost.get("input")),
                 "output_m": parse_models_dev_price(cost.get("output")),
                 "modalities": (info.get("modalities") or {}).get("input") or [],
-                "open_weights": info.get("open_weights"),
             }
             for k in (mid, mid.split("/")[-1], info.get("name")):
                 nk = norm_key(str(k or ""))
@@ -251,12 +424,12 @@ def build_uniform_record(
         else:
             est_intel = 79
     elif tot_b:
-        est_intel = max(58, min(92, int(round(58 + math.log10(max(1.0, tot_b)) * 13.5))))
-    est_elo = max(1140, min(1495, int(round(1060 + est_intel * 4.45))))
-    est_code = max(45, min(93, est_intel - 1))
-    est_reason = max(45, min(93, est_intel))
-    est_agent = max(45, min(92, est_code - 2))
-    est_math = max(45, min(94, est_reason + 1))
+        est_intel = clamp_int(58 + math.log10(max(1.0, tot_b)) * 13.5, 58, 91)
+    est_elo = clamp_int(1060 + est_intel * 4.45, 1140, 1495)
+    est_code = clamp_int(est_intel - 1, 45, 92)
+    est_reason = clamp_int(est_intel, 45, 92)
+    est_agent = clamp_int(est_code - 2, 45, 91)
+    est_math = clamp_int(est_reason + 1, 45, 93)
 
     kv_arch = (geo or {}).get("kvArch") or ("cloud" if is_closed else "gqa")
     kv128 = None if is_closed else ((geo or {}).get("kvGiBPer128kQ8") or 2.0)
@@ -354,10 +527,9 @@ def discover_hf_models(db: dict, existing_keys: set, existing_repos: set, existi
                 continue
             seen_candidates.add(repo_id)
             org, tail = repo_id.split("/", 1)
-            org_l = org.lower()
-            tail_l = tail.lower()
-            if org_l in SKIP_HF_ORGS:
+            if org.lower() in SKIP_HF_ORGS:
                 continue
+            tail_l = tail.lower()
             if any(tok in tail_l for tok in SKIP_REPO_TOKENS):
                 continue
             if repo_id.lower() in existing_repos or norm_key(tail) in existing_keys:
@@ -495,6 +667,97 @@ def discover_openrouter_models(db: dict, or_raw: list, existing_keys: set, exist
     return added
 
 
+def apply_live_benchmarks(db: dict, lb_idx: dict, swe_idx: dict, ollb_idx: dict):
+    matched = 0
+    direct_verified = set()
+    today = datetime.date.today().isoformat()
+
+    for m in db["models"]:
+        keys = [norm_key(m.get("id", "")), norm_key(m.get("name", ""))]
+        if m.get("hfRepo"):
+            keys.append(norm_key(str(m["hfRepo"])))
+            keys.append(norm_key(str(m["hfRepo"]).split("/")[-1]))
+
+        lb_hit = next((lb_idx[k] for k in keys if k in lb_idx), None)
+        swe_hit = next((swe_idx[k] for k in keys if k in swe_idx), None)
+        ollb_hit = next((ollb_idx[k] for k in keys if k in ollb_idx), None)
+
+        if not (lb_hit or swe_hit is not None or ollb_hit):
+            continue
+
+        intel = m.setdefault("intelligence", {})
+        live_meta = intel.setdefault("liveBenchmarks", {})
+        sources = []
+
+        if lb_hit:
+            intel["intelIndex"] = lb_hit["intelIndex"]
+            intel["reasoning"] = lb_hit["reasoning"]
+            intel["coding"] = lb_hit["coding"]
+            intel["math"] = lb_hit["math"]
+            intel["agentic"] = lb_hit["agentic"]
+            intel["elo"] = clamp_int(1060 + lb_hit["intelIndex"] * 4.55, 1140, 1515)
+            live_meta["livebenchGlobal"] = lb_hit["rawGlobal"]
+            live_meta["livebenchTable"] = lb_hit["sourceName"]
+            sources.append("LiveBench")
+        elif ollb_hit:
+            intel["intelIndex"] = ollb_hit["intelIndex"]
+            intel["reasoning"] = ollb_hit["reasoning"]
+            intel["math"] = ollb_hit["math"]
+            intel["agentic"] = ollb_hit["agentic"]
+            intel["elo"] = clamp_int(1060 + ollb_hit["intelIndex"] * 4.55, 1140, 1515)
+            live_meta["openLlmAvg"] = ollb_hit["rawAvg"]
+            sources.append("HF OpenLLM v2")
+
+        if swe_hit is not None:
+            swe_scaled = clamp_int(38 + min(100.0, swe_hit) * 0.65, 42, 97)
+            intel["coding"] = swe_scaled if not lb_hit else clamp_int((intel["coding"] + swe_scaled) / 2.0, 42, 97)
+            intel["agentic"] = clamp_int((intel.get("agentic", swe_scaled) + swe_scaled) / 2.0, 42, 97)
+            live_meta["sweBenchVerified"] = swe_hit
+            sources.append("SWE-bench Verified")
+
+        live_meta["syncedAt"] = today
+        intel["verified"] = True
+        intel["source"] = "LIVE: " + " + ".join(sources)
+        m["verifiedIntelligence"] = True
+        m["capabilityScore"] = intel["intelIndex"]
+        m["codingScore"] = intel["coding"]
+        direct_verified.add(m["id"])
+        matched += 1
+
+    by_id = {m["id"]: m for m in db["models"]}
+    parent_rescaled = 0
+    for m in db["models"]:
+        pid = m.get("baseModelId")
+        if not pid or pid not in by_id or m["id"] in direct_verified:
+            continue
+        parent = by_id[pid]
+        ratio = parse_float(m.get("retentionRatio")) or 0.95
+        ratio = max(0.70, min(0.99, ratio))
+        pi = parent.get("intelligence") or {}
+        ci = m.setdefault("intelligence", {})
+        new_ii = min(int(pi.get("intelIndex", 75)) - 1, clamp_int(pi.get("intelIndex", 75) * ratio, 40, 96))
+        new_re = min(int(pi.get("reasoning", 75)), clamp_int(pi.get("reasoning", 75) * ratio, 40, 96))
+        new_co = min(int(pi.get("coding", 70)), clamp_int(pi.get("coding", 70) * max(0.85, ratio - 0.02), 38, 96))
+        new_ag = min(int(pi.get("agentic", 70)), clamp_int(pi.get("agentic", 70) * ratio, 38, 96))
+        new_ma = min(int(pi.get("math", 75)), clamp_int(pi.get("math", 75) * ratio, 40, 96))
+        new_elo = min(int(pi.get("elo", 1380)) - 6, clamp_int(1060 + new_ii * 4.5, 1140, 1505))
+        if ci.get("intelIndex") != new_ii or ci.get("coding") != new_co:
+            parent_rescaled += 1
+        ci["intelIndex"] = new_ii
+        ci["reasoning"] = new_re
+        ci["coding"] = new_co
+        ci["agentic"] = new_ag
+        ci["math"] = new_ma
+        ci["elo"] = new_elo
+        ci["verified"] = False
+        ci["source"] = f"Parent-scaled ({pid} x {round(ratio * 100, 1)}%)"
+        m["verifiedIntelligence"] = False
+        m["capabilityScore"] = new_ii
+        m["codingScore"] = new_co
+
+    return matched, parent_rescaled
+
+
 def validate_db(db: dict, min_models: int):
     if not isinstance(db, dict):
         raise ValueError("DB root must be a JSON object")
@@ -502,11 +765,13 @@ def validate_db(db: dict, min_models: int):
     if not isinstance(models, list) or len(models) < min_models:
         raise ValueError(f"Sanity gate failed: model count {len(models) if isinstance(models, list) else 0} < {min_models}")
     seen_ids = set()
+    by_id = {}
     for m in models:
         mid = m.get("id")
         if not mid or mid in seen_ids or not re.match(r"^[a-z0-9][a-z0-9._-]*$", mid):
             raise ValueError(f"Invalid or duplicate model id: {mid}")
         seen_ids.add(mid)
+        by_id[mid] = m
         if not m.get("name") or not m.get("org"):
             raise ValueError(f"Model {mid} missing name or org")
         if m.get("weights") != "closed":
@@ -517,6 +782,11 @@ def validate_db(db: dict, min_models: int):
         intel = m.get("intelligence") or {}
         if not isinstance(intel.get("intelIndex"), (int, float)):
             raise ValueError(f"Model {mid} missing intelligence.intelIndex")
+    for m in models:
+        pid = m.get("baseModelId")
+        if pid and pid in by_id and not m.get("verifiedIntelligence"):
+            if m["intelligence"]["intelIndex"] > by_id[pid]["intelligence"]["intelIndex"]:
+                raise ValueError(f"Derivative {m['id']} exceeds parent {pid} intelIndex")
     serialized = json.dumps(db, ensure_ascii=False)
     for banned in ("/home/", "/Users/", "/root/"):
         if banned in serialized:
@@ -529,6 +799,7 @@ def main():
     parser.add_argument("--skip-hf", action="store_true")
     parser.add_argument("--force-hf", action="store_true")
     parser.add_argument("--no-discover", action="store_true")
+    parser.add_argument("--skip-benchmarks", action="store_true")
     parser.add_argument("--max-new-hf", type=int, default=12)
     parser.add_argument("--max-new-or", type=int, default=10)
     args = parser.parse_args()
@@ -560,6 +831,30 @@ def main():
     except Exception as e:
         print(f"WARN models.dev fetch failed: {e}", file=sys.stderr)
 
+    lb_idx, swe_idx, ollb_idx = {}, {}, {}
+    if not args.skip_benchmarks:
+        try:
+            lb_idx, lb_file = fetch_livebench_index()
+            print(f"LiveBench fetched: {len(lb_idx)} keys ({lb_file})")
+            if lb_idx:
+                sources_ok += 1
+        except Exception as e:
+            print(f"WARN LiveBench fetch failed: {e}", file=sys.stderr)
+        try:
+            swe_idx = fetch_swebench_index()
+            print(f"SWE-bench Verified fetched: {len(swe_idx)} keys")
+            if swe_idx:
+                sources_ok += 1
+        except Exception as e:
+            print(f"WARN SWE-bench fetch failed: {e}", file=sys.stderr)
+        try:
+            ollb_idx = fetch_hf_ollb_index()
+            print(f"HF OpenLLM v2 fetched: {len(ollb_idx)} keys")
+            if ollb_idx:
+                sources_ok += 1
+        except Exception as e:
+            print(f"WARN HF OpenLLM v2 fetch failed: {e}", file=sys.stderr)
+
     if sources_ok == 0 and args.skip_hf:
         sys.exit("All upstream feeds failed; aborting without modifying data/db.json")
 
@@ -583,20 +878,8 @@ def main():
         if m.get("hfRepo"):
             keys.append(norm_key(str(m["hfRepo"]).split("/")[-1]))
 
-        or_hit = None
-        for k in keys:
-            if k in or_slug:
-                or_hit = or_slug[k]
-                break
-            if k in or_name:
-                or_hit = or_name[k]
-                break
-
-        md_hit = None
-        for k in keys:
-            if k in md_index:
-                md_hit = md_index[k]
-                break
+        or_hit = next((or_slug[k] for k in keys if k in or_slug), None) or next((or_name[k] for k in keys if k in or_name), None)
+        md_hit = next((md_index[k] for k in keys if k in md_index), None)
 
         new_in = (or_hit or {}).get("prompt_m")
         new_out = (or_hit or {}).get("completion_m")
@@ -651,7 +934,9 @@ def main():
         if or_raw and args.max_new_or > 0:
             new_or_ids = discover_openrouter_models(db, or_raw, existing_keys, existing_ids, args.max_new_or)
 
-    changed = (updated_pricing + updated_ctx + updated_hf + len(new_hf_ids) + len(new_or_ids)) > 0
+    bench_matched, parent_rescaled = apply_live_benchmarks(db, lb_idx, swe_idx, ollb_idx)
+
+    changed = (updated_pricing + updated_ctx + updated_hf + len(new_hf_ids) + len(new_or_ids) + bench_matched + parent_rescaled) > 0
     if changed:
         db.setdefault("meta", {})["lastUpdated"] = datetime.date.today().isoformat()
 
@@ -660,12 +945,9 @@ def main():
 
     print(
         f"Sync summary: pricing={updated_pricing}, context={updated_ctx}, hf_kv={updated_hf}, "
-        f"new_hf={len(new_hf_ids)}, new_or={len(new_or_ids)}, models={len(db['models'])}"
+        f"new_hf={len(new_hf_ids)}, new_or={len(new_or_ids)}, live_bench={bench_matched}, "
+        f"parent_rescaled={parent_rescaled}, models={len(db['models'])}"
     )
-    if new_hf_ids:
-        print("Discovered HF models:", ", ".join(new_hf_ids))
-    if new_or_ids:
-        print("Discovered OpenRouter models:", ", ".join(new_or_ids))
 
     if args.dry_run:
         print("Dry-run complete; data/db.json unchanged.")

@@ -34,7 +34,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Sync upstream catalog, pricing, and HF KV geometry
+      - name: Sync upstream catalog, pricing, live benchmarks, and HF KV geometry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/sync_landscape.py
 
       - name: Build GitHub Pages and standalone offline bundle

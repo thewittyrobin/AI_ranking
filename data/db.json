@@ -4,7 +4,7 @@
     "lastUpdated": "2026-12-24",
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
-    "seedVersion": 5
+    "seedVersion": 6
   },
   "activeHardwareId": "rtx-5060-ti-16g",
   "activeEngineId": "llama-server",
@@ -1893,17 +1893,21 @@
         "speedupFactor": 1.0
       },
       "capabilityScore": 78,
-      "codingScore": 69,
-      "verifiedIntelligence": false,
+      "codingScore": 84,
+      "verifiedIntelligence": true,
       "intelligence": {
         "intelIndex": 78,
         "elo": 1415,
         "reasoning": 78,
-        "coding": 69,
-        "agentic": 66,
+        "coding": 84,
+        "agentic": 75,
         "math": 79,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "verified": true,
+        "source": "LIVE: SWE-bench Verified",
+        "liveBenchmarks": {
+          "sweBenchVerified": 70.8,
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.6,
       "apiOutputPerM": 3.0,
@@ -2148,17 +2152,21 @@
         "speedupFactor": 1.0
       },
       "capabilityScore": 82,
-      "codingScore": 74,
-      "verifiedIntelligence": false,
+      "codingScore": 87,
+      "verifiedIntelligence": true,
       "intelligence": {
         "intelIndex": 82,
         "elo": 1433,
         "reasoning": 82,
-        "coding": 74,
-        "agentic": 75,
+        "coding": 87,
+        "agentic": 81,
         "math": 83,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "verified": true,
+        "source": "LIVE: SWE-bench Verified",
+        "liveBenchmarks": {
+          "sweBenchVerified": 75.6,
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 5.0,
       "apiOutputPerM": 25.0,
@@ -2296,17 +2304,21 @@
         "speedupFactor": 1.55
       },
       "capabilityScore": 79,
-      "codingScore": 71,
-      "verifiedIntelligence": false,
+      "codingScore": 85,
+      "verifiedIntelligence": true,
       "intelligence": {
         "intelIndex": 79,
         "elo": 1419,
         "reasoning": 79,
-        "coding": 71,
-        "agentic": 68,
+        "coding": 85,
+        "agentic": 76,
         "math": 80,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "verified": true,
+        "source": "LIVE: SWE-bench Verified",
+        "liveBenchmarks": {
+          "sweBenchVerified": 72.8,
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.6,
       "apiOutputPerM": 1.92,
@@ -2381,17 +2393,21 @@
         "speedupFactor": 1.0
       },
       "capabilityScore": 76,
-      "codingScore": 68,
-      "verifiedIntelligence": false,
+      "codingScore": 87,
+      "verifiedIntelligence": true,
       "intelligence": {
         "intelIndex": 76,
         "elo": 1406,
         "reasoning": 76,
-        "coding": 68,
-        "agentic": 65,
+        "coding": 87,
+        "agentic": 76,
         "math": 77,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "verified": true,
+        "source": "LIVE: SWE-bench Verified",
+        "liveBenchmarks": {
+          "sweBenchVerified": 75.8,
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.3,
       "apiOutputPerM": 1.2,
@@ -4082,18 +4098,23 @@
         "estAcceptanceRate": 0.65,
         "speedupFactor": 1.55
       },
-      "capabilityScore": 82,
-      "codingScore": 74,
-      "verifiedIntelligence": false,
+      "capabilityScore": 86,
+      "codingScore": 82,
+      "verifiedIntelligence": true,
       "intelligence": {
-        "intelIndex": 82,
-        "elo": 1433,
-        "reasoning": 82,
-        "coding": 74,
-        "agentic": 75,
-        "math": 83,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "intelIndex": 86,
+        "elo": 1451,
+        "reasoning": 83,
+        "coding": 82,
+        "agentic": 89,
+        "math": 95,
+        "verified": true,
+        "source": "LIVE: LiveBench",
+        "liveBenchmarks": {
+          "livebenchGlobal": 66.05,
+          "livebenchTable": "table_2026_06_25.csv",
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.09,
       "apiOutputPerM": 0.18,
@@ -4167,18 +4188,23 @@
         "estAcceptanceRate": 0.65,
         "speedupFactor": 1.55
       },
-      "capabilityScore": 87,
-      "codingScore": 79,
-      "verifiedIntelligence": false,
+      "capabilityScore": 90,
+      "codingScore": 86,
+      "verifiedIntelligence": true,
       "intelligence": {
-        "intelIndex": 87,
-        "elo": 1456,
-        "reasoning": 87,
-        "coding": 79,
-        "agentic": 80,
-        "math": 88,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "intelIndex": 90,
+        "elo": 1470,
+        "reasoning": 93,
+        "coding": 86,
+        "agentic": 90,
+        "math": 95,
+        "verified": true,
+        "source": "LIVE: LiveBench",
+        "liveBenchmarks": {
+          "livebenchGlobal": 72.55,
+          "livebenchTable": "table_2026_06_25.csv",
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.89,
       "apiOutputPerM": 1.5069,
@@ -4252,18 +4278,23 @@
         "estAcceptanceRate": 0.0,
         "speedupFactor": 1.0
       },
-      "capabilityScore": 83,
-      "codingScore": 78,
-      "verifiedIntelligence": false,
+      "capabilityScore": 88,
+      "codingScore": 88,
+      "verifiedIntelligence": true,
       "intelligence": {
-        "intelIndex": 83,
-        "elo": 1438,
-        "reasoning": 83,
-        "coding": 78,
-        "agentic": 75,
-        "math": 84,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "intelIndex": 88,
+        "elo": 1460,
+        "reasoning": 93,
+        "coding": 88,
+        "agentic": 87,
+        "math": 95,
+        "verified": true,
+        "source": "LIVE: LiveBench",
+        "liveBenchmarks": {
+          "livebenchGlobal": 68.76,
+          "livebenchTable": "table_2026_06_25.csv",
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.63,
       "apiOutputPerM": 3.5,
@@ -4338,18 +4369,23 @@
         "estAcceptanceRate": 0.0,
         "speedupFactor": 1.0
       },
-      "capabilityScore": 78,
-      "codingScore": 71,
-      "verifiedIntelligence": false,
+      "capabilityScore": 84,
+      "codingScore": 84,
+      "verifiedIntelligence": true,
       "intelligence": {
-        "intelIndex": 78,
-        "elo": 1415,
-        "reasoning": 76,
-        "coding": 71,
-        "agentic": 68,
-        "math": 77,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "intelIndex": 84,
+        "elo": 1442,
+        "reasoning": 82,
+        "coding": 84,
+        "agentic": 87,
+        "math": 92,
+        "verified": true,
+        "source": "LIVE: LiveBench",
+        "liveBenchmarks": {
+          "livebenchGlobal": 64.18,
+          "livebenchTable": "table_2026_06_25.csv",
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.45,
       "apiOutputPerM": 3.2,
@@ -4593,18 +4629,23 @@
         "estAcceptanceRate": 0.65,
         "speedupFactor": 1.55
       },
-      "capabilityScore": 84,
-      "codingScore": 78,
-      "verifiedIntelligence": false,
+      "capabilityScore": 91,
+      "codingScore": 91,
+      "verifiedIntelligence": true,
       "intelligence": {
-        "intelIndex": 84,
-        "elo": 1442,
-        "reasoning": 84,
-        "coding": 78,
-        "agentic": 79,
-        "math": 85,
-        "verified": false,
-        "source": "Baseline Scalar + Derived Subscores"
+        "intelIndex": 91,
+        "elo": 1474,
+        "reasoning": 87,
+        "coding": 91,
+        "agentic": 89,
+        "math": 95,
+        "verified": true,
+        "source": "LIVE: LiveBench",
+        "liveBenchmarks": {
+          "livebenchGlobal": 73.38,
+          "livebenchTable": "table_2026_06_25.csv",
+          "syncedAt": "2026-12-24"
+        }
       },
       "apiInputPerM": 0.62,
       "apiOutputPerM": 2.42,
@@ -8339,18 +8380,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 89,
-      "codingScore": 88,
+      "capabilityScore": 79,
+      "codingScore": 71,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 89,
-        "elo": 1455,
-        "reasoning": 89,
-        "coding": 88,
-        "agentic": 86,
-        "math": 94,
+        "intelIndex": 79,
+        "elo": 1416,
+        "reasoning": 77,
+        "coding": 71,
+        "agentic": 69,
+        "math": 78,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Parent-scaled (qwen3.8-27b x 97.4%)"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8398,7 +8439,9 @@
         "agentic",
         "vision",
         "low-bit"
-      ]
+      ],
+      "baseModelId": "qwen3.8-27b",
+      "retentionRatio": 0.974
     },
     {
       "id": "bonsai-2-27b",
@@ -8423,18 +8466,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 87,
-      "codingScore": 86,
+      "capabilityScore": 78,
+      "codingScore": 70,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 87,
-        "elo": 1440,
-        "reasoning": 88,
-        "coding": 86,
-        "agentic": 76,
-        "math": 93,
+        "intelIndex": 78,
+        "elo": 1411,
+        "reasoning": 76,
+        "coding": 70,
+        "agentic": 68,
+        "math": 77,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Parent-scaled (qwen3.8-27b x 96.0%)"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8481,7 +8524,9 @@
         "indie",
         "vision",
         "low-bit"
-      ]
+      ],
+      "baseModelId": "qwen3.8-27b",
+      "retentionRatio": 0.96
     },
     {
       "id": "bonsai-2-9b",
@@ -8506,18 +8551,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 79,
-      "codingScore": 78,
+      "capabilityScore": 72,
+      "codingScore": 64,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 79,
-        "elo": 1375,
-        "reasoning": 80,
-        "coding": 78,
-        "agentic": 74,
-        "math": 83,
+        "intelIndex": 72,
+        "elo": 1360,
+        "reasoning": 70,
+        "coding": 64,
+        "agentic": 64,
+        "math": 71,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Unverified Estimate"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8589,18 +8634,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 73,
-      "codingScore": 71,
+      "capabilityScore": 66,
+      "codingScore": 58,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 73,
-        "elo": 1325,
-        "reasoning": 74,
-        "coding": 71,
-        "agentic": 68,
-        "math": 77,
+        "intelIndex": 66,
+        "elo": 1315,
+        "reasoning": 64,
+        "coding": 58,
+        "agentic": 58,
+        "math": 65,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Unverified Estimate"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8672,18 +8717,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 66,
-      "codingScore": 63,
+      "capabilityScore": 60,
+      "codingScore": 52,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 66,
+        "intelIndex": 60,
         "elo": 1275,
-        "reasoning": 67,
-        "coding": 63,
-        "agentic": 62,
-        "math": 70,
+        "reasoning": 58,
+        "coding": 52,
+        "agentic": 53,
+        "math": 59,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Unverified Estimate"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8756,18 +8801,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 80,
-      "codingScore": 82,
+      "capabilityScore": 75,
+      "codingScore": 74,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 80,
-        "elo": 1390,
-        "reasoning": 82,
-        "coding": 82,
-        "agentic": 71,
-        "math": 91,
+        "intelIndex": 75,
+        "elo": 1398,
+        "reasoning": 73,
+        "coding": 74,
+        "agentic": 78,
+        "math": 82,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Parent-scaled (qwen3.6-27b x 89.5%)"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8813,7 +8858,9 @@
         "low-bit",
         "indie",
         "vision"
-      ]
+      ],
+      "baseModelId": "qwen3.6-27b",
+      "retentionRatio": 0.895
     },
     {
       "id": "bonsai-ternary-27b",
@@ -8838,18 +8885,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 84,
-      "codingScore": 84,
+      "capabilityScore": 79,
+      "codingScore": 78,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 84,
-        "elo": 1420,
-        "reasoning": 85,
-        "coding": 84,
-        "agentic": 74,
-        "math": 94,
+        "intelIndex": 79,
+        "elo": 1416,
+        "reasoning": 78,
+        "coding": 78,
+        "agentic": 82,
+        "math": 87,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Parent-scaled (qwen3.6-27b x 94.6%)"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -8895,7 +8942,9 @@
         "1.58-bit",
         "indie",
         "vision"
-      ]
+      ],
+      "baseModelId": "qwen3.6-27b",
+      "retentionRatio": 0.946
     },
     {
       "id": "bonsai-ternary-8b",
@@ -8919,18 +8968,18 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 76,
-      "codingScore": 74,
+      "capabilityScore": 69,
+      "codingScore": 61,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 76,
-        "elo": 1350,
-        "reasoning": 77,
-        "coding": 74,
-        "agentic": 70,
-        "math": 80,
+        "intelIndex": 69,
+        "elo": 1340,
+        "reasoning": 67,
+        "coding": 61,
+        "agentic": 60,
+        "math": 68,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Unverified Estimate"
       },
       "attention": {
         "kvArch": "gqa",
@@ -9170,18 +9219,18 @@
         "text",
         "vision"
       ],
-      "capabilityScore": 86,
-      "codingScore": 86,
+      "capabilityScore": 82,
+      "codingScore": 81,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 86,
-        "elo": 1435,
-        "reasoning": 87,
-        "coding": 86,
-        "agentic": 88,
-        "math": 86,
+        "intelIndex": 82,
+        "elo": 1422,
+        "reasoning": 82,
+        "coding": 81,
+        "agentic": 82,
+        "math": 81,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Unverified Estimate"
       },
       "attention": {
         "kvArch": "hybrid-linear",
@@ -9254,18 +9303,18 @@
       "multimodal": [
         "text"
       ],
-      "capabilityScore": 93,
-      "codingScore": 92,
+      "capabilityScore": 90,
+      "codingScore": 89,
       "verifiedIntelligence": false,
       "intelligence": {
-        "intelIndex": 93,
-        "elo": 1478,
-        "reasoning": 93,
-        "coding": 92,
-        "agentic": 92,
-        "math": 93,
+        "intelIndex": 90,
+        "elo": 1468,
+        "reasoning": 90,
+        "coding": 89,
+        "agentic": 89,
+        "math": 90,
         "verified": false,
-        "source": "Curated 2026 Benchmarks"
+        "source": "Unverified Estimate"
       },
       "attention": {
         "kvArch": "gqa",
@@ -10347,8 +10396,8 @@
           "vllm"
         ]
       },
-      "apiInputPerM": null,
-      "apiOutputPerM": null,
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 0.4,
       "hfRepo": "PrimeIntellect/INTELLECT-4",
       "notes": "Auto-discovered from Hugging Face (PrimeIntellect/INTELLECT-4, 273 likes) with live config.json KV geometry.",
       "tags": [
@@ -11383,6 +11432,734 @@
         "auto-discovered",
         "openrouter",
         "vision"
+      ]
+    },
+    {
+      "id": "claude-sonnet-5.6",
+      "name": "Claude Sonnet 5.6",
+      "org": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 977,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 91,
+      "codingScore": 90,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 91,
+        "elo": 1465,
+        "reasoning": 91,
+        "coding": 90,
+        "agentic": 88,
+        "math": 92,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (anthropic/claude-sonnet-5.6).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 2.0,
+      "apiOutputPerM": 10.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (anthropic/claude-sonnet-5.6).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "claude-sonnet-5.6-batch",
+      "name": "Claude Sonnet 5.6 (batch)",
+      "org": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 977,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (anthropic/claude-sonnet-5.6:batch).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.0,
+      "apiOutputPerM": 5.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (anthropic/claude-sonnet-5.6:batch).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "subq-savant-1.5",
+      "name": "SubQ Savant 1.5",
+      "org": "Subquadratic",
+      "releaseDate": "2026-12-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 4096,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1412,
+        "reasoning": 79,
+        "coding": 78,
+        "agentic": 76,
+        "math": 80,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (subquadratic/subq-savant-1.5).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.05,
+      "apiOutputPerM": 0.25,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (subquadratic/subq-savant-1.5).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gemini-helium-latest",
+      "name": "Gemini Helium Latest",
+      "org": "~Google",
+      "releaseDate": "2026-12-18",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (~google/gemini-helium-latest).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.5,
+      "apiOutputPerM": 7.5,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (~google/gemini-helium-latest).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "org": "Google",
+      "releaseDate": "2026-12-18",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (google/gemini-helium).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.5,
+      "apiOutputPerM": 7.5,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (google/gemini-helium).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gemini-helium-batch",
+      "name": "Gemini Helium (batch)",
+      "org": "Google",
+      "releaseDate": "2026-12-18",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (google/gemini-helium:batch).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.75,
+      "apiOutputPerM": 3.75,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (google/gemini-helium:batch).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "org": "Mistralai",
+      "releaseDate": "2026-12-17",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1412,
+        "reasoning": 79,
+        "coding": 78,
+        "agentic": 76,
+        "math": 80,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (mistralai/mistral-5-flash).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.084,
+      "apiOutputPerM": 0.24,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (mistralai/mistral-5-flash).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "org": "Mistralai",
+      "releaseDate": "2026-12-17",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1412,
+        "reasoning": 79,
+        "coding": 78,
+        "agentic": 76,
+        "math": 80,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (mistralai/mistral-5-nano).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.042,
+      "apiOutputPerM": 0.12,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (mistralai/mistral-5-nano).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "nex-ic",
+      "name": "Nex-IC",
+      "org": "Nex Agi",
+      "releaseDate": "2026-12-17",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 256,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (nex-agi/nex-ic).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.6,
+      "apiOutputPerM": 2.4,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (nex-agi/nex-ic).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "sage2",
+      "name": "Sage2",
+      "org": "Levanto",
+      "releaseDate": "2026-12-17",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 32,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1412,
+        "reasoning": 79,
+        "coding": 78,
+        "agentic": 76,
+        "math": 80,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (levanto/sage2).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 1.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (levanto/sage2).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
       ]
     }
   ]

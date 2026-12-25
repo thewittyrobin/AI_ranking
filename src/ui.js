@@ -633,7 +633,7 @@
       <div class="card">
         <div class="card-title">
           <span>Intelligence Profile</span>
-          <span class="badge subtle">${m.verifiedIntelligence ? 'VERIFIED' : '~DERIVED SUBSCORES'}</span>
+          <span class="badge ${m.verifiedIntelligence ? 'MEASURED' : 'subtle'}">${esc(m.intelligence.source || (m.verifiedIntelligence ? 'VERIFIED' : '~DERIVED'))}</span>
         </div>
         <div class="intel-bars">
           ${[['Reasoning', m.intelligence.reasoning, '#22d3ee'],['Coding', m.intelligence.coding, '#10b981'],['Agentic', m.intelligence.agentic, '#f59e0b'],['Math', m.intelligence.math, '#a78bfa']].map(([lbl, val, col]) => `
