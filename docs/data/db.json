@@ -5,7 +5,7 @@
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
     "seedVersion": 9,
-    "syncRevision": "2026-12-25T06:40:49Z"
+    "syncRevision": "2026-12-25T11:38:59Z"
   },
   "activeHardwareId": "rtx-5060-ti-16g",
   "activeEngineId": "llama-server",
@@ -2919,8 +2919,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.0844,
-      "apiOutputPerM": 0.422,
+      "apiInputPerM": 0.02,
+      "apiOutputPerM": 0.1,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -3408,8 +3408,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.015,
-      "apiOutputPerM": 0.6,
+      "apiInputPerM": 0.12,
+      "apiOutputPerM": 0.52,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -3495,8 +3495,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.15,
-      "apiOutputPerM": 0.6,
+      "apiInputPerM": 0.165,
+      "apiOutputPerM": 0.66,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -4085,8 +4085,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.0,
-      "apiOutputPerM": 0.0,
+      "apiInputPerM": 0.09,
+      "apiOutputPerM": 0.34,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -5003,8 +5003,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.1583,
-      "apiOutputPerM": 0.5275,
+      "apiInputPerM": 0.0,
+      "apiOutputPerM": 0.0,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -6210,8 +6210,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.7385,
-      "apiOutputPerM": 2.2155,
+      "apiInputPerM": 0.68,
+      "apiOutputPerM": 2.09,
       "operational": {
         "recommendedQuants": [
           "UD-Q2_K_XL",
@@ -9746,8 +9746,8 @@
           "mlx-lm"
         ]
       },
-      "apiInputPerM": 0.0,
-      "apiOutputPerM": 0.0,
+      "apiInputPerM": 0.06,
+      "apiOutputPerM": 0.12,
       "hfRepo": "poolside/Laguna-XS-2.1",
       "notes": "Compact 33B/3B active local agentic coding MoE with 262K context and interleaved thinking.",
       "tags": [
@@ -10241,8 +10241,8 @@
           "cloud-api"
         ]
       },
-      "apiInputPerM": 0.1055,
-      "apiOutputPerM": 0.3693,
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 0.35,
       "hfRepo": null,
       "notes": "Next-gen Inception Labs parallel diffusion reasoning model combining low latency with $0.10/$0.35 per 1M pricing.",
       "tags": [
@@ -16922,6 +16922,840 @@
       "apiOutputPerM": 9.0,
       "hfRepo": null,
       "notes": "Auto-discovered live via OpenRouter (google/gemini-omni-1.2-flash).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "lfm2-8b-a1b",
+      "name": "LFM2 8B A1B",
+      "org": "LiquidAI",
+      "releaseDate": "2025-10-07",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "OTHER",
+      "arch": "MoE",
+      "archFamily": "MoE",
+      "totalParamsB": 8.34,
+      "activeParamsB": 1.0,
+      "activeParamsPrefillB": 1.0,
+      "activeParamsDecodeB": 1.0,
+      "contextK": 125,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 3.18,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (HF recurrent_ssm)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 3.18,
+        "nLayers": 24,
+        "nKvHeads": 8,
+        "headDim": 64,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M"
+        ],
+        "recommendedKvType": "q8_0",
+        "minZeroSwapGiB": 8.6,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered [recurrent_ssm] from Hugging Face (LiquidAI/LFM2-8B-A1B, 378 likes) with live config.json KV geometry.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "LiquidAI/LFM2-8B-A1B",
+      "notes": "Auto-discovered [recurrent_ssm] from Hugging Face (LiquidAI/LFM2-8B-A1B, 378 likes) with live config.json KV geometry.",
+      "tags": [
+        "auto-discovered",
+        "huggingface",
+        "moe",
+        "recurrent_ssm"
+      ]
+    },
+    {
+      "id": "lfm2-1.2b",
+      "name": "LFM2 1.2B",
+      "org": "LiquidAI",
+      "releaseDate": "2025-07-10",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "OTHER",
+      "arch": "Dense",
+      "archFamily": "Dense",
+      "totalParamsB": 1.17,
+      "activeParamsB": 1.17,
+      "activeParamsPrefillB": 1.17,
+      "activeParamsDecodeB": 1.17,
+      "contextK": 125,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 2.12,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (HF recurrent_ssm)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 2.12,
+        "nLayers": 16,
+        "nKvHeads": 8,
+        "headDim": 64,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M"
+        ],
+        "recommendedKvType": "q8_0",
+        "minZeroSwapGiB": 2.9,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered [recurrent_ssm] from Hugging Face (LiquidAI/LFM2-1.2B, 370 likes) with live config.json KV geometry.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "LiquidAI/LFM2-1.2B",
+      "notes": "Auto-discovered [recurrent_ssm] from Hugging Face (LiquidAI/LFM2-1.2B, 370 likes) with live config.json KV geometry.",
+      "tags": [
+        "auto-discovered",
+        "huggingface",
+        "recurrent_ssm"
+      ]
+    },
+    {
+      "id": "mem-agent",
+      "name": "mem agent",
+      "org": "driaforall",
+      "releaseDate": "2025-08-29",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Open",
+      "arch": "Dense",
+      "archFamily": "Dense",
+      "totalParamsB": 4.02,
+      "activeParamsB": 4.02,
+      "activeParamsPrefillB": 4.02,
+      "activeParamsDecodeB": 4.02,
+      "contextK": 256,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 9.54,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (HF agent_coding)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 9.54,
+        "nLayers": 36,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 12.1,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered [agent_coding] from Hugging Face (driaforall/mem-agent, 100 likes) with live config.json KV geometry.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "driaforall/mem-agent",
+      "notes": "Auto-discovered [agent_coding] from Hugging Face (driaforall/mem-agent, 100 likes) with live config.json KV geometry.",
+      "tags": [
+        "agent_coding",
+        "auto-discovered",
+        "huggingface"
+      ]
+    },
+    {
+      "id": "midm-k-3.0-pro",
+      "name": "Mi:dm K 3.0 Pro",
+      "org": "Kt",
+      "releaseDate": "2026-11-05",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 256,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (kt/midm-k-3.0-pro).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.2,
+      "apiOutputPerM": 0.8,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (kt/midm-k-3.0-pro).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "gemini-omni-1.1-flash",
+      "name": "Gemini Omni 1.1 Flash",
+      "org": "Google",
+      "releaseDate": "2026-11-04",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 128,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (google/gemini-omni-1.1-flash).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.5,
+      "apiOutputPerM": 9.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (google/gemini-omni-1.1-flash).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "motif-3",
+      "name": "Motif 3",
+      "org": "Motif Technologies",
+      "releaseDate": "2026-11-02",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 256,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (motif-technologies/motif-3).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.3,
+      "apiOutputPerM": 1.2,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (motif-technologies/motif-3).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "glm-5.3-flashx-legal",
+      "name": "GLM 5.3 FlashX Legal",
+      "org": "Z Ai",
+      "releaseDate": "2026-11-02",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (z-ai/glm-5.3-flashx-legal).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.37,
+      "apiOutputPerM": 1.25,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (z-ai/glm-5.3-flashx-legal).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gpt-5.6-cyber",
+      "name": "GPT-5.6 Cyber",
+      "org": "Openai",
+      "releaseDate": "2026-10-29",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 391,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (openai/gpt-5.6-cyber).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 12.5,
+      "apiOutputPerM": 75.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (openai/gpt-5.6-cyber).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "claude-mythos-5",
+      "name": "Claude Mythos 5",
+      "org": "Anthropic",
+      "releaseDate": "2026-10-29",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 977,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (anthropic/claude-mythos-5).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 10.0,
+      "apiOutputPerM": 50.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (anthropic/claude-mythos-5).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "claude-mythos-5.1",
+      "name": "Claude Mythos 5.1",
+      "org": "Anthropic",
+      "releaseDate": "2026-10-29",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 977,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (anthropic/claude-mythos-5.1).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 10.0,
+      "apiOutputPerM": 50.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (anthropic/claude-mythos-5.1).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "particle-1",
+      "name": "Particle-1",
+      "org": "Particle Ai",
+      "releaseDate": "2026-10-28",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (particle-ai/particle-1).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.07,
+      "apiOutputPerM": 0.5,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (particle-ai/particle-1).",
       "tags": [
         "auto-discovered",
         "openrouter",
