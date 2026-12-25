@@ -577,3 +577,29 @@
     button.sm { min-height: 28px; }
     .chip { min-height: 26px; padding: 3px 9px; }
   }
+
+  .global-search-wrap { flex: 1 1 240px; max-width: 400px; min-width: 170px; }
+  .search-input-box {
+    background-color: #0b1324;
+    border: 1px solid rgba(56,189,248,0.52);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .search-input-box:hover { border-color: #38bdf8; }
+  .search-ico { color: #38bdf8; width: 13px; height: 13px; margin-right: 1px; }
+  .search-kbd {
+    font-family: var(--font-mono); font-size: 9.5px; color: #94a3b8;
+    background: #131c2e; border: 1px solid #334155; border-radius: 4px;
+    padding: 0 4px; line-height: 1.5; flex-shrink: 0; pointer-events: none;
+  }
+  .search-dropdown { min-width: min(360px, 92vw); max-height: min(420px, 65dvh); }
+  .search-dd-sec {
+    padding: 4px 10px; font-size: 9.5px; font-family: var(--font-mono); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8;
+    background: #070b12; border-bottom: 1px solid #1e293b;
+  }
+  .search-dd-cmd { color: #e2e8f0; }
+  .search-dd-tag {
+    font-family: var(--font-mono); font-size: 9.5px; color: #67e8f9;
+    background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.4);
+    border-radius: 4px; padding: 1px 5px; flex-shrink: 0;
+  }

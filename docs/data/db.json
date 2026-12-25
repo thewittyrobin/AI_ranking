@@ -4,7 +4,7 @@
     "lastUpdated": "2026-12-24",
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
-    "seedVersion": 4
+    "seedVersion": 5
   },
   "activeHardwareId": "rtx-5060-ti-16g",
   "activeEngineId": "llama-server",
@@ -1339,6 +1339,20 @@
       "bpw": 16.0,
       "quality": 1.0,
       "format": "standard"
+    },
+    {
+      "id": "Q1_0_g128",
+      "name": "Bonsai 1-Bit Binary (Q1_0_g128)",
+      "bpw": 1.125,
+      "quality": 0.9,
+      "format": "ternary-1.58"
+    },
+    {
+      "id": "BONSAI_T1_7",
+      "name": "Bonsai Native Ternary (1.71b)",
+      "bpw": 1.71,
+      "quality": 0.96,
+      "format": "ternary-1.58"
     }
   ],
   "engineProfiles": [
@@ -8300,6 +8314,1815 @@
         "ternary",
         "1.58-bit",
         "apache"
+      ]
+    },
+    {
+      "id": "bonsai-2.5-27b",
+      "name": "Ternary Bonsai 2.5 27B",
+      "org": "PrismML",
+      "releaseDate": "2026-11-24",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 27.3,
+      "activeParamsB": 27.3,
+      "activeParamsPrefillB": 27.3,
+      "activeParamsDecodeB": 27.3,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 2.15,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 89,
+      "codingScore": 88,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 89,
+        "elo": 1455,
+        "reasoning": 89,
+        "coding": 88,
+        "agentic": 86,
+        "math": 94,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 2.15,
+        "nLayers": 64,
+        "nKvHeads": 4,
+        "headDim": 128,
+        "swaLayers": 48,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "DSpark",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 8.9,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Native ternary QAT build of Qwen3.8-27B in 5.9 GB; 82.2 avg on AppWorld & tau3-Bench agentic tool calling.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-2.5-27B",
+      "notes": "Native ternary QAT build of Qwen3.8-27B in 5.9 GB; 82.2 avg on AppWorld & tau3-Bench agentic tool calling.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie",
+        "agentic",
+        "vision",
+        "low-bit"
+      ]
+    },
+    {
+      "id": "bonsai-2-27b",
+      "name": "Ternary Bonsai 2 27B",
+      "org": "PrismML",
+      "releaseDate": "2026-09-17",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 27.3,
+      "activeParamsB": 27.3,
+      "activeParamsPrefillB": 27.3,
+      "activeParamsDecodeB": 27.3,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 2.15,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 87,
+      "codingScore": 86,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 87,
+        "elo": 1440,
+        "reasoning": 88,
+        "coding": 86,
+        "agentic": 76,
+        "math": 93,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 2.15,
+        "nLayers": 64,
+        "nKvHeads": 4,
+        "headDim": 128,
+        "swaLayers": 48,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "DSpark",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 8.9,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Retains 98.2% of Qwen3.8-27B benchmark performance in a 5.9 GB ternary footprint (9x smaller than FP16).",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-2-27B",
+      "notes": "Retains 98.2% of Qwen3.8-27B benchmark performance in a 5.9 GB ternary footprint (9x smaller than FP16).",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie",
+        "vision",
+        "low-bit"
+      ]
+    },
+    {
+      "id": "bonsai-2-9b",
+      "name": "Ternary Bonsai 2 9B",
+      "org": "PrismML",
+      "releaseDate": "2026-10-15",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 9.0,
+      "activeParamsB": 9.0,
+      "activeParamsPrefillB": 9.0,
+      "activeParamsDecodeB": 9.0,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 1.1,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1375,
+        "reasoning": 80,
+        "coding": 78,
+        "agentic": 74,
+        "math": 83,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 1.1,
+        "nLayers": 36,
+        "nKvHeads": 4,
+        "headDim": 128,
+        "swaLayers": 27,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 3.3,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "On-device ternary reasoning/vision/tool model; up to 124 t/s desktop and 34 t/s on mobile.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-2-9B",
+      "notes": "On-device ternary reasoning/vision/tool model; up to 124 t/s desktop and 34 t/s on mobile.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie",
+        "edge",
+        "vision"
+      ]
+    },
+    {
+      "id": "bonsai-2-4b",
+      "name": "Ternary Bonsai 2 4B",
+      "org": "PrismML",
+      "releaseDate": "2026-10-15",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 4.0,
+      "activeParamsB": 4.0,
+      "activeParamsPrefillB": 4.0,
+      "activeParamsDecodeB": 4.0,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 0.65,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 73,
+      "codingScore": 71,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 73,
+        "elo": 1325,
+        "reasoning": 74,
+        "coding": 71,
+        "agentic": 68,
+        "math": 77,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 0.65,
+        "nLayers": 32,
+        "nKvHeads": 4,
+        "headDim": 128,
+        "swaLayers": 24,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 1.6,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Ultra-compact ternary QAT model for phones, laptops, and wearables under ~1 GB.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-2-4B",
+      "notes": "Ultra-compact ternary QAT model for phones, laptops, and wearables under ~1 GB.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie",
+        "edge",
+        "vision"
+      ]
+    },
+    {
+      "id": "bonsai-2-2b",
+      "name": "Ternary Bonsai 2 2B",
+      "org": "PrismML",
+      "releaseDate": "2026-10-15",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 2.0,
+      "activeParamsB": 2.0,
+      "activeParamsPrefillB": 2.0,
+      "activeParamsDecodeB": 2.0,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 0.42,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 66,
+      "codingScore": 63,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 66,
+        "elo": 1275,
+        "reasoning": 67,
+        "coding": 63,
+        "agentic": 62,
+        "math": 70,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 0.42,
+        "nLayers": 28,
+        "nKvHeads": 2,
+        "headDim": 128,
+        "swaLayers": 21,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 0.9,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Pocket ternary agent reaching 276 t/s desktop and 120 t/s mobile with vision and tool calling.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-2-2B",
+      "notes": "Pocket ternary agent reaching 276 t/s desktop and 120 t/s mobile with vision and tool calling.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie",
+        "edge",
+        "mobile",
+        "vision"
+      ]
+    },
+    {
+      "id": "bonsai-1bit-27b",
+      "name": "1-Bit Bonsai 27B",
+      "org": "PrismML",
+      "releaseDate": "2026-07-14",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 27.3,
+      "activeParamsB": 27.3,
+      "activeParamsPrefillB": 27.3,
+      "activeParamsDecodeB": 27.3,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 2.15,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 80,
+      "codingScore": 82,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 80,
+        "elo": 1390,
+        "reasoning": 82,
+        "coding": 82,
+        "agentic": 71,
+        "math": 91,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 2.15,
+        "nLayers": 64,
+        "nKvHeads": 4,
+        "headDim": 128,
+        "swaLayers": 48,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "DSpark",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "Q1_0_g128",
+          "BONSAI_T1_7"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 8.9,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Native 1-bit binary Q1_0_g128 (1.125 bpw, 3.9 GB, 14.2x smaller than FP16); retains ~89.5% of Qwen3.6-27B.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Bonsai-27B-gguf",
+      "notes": "Native 1-bit binary Q1_0_g128 (1.125 bpw, 3.9 GB, 14.2x smaller than FP16); retains ~89.5% of Qwen3.6-27B.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "1-bit",
+        "binary",
+        "low-bit",
+        "indie",
+        "vision"
+      ]
+    },
+    {
+      "id": "bonsai-ternary-27b",
+      "name": "Ternary Bonsai 27B",
+      "org": "PrismML",
+      "releaseDate": "2026-07-14",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 27.3,
+      "activeParamsB": 27.3,
+      "activeParamsPrefillB": 27.3,
+      "activeParamsDecodeB": 27.3,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 2.15,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 84,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 84,
+        "elo": 1420,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 74,
+        "math": 94,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 2.15,
+        "nLayers": 64,
+        "nKvHeads": 4,
+        "headDim": 128,
+        "swaLayers": 48,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "DSpark",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 8.9,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Native ternary Qwen3.6-27B (1.71 bpw, 5.9 GB native) retaining 94.6% FP16; MATH-500 99.2, HumanEval+ 93.9.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-27B-gguf",
+      "notes": "Native ternary Qwen3.6-27B (1.71 bpw, 5.9 GB native) retaining 94.6% FP16; MATH-500 99.2, HumanEval+ 93.9.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie",
+        "vision"
+      ]
+    },
+    {
+      "id": "bonsai-ternary-8b",
+      "name": "Ternary Bonsai 8B",
+      "org": "PrismML",
+      "releaseDate": "2026-04-16",
+      "weights": "open",
+      "weightFormat": "ternary-1.58",
+      "license": "Apache 2.0",
+      "arch": "Ternary-Dense",
+      "archFamily": "Ternary-Dense",
+      "totalParamsB": 8.0,
+      "activeParamsB": 8.0,
+      "activeParamsPrefillB": 8.0,
+      "activeParamsDecodeB": 8.0,
+      "contextK": 128,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 2.0,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 76,
+      "codingScore": 74,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 76,
+        "elo": 1350,
+        "reasoning": 77,
+        "coding": 74,
+        "agentic": 70,
+        "math": 80,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 2.0,
+        "nLayers": 36,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "BONSAI_T1_7",
+          "Q1_0_g128",
+          "TQ1_0"
+        ],
+        "recommendedKvType": "q8_0",
+        "minZeroSwapGiB": 4.0,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "First-generation PrismML ternary 8B (+5 pts over 1-bit Bonsai 8B) with native MLX and llama.cpp support.",
+        "supportedEngines": [
+          "llama-server",
+          "mlx-lm",
+          "bitnet-cpp"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "prism-ml/Ternary-Bonsai-8B",
+      "notes": "First-generation PrismML ternary 8B (+5 pts over 1-bit Bonsai 8B) with native MLX and llama.cpp support.",
+      "tags": [
+        "bonsai",
+        "prismml",
+        "ternary",
+        "1.58-bit",
+        "indie"
+      ]
+    },
+    {
+      "id": "lfm2.5-24b-a2b",
+      "name": "LFM2.5-24B-A2B",
+      "org": "Liquid AI",
+      "releaseDate": "2026-10-13",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "LFM Open v1",
+      "arch": "Hybrid-MoE",
+      "archFamily": "Hybrid-MoE",
+      "totalParamsB": 24.0,
+      "activeParamsB": 2.45,
+      "activeParamsPrefillB": 2.45,
+      "activeParamsDecodeB": 2.45,
+      "contextK": 131,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 1.25,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 83,
+      "codingScore": 82,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 83,
+        "elo": 1410,
+        "reasoning": 84,
+        "coding": 82,
+        "agentic": 85,
+        "math": 84,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 1.25,
+        "nLayers": 40,
+        "nKvHeads": 8,
+        "headDim": 64,
+        "swaLayers": 30,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "DSpark",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q8_0",
+        "minZeroSwapGiB": 16.8,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "40-layer hybrid (30 gated short-conv + 10 GQA, 64 experts top-4); 184 t/s on M5 Max, 114 t/s on Ryzen AI Max+ 395.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "LiquidAI/LFM2.5-24B-A2B",
+      "notes": "40-layer hybrid (30 gated short-conv + 10 GQA, 64 experts top-4); 184 t/s on M5 Max, 114 t/s on Ryzen AI Max+ 395.",
+      "tags": [
+        "liquid",
+        "lfm",
+        "conv",
+        "ssm",
+        "hybrid",
+        "moe",
+        "indie",
+        "agentic"
+      ],
+      "nExpertsTotal": 64,
+      "nExpertsActive": 4
+    },
+    {
+      "id": "lfm3-1.7b",
+      "name": "LFM3-1.7B",
+      "org": "Liquid AI",
+      "releaseDate": "2026-10-27",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "LFM Open v1",
+      "arch": "Hybrid-Dense",
+      "archFamily": "Hybrid-Dense",
+      "totalParamsB": 1.73,
+      "activeParamsB": 1.73,
+      "activeParamsPrefillB": 1.73,
+      "activeParamsDecodeB": 1.73,
+      "contextK": 262,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 0.45,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 70,
+      "codingScore": 68,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 70,
+        "elo": 1300,
+        "reasoning": 66,
+        "coding": 68,
+        "agentic": 79,
+        "math": 68,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 0.45,
+        "nLayers": 24,
+        "nKvHeads": 4,
+        "headDim": 64,
+        "swaLayers": 18,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 1.6,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "1.73B dense on-device tool/browser agent with 262K context; scores 38.42 on WebArena-Verified.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "LiquidAI/LFM3-1.7B",
+      "notes": "1.73B dense on-device tool/browser agent with 262K context; scores 38.42 on WebArena-Verified.",
+      "tags": [
+        "liquid",
+        "lfm",
+        "edge",
+        "agentic",
+        "indie",
+        "mobile"
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "org": "Thinking Machines",
+      "releaseDate": "2026-11-20",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "Hybrid-MoE",
+      "archFamily": "Hybrid-MoE",
+      "totalParamsB": 26.4,
+      "activeParamsB": 3.4,
+      "activeParamsPrefillB": 3.4,
+      "activeParamsDecodeB": 3.4,
+      "contextK": 1000,
+      "kvArch": "hybrid-linear",
+      "kvGiBPer128kQ8": 1.4,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 86,
+      "codingScore": 86,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 86,
+        "elo": 1435,
+        "reasoning": 87,
+        "coding": 86,
+        "agentic": 88,
+        "math": 86,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "hybrid-linear",
+        "kvGiBPer128kQ8": 1.4,
+        "nLayers": 24,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 12,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 18.5,
+        "deepRecallNotes": "75% linear / 25% full attention keeps 262K KV compact",
+        "knownGotchas": "Looped Transformer (middle 12L run 3 passes = 5.4B eff. active) + Attention Residuals + native NVFP4/MXFP8; #1 open <100B on DeepSWE v1.1 (48.2%) and Intel/Watt.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "thinkingmachines/Inkling-2-Mini",
+      "notes": "Looped Transformer (middle 12L run 3 passes = 5.4B eff. active) + Attention Residuals + native NVFP4/MXFP8; #1 open <100B on DeepSWE v1.1 (48.2%) and Intel/Watt.",
+      "tags": [
+        "inkling",
+        "thinking-machines",
+        "looped-transformer",
+        "nvfp4",
+        "indie",
+        "vision",
+        "agentic"
+      ]
+    },
+    {
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "org": "Thinking Machines",
+      "releaseDate": "2026-11-01",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "MoE",
+      "archFamily": "MoE",
+      "totalParamsB": 594.0,
+      "activeParamsB": 28.0,
+      "activeParamsPrefillB": 28.0,
+      "activeParamsDecodeB": 28.0,
+      "contextK": 1000,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 4.8,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 93,
+      "codingScore": 92,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 93,
+        "elo": 1478,
+        "reasoning": 93,
+        "coding": 92,
+        "agentic": 92,
+        "math": 93,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 4.8,
+        "nLayers": 64,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 389.0,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "594B US open-weight frontier MoE with 1M context and strong data-quality/statistics accuracy.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": 0.3,
+      "apiOutputPerM": 1.0,
+      "hfRepo": "thinkingmachines/Inkling-2-Small",
+      "notes": "594B US open-weight frontier MoE with 1M context and strong data-quality/statistics accuracy.",
+      "tags": [
+        "inkling",
+        "thinking-machines",
+        "moe",
+        "indie",
+        "frontier"
+      ]
+    },
+    {
+      "id": "laguna-s-2.1",
+      "name": "Laguna S 2.1",
+      "org": "Poolside",
+      "releaseDate": "2026-07-21",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "OpenMDW-1.1",
+      "arch": "Hybrid-MoE",
+      "archFamily": "Hybrid-MoE",
+      "totalParamsB": 118.0,
+      "activeParamsB": 8.0,
+      "activeParamsPrefillB": 8.0,
+      "activeParamsDecodeB": 8.0,
+      "contextK": 1000,
+      "kvArch": "swa-gqa",
+      "kvGiBPer128kQ8": 3.18,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 90,
+      "codingScore": 93,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 90,
+        "elo": 1460,
+        "reasoning": 89,
+        "coding": 93,
+        "agentic": 91,
+        "math": 88,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "swa-gqa",
+        "kvGiBPer128kQ8": 3.18,
+        "nLayers": 48,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 36,
+        "swaWindow": 512,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "DFlash",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 79.5,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "118B/8B active coding MoE (12 global + 36 SWA-512, 256 experts top-10 + 1 shared); 70.2% Terminal-Bench 2.1, DFlash drafter.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "poolside/Laguna-S-2.1",
+      "notes": "118B/8B active coding MoE (12 global + 36 SWA-512, 256 experts top-10 + 1 shared); 70.2% Terminal-Bench 2.1, DFlash drafter.",
+      "tags": [
+        "poolside",
+        "laguna",
+        "coding",
+        "swa",
+        "moe",
+        "indie",
+        "agentic"
+      ],
+      "nExpertsTotal": 256,
+      "nExpertsActive": 10
+    },
+    {
+      "id": "laguna-xs-2.1",
+      "name": "Laguna XS 2.1",
+      "org": "Poolside",
+      "releaseDate": "2026-07-02",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "OpenMDW-1.1",
+      "arch": "Hybrid-MoE",
+      "archFamily": "Hybrid-MoE",
+      "totalParamsB": 33.0,
+      "activeParamsB": 3.0,
+      "activeParamsPrefillB": 3.0,
+      "activeParamsDecodeB": 3.0,
+      "contextK": 262,
+      "kvArch": "swa-gqa",
+      "kvGiBPer128kQ8": 1.85,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 81,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 81,
+        "elo": 1395,
+        "reasoning": 80,
+        "coding": 84,
+        "agentic": 82,
+        "math": 79,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "swa-gqa",
+        "kvGiBPer128kQ8": 1.85,
+        "nLayers": 36,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 27,
+        "swaWindow": 512,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 23.2,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "Compact 33B/3B active local agentic coding MoE with 262K context and interleaved thinking.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "poolside/Laguna-XS-2.1",
+      "notes": "Compact 33B/3B active local agentic coding MoE with 262K context and interleaved thinking.",
+      "tags": [
+        "poolside",
+        "laguna",
+        "coding",
+        "swa",
+        "moe",
+        "indie"
+      ]
+    },
+    {
+      "id": "arcee-trinity-large",
+      "name": "Trinity Large",
+      "org": "Arcee AI",
+      "releaseDate": "2026-06-15",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "OpenMDW-1.1",
+      "arch": "MoE",
+      "archFamily": "MoE",
+      "totalParamsB": 400.0,
+      "activeParamsB": 13.0,
+      "activeParamsPrefillB": 13.0,
+      "activeParamsDecodeB": 13.0,
+      "contextK": 512,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 4.6,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 89,
+      "codingScore": 88,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 89,
+        "elo": 1450,
+        "reasoning": 89,
+        "coding": 88,
+        "agentic": 88,
+        "math": 89,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 4.6,
+        "nLayers": 60,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 263.4,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "Permissively licensed 400B/13B US open-weight MoE (256 experts top-4, 512K ctx) trained by a small lab for ~$20M.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": 0.6,
+      "apiOutputPerM": 3.6,
+      "hfRepo": "arcee-ai/Trinity-Large-Preview",
+      "notes": "Permissively licensed 400B/13B US open-weight MoE (256 experts top-4, 512K ctx) trained by a small lab for ~$20M.",
+      "tags": [
+        "arcee",
+        "trinity",
+        "moe",
+        "indie",
+        "permissive"
+      ],
+      "nExpertsTotal": 256,
+      "nExpertsActive": 4
+    },
+    {
+      "id": "arcee-trinity-mini",
+      "name": "Trinity Mini",
+      "org": "Arcee AI",
+      "releaseDate": "2025-12-01",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "MoE",
+      "archFamily": "MoE",
+      "totalParamsB": 26.0,
+      "activeParamsB": 3.0,
+      "activeParamsPrefillB": 3.0,
+      "activeParamsDecodeB": 3.0,
+      "contextK": 128,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 2.2,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 77,
+      "codingScore": 77,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 77,
+        "elo": 1365,
+        "reasoning": 76,
+        "coding": 77,
+        "agentic": 79,
+        "math": 75,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 2.2,
+        "nLayers": 32,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q8_0",
+        "minZeroSwapGiB": 19.0,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "26B/3B active Apache 2.0 sparse MoE built for fast self-hosted tool orchestration and structured output.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "arcee-ai/Trinity-Mini",
+      "notes": "26B/3B active Apache 2.0 sparse MoE built for fast self-hosted tool orchestration and structured output.",
+      "tags": [
+        "arcee",
+        "trinity",
+        "moe",
+        "indie",
+        "tool-calling"
+      ]
+    },
+    {
+      "id": "reflection-beam-1.0",
+      "name": "Beam 1.0 (501B-A23B)",
+      "org": "Reflection AI",
+      "releaseDate": "2026-10-16",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "Hybrid-MoE",
+      "archFamily": "Hybrid-MoE",
+      "totalParamsB": 501.3,
+      "activeParamsB": 23.4,
+      "activeParamsPrefillB": 23.4,
+      "activeParamsDecodeB": 23.4,
+      "contextK": 1000,
+      "kvArch": "swa-gqa",
+      "kvGiBPer128kQ8": 4.1,
+      "linearOrSparseAttn": true,
+      "hasMtp": true,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 92,
+      "codingScore": 94,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 92,
+        "elo": 1475,
+        "reasoning": 92,
+        "coding": 94,
+        "agentic": 93,
+        "math": 91,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "swa-gqa",
+        "kvGiBPer128kQ8": 4.1,
+        "nLayers": 52,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 36,
+        "swaWindow": 4096,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": true,
+        "mtpMaxCtx": 131072,
+        "drafterName": "Beam Drafter",
+        "estAcceptanceRate": 0.68,
+        "speedupFactor": 1.45
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 328.4,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "Apache 2.0 501B/23.4B coding & agentic MoE (52L, 256 experts, 1M ctx); 81.6% SWE-bench Verified, 90.6% GPQA Diamond.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": 1.0,
+      "apiOutputPerM": 3.0,
+      "hfRepo": "reflection/Beam-1.0-501B-A23B",
+      "notes": "Apache 2.0 501B/23.4B coding & agentic MoE (52L, 256 experts, 1M ctx); 81.6% SWE-bench Verified, 90.6% GPQA Diamond.",
+      "tags": [
+        "reflection",
+        "beam",
+        "coding",
+        "moe",
+        "indie",
+        "agentic"
+      ],
+      "nExpertsTotal": 256,
+      "nExpertsActive": 8
+    },
+    {
+      "id": "ricursive-ripple-65b",
+      "name": "Ripple-65B Preview",
+      "org": "Ricursive",
+      "releaseDate": "2026-10-20",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "Dense",
+      "archFamily": "Dense",
+      "totalParamsB": 65.0,
+      "activeParamsB": 65.0,
+      "activeParamsPrefillB": 65.0,
+      "activeParamsDecodeB": 65.0,
+      "contextK": 128,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 5.2,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 86,
+      "codingScore": 87,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 86,
+        "elo": 1430,
+        "reasoning": 86,
+        "coding": 87,
+        "agentic": 85,
+        "math": 86,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 5.2,
+        "nLayers": 64,
+        "nKvHeads": 8,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q8_0",
+        "minZeroSwapGiB": 47.2,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "65B local frontier model pretrained on 12T tokens focused on agentic coding and single-workstation execution.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm",
+          "sglang",
+          "mlx-lm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "ricursiveAI/Ripple-65B-Preview",
+      "notes": "65B local frontier model pretrained on 12T tokens focused on agentic coding and single-workstation execution.",
+      "tags": [
+        "ricursive",
+        "ripple",
+        "dense",
+        "indie",
+        "coding"
+      ]
+    },
+    {
+      "id": "inception-mercury-2",
+      "name": "Mercury 2 (Diffusion)",
+      "org": "Inception Labs",
+      "releaseDate": "2026-05-01",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary",
+      "arch": "Diffusion-dLLM",
+      "archFamily": "Diffusion-dLLM",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 128,
+      "kvArch": "diffusion",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 83,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 83,
+        "elo": 1415,
+        "reasoning": 83,
+        "coding": 84,
+        "agentic": 82,
+        "math": 83,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "diffusion",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "Parallel-token diffusion reasoning LLM running at 1,009 tok/s on Blackwell GPUs (5x-10x faster than autoregressive APIs).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.25,
+      "apiOutputPerM": 0.75,
+      "hfRepo": null,
+      "notes": "Parallel-token diffusion reasoning LLM running at 1,009 tok/s on Blackwell GPUs (5x-10x faster than autoregressive APIs).",
+      "tags": [
+        "inception",
+        "mercury",
+        "diffusion",
+        "dllm",
+        "indie",
+        "ultra-fast"
+      ]
+    },
+    {
+      "id": "inception-mercury-3",
+      "name": "Mercury 3 (Diffusion)",
+      "org": "Inception Labs",
+      "releaseDate": "2026-11-15",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary",
+      "arch": "Diffusion-dLLM",
+      "archFamily": "Diffusion-dLLM",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 128,
+      "kvArch": "diffusion",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 88,
+      "codingScore": 88,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 88,
+        "elo": 1448,
+        "reasoning": 88,
+        "coding": 88,
+        "agentic": 87,
+        "math": 88,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "diffusion",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Standard long-context KV scaling",
+        "knownGotchas": "Next-gen Inception Labs parallel diffusion reasoning model combining low latency with $0.10/$0.35 per 1M pricing.",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 0.35,
+      "hfRepo": null,
+      "notes": "Next-gen Inception Labs parallel diffusion reasoning model combining low latency with $0.10/$0.35 per 1M pricing.",
+      "tags": [
+        "inception",
+        "mercury",
+        "diffusion",
+        "dllm",
+        "indie",
+        "ultra-fast"
+      ]
+    },
+    {
+      "id": "rwkv-7-7b",
+      "name": "RWKV-7 7B (Goose)",
+      "org": "RWKV Foundation",
+      "releaseDate": "2026-03-15",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "RNN-Linear",
+      "archFamily": "RNN-Linear",
+      "totalParamsB": 7.2,
+      "activeParamsB": 7.2,
+      "activeParamsPrefillB": 7.2,
+      "activeParamsDecodeB": 7.2,
+      "contextK": 1000,
+      "kvArch": "recurrent-state",
+      "kvGiBPer128kQ8": 0.18,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 72,
+      "codingScore": 70,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 72,
+        "elo": 1320,
+        "reasoning": 71,
+        "coding": 70,
+        "agentic": 68,
+        "math": 72,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "recurrent-state",
+        "kvGiBPer128kQ8": 0.18,
+        "nLayers": 32,
+        "nKvHeads": 1,
+        "headDim": 64,
+        "swaLayers": 32,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 4.8,
+        "deepRecallNotes": "Constant recurrent state (zero KV growth)",
+        "knownGotchas": "Pure linear-attention RNN with fixed-size recurrent state (zero KV cache growth from 2K to 1M+ tokens).",
+        "supportedEngines": [
+          "llama-server",
+          "ollama"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "BlinkDL/rwkv-7-world",
+      "notes": "Pure linear-attention RNN with fixed-size recurrent state (zero KV cache growth from 2K to 1M+ tokens).",
+      "tags": [
+        "rwkv",
+        "rnn",
+        "linear-attention",
+        "zero-kv",
+        "indie",
+        "edge"
+      ]
+    },
+    {
+      "id": "xlstm-7b",
+      "name": "xLSTM 7B",
+      "org": "NXAI",
+      "releaseDate": "2026-04-01",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "Apache 2.0",
+      "arch": "RNN-Linear",
+      "archFamily": "RNN-Linear",
+      "totalParamsB": 7.0,
+      "activeParamsB": 7.0,
+      "activeParamsPrefillB": 7.0,
+      "activeParamsDecodeB": 7.0,
+      "contextK": 1000,
+      "kvArch": "recurrent-state",
+      "kvGiBPer128kQ8": 0.22,
+      "linearOrSparseAttn": true,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 73,
+      "codingScore": 71,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 73,
+        "elo": 1328,
+        "reasoning": 72,
+        "coding": 71,
+        "agentic": 69,
+        "math": 73,
+        "verified": false,
+        "source": "Curated 2026 Benchmarks"
+      },
+      "attention": {
+        "kvArch": "recurrent-state",
+        "kvGiBPer128kQ8": 0.22,
+        "nLayers": 32,
+        "nKvHeads": 1,
+        "headDim": 64,
+        "swaLayers": 32,
+        "swaWindow": 0,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M",
+          "Q8_0"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 4.7,
+        "deepRecallNotes": "Constant recurrent state (zero KV growth)",
+        "knownGotchas": "Matrix-memory exponential-gating RNN with constant recurrent state; ~12x cheaper long-context inference than Transformers.",
+        "supportedEngines": [
+          "llama-server"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "NX-AI/xLSTM-7b",
+      "notes": "Matrix-memory exponential-gating RNN with constant recurrent state; ~12x cheaper long-context inference than Transformers.",
+      "tags": [
+        "xlstm",
+        "nxai",
+        "rnn",
+        "linear-attention",
+        "zero-kv",
+        "indie"
       ]
     }
   ]

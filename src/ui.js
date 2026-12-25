@@ -1251,24 +1251,119 @@
     renderInspector();
   }
 
-  // Search
+  // Unified Model & Function Command Search
   let currentMatches = [];
+  let currentPaletteItems = [];
+
+  function getCommandPaletteCatalog() {
+    const cmds = [
+      { id: 'cmd-detect', title: 'Auto-Detect Hardware / OS Probe', sub: 'WebGPU/WebGL2 + Linux/Win/macOS probe', tag: 'Function', kw: 'detect hardware gpu rig probe os auto', run: () => openHardwareDetectModal() },
+      { id: 'cmd-compare', title: 'Open Side-by-Side Compare Modal', sub: 'Compare up to 3 models + context curves', tag: 'Function', kw: 'compare side by side diff models', run: () => openCompareModal() },
+      { id: 'cmd-hf', title: 'Import Hugging Face config.json', sub: 'Extract exact KV geometry & params', tag: 'Function', kw: 'import hugging face hf config json kv', run: () => openHFImportModal() },
+      { id: 'cmd-bake', title: 'Bake Clean Standalone Offline HTML', sub: 'Export zero-dependency single HTML file', tag: 'Function', kw: 'bake export standalone offline download html', run: () => bakeStandaloneHTML() },
+      { id: 'cmd-share', title: 'Copy Shareable URL (#hash state)', sub: 'Share active rig, axes, view & model', tag: 'Function', kw: 'share link url hash copy', run: () => $('btn-share-link').click() },
+      { id: 'cmd-add-model', title: 'Add New Model to Registry', sub: 'Open Schema 2.0.0 model editor', tag: 'Function', kw: 'add create new model editor', run: () => openModelEditor(null, true) },
+      { id: 'cmd-sync', title: 'Fetch Latest ./data/db.json Feed', sub: 'Sync live upstream catalog now', tag: 'Function', kw: 'sync fetch update live feed db', run: () => syncRemoteFeed(false) },
+      { id: 'cmd-view-iso', title: '3D Cube: Isometric Orbit View', sub: 'Snap ViewCube to 3D ISO angle', tag: 'View', kw: '3d cube iso isometric orbit view', run: () => { switchTab('chart'); UI.viewMode = '3d'; renderControls(); renderActiveChart(); window.LLMCube3D.snapFace('iso'); } },
+      { id: 'cmd-view-xy', title: 'ViewCube: Collapse to XY (2D Front)', sub: 'Z-axis encoded as faux-3D depth', tag: 'View', kw: '2d xy front face z axis snap', run: () => { switchTab('chart'); UI.viewMode = '3d'; renderControls(); renderActiveChart(); window.LLMCube3D.snapFace('xy'); } },
+      { id: 'cmd-view-zy', title: 'ViewCube: Collapse to ZY (2D Side)', sub: 'X-axis encoded as faux-3D depth', tag: 'View', kw: '2d zy side face x axis snap', run: () => { switchTab('chart'); UI.viewMode = '3d'; renderControls(); renderActiveChart(); window.LLMCube3D.snapFace('zy'); } },
+      { id: 'cmd-view-xz', title: 'ViewCube: Collapse to XZ (2D Top)', sub: 'Y-axis encoded as faux-3D depth', tag: 'View', kw: '2d xz top face y axis snap', run: () => { switchTab('chart'); UI.viewMode = '3d'; renderControls(); renderActiveChart(); window.LLMCube3D.snapFace('xz'); } },
+      { id: 'cmd-view-2dsvg', title: 'Switch to Legacy 2D SVG Mode', sub: 'Flat 2D scatter with Pareto & ceilings', tag: 'View', kw: '2d svg legacy flat chart', run: () => { switchTab('chart'); UI.viewMode = '2d'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-rail', title: 'Toggle Controls & Filters Sidebar ([)', sub: 'Show/hide presets, axes & filters', tag: 'UI', kw: 'controls sidebar rail filters toggle', run: () => $('btn-toggle-rail').click() },
+      { id: 'cmd-swap', title: 'Swap X and Y Axes', sub: 'Flip horizontal and vertical plot axes', tag: 'UI', kw: 'swap flip axes x y', run: () => $('btn-swap-axes').click() },
+      { id: 'cmd-reset-view', title: 'Reset Zoom & Camera View', sub: 'Restore default framing', tag: 'UI', kw: 'reset zoom camera view center', run: () => $('btn-zoom-reset').click() },
+      { id: 'cmd-reset-flt', title: 'Reset All Filters', sub: 'Clear org, tier, format & arch filters', tag: 'Filter', kw: 'reset clear filters all', run: () => $('btn-reset-filters').click() },
+      { id: 'cmd-flt-ter', title: 'Filter: 1-Bit & Ternary Models (Bonsai / BitNet)', sub: 'Show only native low-bit models', tag: 'Filter', kw: 'filter ternary 1-bit bonsai bitnet low bit', run: () => { switchTab('chart'); UI.filters.format = 'ternary-1.58'; $('flt-format').value = 'ternary-1.58'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-tab-table', title: 'Go to Model Registry Table', sub: 'Sortable table of all models & specs', tag: 'Tab', kw: 'tab registry table list models', run: () => switchTab('table') },
+      { id: 'cmd-tab-wb', title: 'Go to Hardware, Physics & Calibration', sub: 'Edit GPUs, quants, engines & anchors', tag: 'Tab', kw: 'tab workbench hardware physics calibration rig', run: () => switchTab('workbench') },
+      { id: 'cmd-tab-patch', title: 'Go to Patch, Sync & Self-Bake Hub', sub: 'Drop JSON patches or export HTML', tag: 'Tab', kw: 'tab patch json bake export hub', run: () => switchTab('patch') },
+      { id: 'cmd-mtp', title: `Toggle Speculative Decoding MTP (${DB.activeMtpEnabled ? 'ON' : 'OFF'})`, sub: 'Enable/disable draft/MTP decode boost', tag: 'Sim', kw: 'toggle mtp speculative decoding draft', run: () => $('ctrl-mtp').click() },
+      { id: 'cmd-lora', title: `Toggle LoRA Adapter Penalty (${DB.activeLoraEnabled ? 'ON' : 'OFF'})`, sub: 'Apply LoRA throughput overhead', tag: 'Sim', kw: 'toggle lora adapter penalty', run: () => $('ctrl-lora').click() }
+    ];
+    for (const h of DB.hardwareProfiles) {
+      cmds.push({
+        id: 'rig-' + h.id,
+        title: 'Switch Rig: ' + h.name,
+        sub: `${h.category || 'Rig'} · ${h.ramGiB}G RAM`,
+        tag: 'Rig',
+        kw: `rig gpu hardware switch ${h.name} ${h.category || ''} ${h.id}`,
+        run: () => { DB.activeHardwareId = h.id; saveDB(); fullRefresh(); showToast('Active rig: ' + h.name); }
+      });
+    }
+    return cmds;
+  }
+
   function updateSearchUI() {
     const q = UI.searchQuery.trim();
+    const ql = q.toLowerCase();
     currentMatches = q ? SIM_CACHE.filter(m => matchesQuery(m, q)) : SIM_CACHE;
     $('search-count-badge').textContent = `${currentMatches.length}/${SIM_CACHE.length}`;
     $('btn-search-clear').classList.toggle('show', q.length > 0);
     const dd = $('search-dropdown');
-    if (!q || document.activeElement !== $('global-search')) { dd.classList.remove('open'); return; }
-    const top = currentMatches.slice(0, 10);
-    UI.ddIndex = Math.max(0, Math.min(UI.ddIndex, Math.max(0, top.length - 1)));
-    dd.innerHTML = !top.length ? `<div class="search-dd-item muted" style="cursor:default;">No matching models</div>` : top.map((m, i) => `
-      <div class="search-dd-item ${i === UI.ddIndex ? 'active' : ''}" data-jump-id="${esc(m.id)}">
-        <div><div style="font-weight:600;">${esc(m.name)}</div><div class="mono muted" style="font-size:10px;">${esc(m.org)} · Intel ${m.intelligence.intelIndex} · ${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : 'API'}</div></div>
-        <span class="badge ${m.sim.tier}">${TIER_META[m.sim.tier].short}</span>
-      </div>`).join('');
-    dd.querySelectorAll('[data-jump-id]').forEach(el => { el.onmousedown = (e) => { e.preventDefault(); jumpToModel(el.dataset.jumpId); }; });
-    dd.classList.add('open');
+    if (document.activeElement !== $('global-search')) { dd.classList.remove('open'); return; }
+
+    const allCmds = getCommandPaletteCatalog();
+    const cmdHits = q
+      ? allCmds.filter(c => (c.title + ' ' + c.sub + ' ' + c.kw + ' ' + c.tag).toLowerCase().includes(ql)).slice(0, 6)
+      : allCmds.slice(0, 5);
+    const modelHits = q ? currentMatches.slice(0, 8) : [];
+
+    currentPaletteItems = [];
+    let html = '';
+
+    if (cmdHits.length) {
+      html += `<div class="search-dd-sec">${q ? 'Functions, Views &amp; Rigs' : 'Quick Functions (type to search models or commands)'}</div>`;
+      for (const c of cmdHits) {
+        const idx = currentPaletteItems.length;
+        currentPaletteItems.push({ kind: 'cmd', cmd: c });
+        html += `<div class="search-dd-item search-dd-cmd" data-pal-idx="${idx}">
+          <div style="min-width:0;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.title)}</div><div class="mono muted" style="font-size:9.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.sub)}</div></div>
+          <span class="search-dd-tag">${esc(c.tag)}</span>
+        </div>`;
+      }
+    }
+
+    if (q) {
+      html += `<div class="search-dd-sec">Models (${currentMatches.length})</div>`;
+      if (!modelHits.length) {
+        html += `<div class="search-dd-item muted" style="cursor:default;">No matching models</div>`;
+      } else {
+        for (const m of modelHits) {
+          const idx = currentPaletteItems.length;
+          currentPaletteItems.push({ kind: 'model', model: m });
+          html += `<div class="search-dd-item" data-pal-idx="${idx}">
+            <div style="min-width:0;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.name)}</div><div class="mono muted" style="font-size:10px;">${esc(m.org)} · Intel ${m.intelligence.intelIndex} · ${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : 'API'}</div></div>
+            <span class="badge ${m.sim.tier}">${TIER_META[m.sim.tier].short}</span>
+          </div>`;
+        }
+      }
+    }
+
+    UI.ddIndex = Math.max(0, Math.min(UI.ddIndex, Math.max(0, currentPaletteItems.length - 1)));
+    dd.innerHTML = html;
+    dd.querySelectorAll('[data-pal-idx]').forEach(el => {
+      const idx = Number(el.dataset.palIdx);
+      if (idx === UI.ddIndex) el.classList.add('active');
+      el.onmousedown = (e) => {
+        e.preventDefault();
+        executePaletteItem(currentPaletteItems[idx]);
+      };
+    });
+    dd.classList.toggle('open', currentPaletteItems.length > 0 || q.length > 0);
+  }
+
+  function executePaletteItem(item) {
+    if (!item) return;
+    $('search-dropdown').classList.remove('open');
+    if (item.kind === 'cmd') {
+      UI.searchQuery = '';
+      $('global-search').value = '';
+      $('global-search').blur();
+      item.cmd.run();
+      updateSearchUI();
+    } else if (item.kind === 'model') {
+      jumpToModel(item.model.id);
+    }
   }
 
   function jumpToModel(id) {
@@ -1291,7 +1386,7 @@
   $('global-search').addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); UI.ddIndex++; updateSearchUI(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); UI.ddIndex = Math.max(0, UI.ddIndex - 1); updateSearchUI(); }
-    else if (e.key === 'Enter') { const t = currentMatches[UI.ddIndex] || currentMatches[0]; if (t) jumpToModel(t.id); }
+    else if (e.key === 'Enter') { e.preventDefault(); executePaletteItem(currentPaletteItems[UI.ddIndex] || currentPaletteItems[0]); }
     else if (e.key === 'Escape') { UI.searchQuery = ''; $('global-search').value = ''; $('global-search').blur(); updateSearchUI(); if (UI.tab === 'chart') renderActiveChart(); if (UI.tab === 'table') renderTable(); }
   });
   $('btn-search-clear').onclick = () => { UI.searchQuery = ''; $('global-search').value = ''; updateSearchUI(); if (UI.tab === 'chart') renderActiveChart(); if (UI.tab === 'table') renderTable(); };

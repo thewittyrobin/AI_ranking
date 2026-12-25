@@ -36,6 +36,7 @@ __SEED_JSON__
     <symbol id="ico-patch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
     <symbol id="ico-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
     <symbol id="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   </defs>
 </svg>
 <div class="app-shell">
@@ -60,7 +61,9 @@ __SEED_JSON__
     <div class="topbar-right">
       <div class="global-search-wrap" id="global-search-wrap">
         <div class="search-input-box">
-          <input type="text" id="global-search" placeholder="Search models, ternary, MLA... (/ or Ctrl+K)" autocomplete="off">
+          <svg class="ui-ico search-ico" aria-hidden="true"><use href="#ico-search"/></svg>
+          <input type="text" id="global-search" placeholder="Search models, Bonsai, functions, rigs... (/ or Ctrl+K)" autocomplete="off">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
           <button class="search-clear-btn" id="btn-search-clear" title="Clear (Esc)">×</button>
           <span class="search-count-badge" id="search-count-badge"></span>
         </div>
@@ -236,7 +239,7 @@ __SEED_JSON__
                 <select id="flt-format">
                   <option value="all">All</option>
                   <option value="standard">FP16 / GGUF</option>
-                  <option value="ternary-1.58">Ternary 1.58b</option>
+                  <option value="ternary-1.58">1-Bit / Ternary</option>
                 </select>
               </div>
             </div>
