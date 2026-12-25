@@ -15,7 +15,23 @@ MODELS_DEV_URL = "https://models.dev/models.json"
 MODELS_DEV_API_URL = "https://models.dev/api.json"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/models?output_modalities=all"
 HF_RAW_URL = "https://huggingface.co/{repo}/raw/main/config.json"
-UA = "llm-landscape-sync/2.0 (+https://github.com)"
+HF_DISCOVERY_URLS = [
+    "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=35&full=true",
+    "https://huggingface.co/api/models?search=bonsai&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+    "https://huggingface.co/api/models?search=ternary&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+    "https://huggingface.co/api/models?search=1.58&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
+]
+UA = "llm-landscape-sync/2.1 (+https://github.com/thewittyrobin/AI_ranking)"
+SKIP_HF_ORGS = {
+    "unsloth", "bartowski", "lmstudio-community", "mlx-community", "thebloke",
+    "mradermacher", "quantfactory", "ggml-org", "tensorblock", "maziyarpanahi",
+    "neuralmagic", "hugging-quants", "turboderp", "lone-striker"
+}
+SKIP_REPO_TOKENS = (
+    "gguf", "awq", "gptq", "exl2", "exl3", "bnb-4bit", "4bit", "8bit",
+    "fp8", "int4", "int8", "mlx", "imatrix", "lora", "adapter", "abliterated"
+)
+SKIP_OR_SUFFIXES = (":free", ":beta", ":extended", ":nitro", ":floor", ":online")
 
 
 def fetch_json(url: str, timeout: int = 25):
@@ -26,6 +42,11 @@ def fetch_json(url: str, timeout: int = 25):
 
 def norm_key(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def slugify(s: str) -> str:
+    val = re.sub(r"[^a-z0-9._-]+", "-", (s or "").lower()).strip(".-")
+    return re.sub(r"-{2,}", "-", val)[:72]
 
 
 def parse_or_price_per_m(val):
@@ -55,6 +76,7 @@ def parse_models_dev_price(val):
 def build_openrouter_index(payload):
     by_slug = {}
     by_name = {}
+    raw_list = []
     items = payload.get("data", []) if isinstance(payload, dict) else []
     for item in items:
         if not isinstance(item, dict):
@@ -63,19 +85,24 @@ def build_openrouter_index(payload):
         tail = oid.split("/")[-1]
         entry = {
             "id": oid,
+            "org": oid.split("/")[0] if "/" in oid else "Unknown",
+            "tail": tail,
             "name": str(item.get("name") or tail),
+            "created": item.get("created"),
             "context_length": item.get("context_length"),
             "prompt_m": parse_or_price_per_m((item.get("pricing") or {}).get("prompt")),
             "completion_m": parse_or_price_per_m((item.get("pricing") or {}).get("completion")),
             "modality": str((item.get("architecture") or {}).get("modality") or ""),
+            "description": str(item.get("description") or ""),
         }
+        raw_list.append(entry)
         if tail:
             by_slug[norm_key(tail)] = entry
         if oid:
             by_slug[norm_key(oid)] = entry
         if entry["name"]:
             by_name[norm_key(entry["name"])] = entry
-    return by_slug, by_name
+    return by_slug, by_name, raw_list
 
 
 def build_models_dev_index(models_payload, api_payload):
@@ -92,6 +119,7 @@ def build_models_dev_index(models_payload, api_payload):
                 "input_m": parse_models_dev_price(cost.get("input")),
                 "output_m": parse_models_dev_price(cost.get("output")),
                 "modalities": (info.get("modalities") or {}).get("input") or [],
+                "open_weights": info.get("open_weights"),
             }
             for k in (mid, mid.split("/")[-1], info.get("name")):
                 nk = norm_key(str(k or ""))
@@ -132,26 +160,36 @@ def compute_hf_kv_128k_q8(cfg: dict):
     if not n_layers or not hidden or not n_heads:
         return None
     n_kv = cfg.get("num_key_value_heads") or n_heads
-    head_dim = cfg.get("head_dim") or (hidden // n_heads)
+    head_dim = cfg.get("head_dim") or max(32, int(hidden) // int(n_heads))
     kv_lora_rank = cfg.get("kv_lora_rank")
     qk_rope_dim = cfg.get("qk_rope_head_dim") or 64
     swa_window = cfg.get("sliding_window") or 0
     layer_types = cfg.get("layer_types") or []
-    swa_layers = sum(1 for lt in layer_types if "sliding" in str(lt).lower())
+    swa_layers = sum(1 for lt in layer_types if "sliding" in str(lt).lower() or "linear" in str(lt).lower())
 
     ctx = 131072
     if kv_lora_rank:
         kv_arch = "mla"
-        total_bytes = n_layers * ctx * (kv_lora_rank + qk_rope_dim) * 1.06
+        total_bytes = int(n_layers) * ctx * (int(kv_lora_rank) + int(qk_rope_dim)) * 1.06
     elif swa_window and swa_layers > 0:
         kv_arch = "swa-gqa"
-        full_layers = max(1, n_layers - swa_layers)
-        full_bytes = full_layers * ctx * 2 * n_kv * head_dim * 1.06
-        swa_bytes = swa_layers * min(ctx, swa_window) * 2 * n_kv * head_dim * 1.06
+        full_layers = max(1, int(n_layers) - swa_layers)
+        full_bytes = full_layers * ctx * 2 * int(n_kv) * int(head_dim) * 1.06
+        swa_bytes = swa_layers * min(ctx, int(swa_window)) * 2 * int(n_kv) * int(head_dim) * 1.06
         total_bytes = full_bytes + swa_bytes
+    elif swa_layers > 0:
+        kv_arch = "hybrid-linear"
+        full_layers = max(1, int(n_layers) - swa_layers)
+        total_bytes = full_layers * ctx * 2 * int(n_kv) * int(head_dim) * 1.06
     else:
-        kv_arch = "gqa" if n_kv < n_heads else "mha"
-        total_bytes = n_layers * ctx * 2 * n_kv * head_dim * 1.06
+        kv_arch = "gqa" if int(n_kv) < int(n_heads) else "mha"
+        total_bytes = int(n_layers) * ctx * 2 * int(n_kv) * int(head_dim) * 1.06
+
+    max_pos = cfg.get("max_position_embeddings") or cfg.get("max_sequence_length") or 131072
+    try:
+        ctx_k = max(16, int(round(int(max_pos) / 1024.0)))
+    except (TypeError, ValueError):
+        ctx_k = 128
 
     return {
         "kvArch": kv_arch,
@@ -160,10 +198,301 @@ def compute_hf_kv_128k_q8(cfg: dict):
         "headDim": int(head_dim),
         "swaLayers": int(swa_layers),
         "swaWindow": int(swa_window or 0),
-        "kvGiBPer128kQ8": round(total_bytes / (1024 ** 3), 2),
+        "kvGiBPer128kQ8": max(0.1, round(total_bytes / (1024 ** 3), 2)),
+        "contextK": min(2048, ctx_k),
         "nExpertsTotal": cfg.get("num_local_experts") or cfg.get("n_routed_experts"),
         "nExpertsActive": cfg.get("num_experts_per_tok"),
     }
+
+
+def extract_params_b(repo_id: str, hf_item: dict, cfg: dict):
+    st = hf_item.get("safetensors") or {}
+    total = st.get("total")
+    if isinstance(total, (int, float)) and total >= 3e8:
+        tot_b = round(total / 1e9, 2)
+    else:
+        m = re.search(r"(\d+(?:\.\d+)?)\s*[bB]\b", repo_id)
+        if m:
+            tot_b = round(float(m.group(1)), 2)
+        else:
+            nl = cfg.get("num_hidden_layers") or cfg.get("n_layer")
+            hs = cfg.get("hidden_size") or cfg.get("n_embd")
+            if nl and hs:
+                tot_b = round((12.0 * int(nl) * int(hs) * int(hs)) / 1e9, 2)
+            else:
+                return None, None
+    if tot_b < 0.4 or tot_b > 3000:
+        return None, None
+    act_m = re.search(r"[aA](\d+(?:\.\d+)?)\s*[bB]\b", repo_id)
+    if act_m:
+        act_b = min(tot_b, round(float(act_m.group(1)), 2))
+    else:
+        ne = cfg.get("num_local_experts") or cfg.get("n_routed_experts")
+        na = cfg.get("num_experts_per_tok")
+        if ne and na and int(ne) > int(na):
+            act_b = max(0.5, min(tot_b, round(tot_b * (int(na) / int(ne)) * 1.3, 2)))
+        else:
+            act_b = tot_b
+    return tot_b, act_b
+
+
+def build_uniform_record(
+    mid, name, org, rdate, weights, wfmt, lic, arch, tot_b, act_b, ctx_k,
+    geo, api_in, api_out, hf_repo, notes, tags, source_label
+):
+    is_closed = weights == "closed"
+    is_ter = wfmt == "ternary-1.58"
+    est_intel = 78
+    if is_closed:
+        if api_out is not None and api_out >= 10:
+            est_intel = 91
+        elif api_out is not None and api_out >= 2:
+            est_intel = 85
+        else:
+            est_intel = 79
+    elif tot_b:
+        est_intel = max(58, min(92, int(round(58 + math.log10(max(1.0, tot_b)) * 13.5))))
+    est_elo = max(1140, min(1495, int(round(1060 + est_intel * 4.45))))
+    est_code = max(45, min(93, est_intel - 1))
+    est_reason = max(45, min(93, est_intel))
+    est_agent = max(45, min(92, est_code - 2))
+    est_math = max(45, min(94, est_reason + 1))
+
+    kv_arch = (geo or {}).get("kvArch") or ("cloud" if is_closed else "gqa")
+    kv128 = None if is_closed else ((geo or {}).get("kvGiBPer128kQ8") or 2.0)
+    bpw_ref = 1.71 if is_ter else 4.5
+    min_zero = None if is_closed else round(((tot_b or 7.0) * bpw_ref / 8.0) * 1.15 + (kv128 or 1.5), 1)
+    rec = {
+        "id": mid,
+        "name": name,
+        "org": org,
+        "releaseDate": rdate,
+        "weights": weights,
+        "weightFormat": wfmt,
+        "license": lic,
+        "arch": arch,
+        "archFamily": arch,
+        "totalParamsB": None if is_closed else tot_b,
+        "activeParamsB": None if is_closed else act_b,
+        "activeParamsPrefillB": None if is_closed else act_b,
+        "activeParamsDecodeB": None if is_closed else act_b,
+        "contextK": int(ctx_k or 128),
+        "kvArch": kv_arch,
+        "kvGiBPer128kQ8": kv128,
+        "linearOrSparseAttn": kv_arch not in ("gqa", "mha", "cloud"),
+        "hasMtp": False,
+        "multimodal": ["text", "vision"] if "vision" in tags else ["text"],
+        "capabilityScore": est_intel,
+        "codingScore": est_code,
+        "verifiedIntelligence": False,
+        "intelligence": {
+            "intelIndex": est_intel,
+            "elo": est_elo,
+            "reasoning": est_reason,
+            "coding": est_code,
+            "agentic": est_agent,
+            "math": est_math,
+            "verified": False,
+            "source": source_label,
+        },
+        "attention": {
+            "kvArch": kv_arch,
+            "kvGiBPer128kQ8": kv128,
+            "nLayers": (geo or {}).get("nLayers"),
+            "nKvHeads": (geo or {}).get("nKvHeads"),
+            "headDim": (geo or {}).get("headDim"),
+            "swaLayers": (geo or {}).get("swaLayers", 0),
+            "swaWindow": (geo or {}).get("swaWindow", 0),
+            "kvVerified": bool(geo and not is_closed),
+        },
+        "speculative": {
+            "hasMtp": False,
+            "mtpMaxCtx": 0,
+            "drafterName": None,
+            "estAcceptanceRate": 0.0,
+            "speedupFactor": 1.0,
+        },
+        "operational": {
+            "recommendedQuants": [] if is_closed else (["BONSAI_T1_7", "Q1_0_g128", "TQ1_0"] if is_ter else ["UD-IQ4_XS", "Q4_K_M"]),
+            "recommendedKvType": "Hosted Cloud" if is_closed else ("q4_0" if (ctx_k or 128) >= 256 else "q8_0"),
+            "minZeroSwapGiB": min_zero,
+            "deepRecallNotes": "Auto-discovered live metadata.",
+            "knownGotchas": notes[:220],
+            "supportedEngines": ["cloud-api"] if is_closed else (["llama-server", "mlx-lm", "bitnet-cpp"] if is_ter else ["llama-server", "ik-llama", "vllm"]),
+        },
+        "apiInputPerM": api_in,
+        "apiOutputPerM": api_out,
+        "hfRepo": hf_repo,
+        "notes": notes[:280],
+        "tags": sorted(set(tags)),
+    }
+    if geo and geo.get("nExpertsTotal"):
+        rec["nExpertsTotal"] = int(geo["nExpertsTotal"])
+        rec["nExpertsActive"] = int(geo.get("nExpertsActive") or 2)
+    return rec
+
+
+def discover_hf_models(db: dict, existing_keys: set, existing_repos: set, existing_ids: set, max_new: int):
+    added = []
+    seen_candidates = set()
+    for url in HF_DISCOVERY_URLS:
+        if len(added) >= max_new:
+            break
+        try:
+            items = fetch_json(url, timeout=20)
+        except Exception:
+            continue
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if len(added) >= max_new:
+                break
+            if not isinstance(item, dict):
+                continue
+            repo_id = str(item.get("id") or "")
+            if "/" not in repo_id or repo_id in seen_candidates:
+                continue
+            seen_candidates.add(repo_id)
+            org, tail = repo_id.split("/", 1)
+            org_l = org.lower()
+            tail_l = tail.lower()
+            if org_l in SKIP_HF_ORGS:
+                continue
+            if any(tok in tail_l for tok in SKIP_REPO_TOKENS):
+                continue
+            if repo_id.lower() in existing_repos or norm_key(tail) in existing_keys:
+                continue
+            if item.get("gated") or item.get("private"):
+                continue
+            likes = int(item.get("likes") or 0)
+            if likes < 60:
+                continue
+            try:
+                cfg = fetch_json(HF_RAW_URL.format(repo=repo_id), timeout=12)
+            except Exception:
+                continue
+            if not isinstance(cfg, dict):
+                continue
+            geo = compute_hf_kv_128k_q8(cfg)
+            if not geo:
+                continue
+            tot_b, act_b = extract_params_b(repo_id, item, cfg)
+            if not tot_b or not act_b:
+                continue
+
+            is_ter = any(k in (repo_id + " " + json.dumps(cfg.get("quantization_config") or {})).lower() for k in ("ternary", "bitnet", "1.58", "1-bit", "1bit", "bonsai"))
+            is_moe = bool(geo.get("nExpertsTotal")) or (act_b < tot_b * 0.85)
+            arch = ("Ternary-MoE" if is_moe else "Ternary-Dense") if is_ter else ("MoE" if is_moe else "Dense")
+            wfmt = "ternary-1.58" if is_ter else "fp16-bf16"
+            mid = slugify(tail)
+            if not mid or mid in existing_ids:
+                mid = slugify(repo_id.replace("/", "-"))
+            if not mid or mid in existing_ids:
+                continue
+
+            created = str(item.get("createdAt") or item.get("lastModified") or "")[:10]
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", created):
+                created = datetime.date.today().isoformat()
+            tags_raw = [str(t).lower() for t in (item.get("tags") or [])]
+            lic = "Open"
+            for t in tags_raw:
+                if t.startswith("license:"):
+                    lic = t.split(":", 1)[1].upper()
+                    break
+            tags = ["auto-discovered", "huggingface"]
+            if is_ter:
+                tags.append("ternary")
+            if is_moe:
+                tags.append("moe")
+            if "vision" in tail_l or "vl" in tail_l:
+                tags.append("vision")
+
+            rec = build_uniform_record(
+                mid=mid,
+                name=tail.replace("-", " "),
+                org=org,
+                rdate=created,
+                weights="open",
+                wfmt=wfmt,
+                lic=lic,
+                arch=arch,
+                tot_b=tot_b,
+                act_b=act_b,
+                ctx_k=geo["contextK"],
+                geo=geo,
+                api_in=None,
+                api_out=None,
+                hf_repo=repo_id,
+                notes=f"Auto-discovered from Hugging Face ({repo_id}, {likes} likes) with live config.json KV geometry.",
+                tags=tags,
+                source_label="Auto-Discovered (HF Hub)",
+            )
+            db["models"].append(rec)
+            existing_ids.add(mid)
+            existing_repos.add(repo_id.lower())
+            existing_keys.add(norm_key(tail))
+            added.append(mid)
+    return added
+
+
+def discover_openrouter_models(db: dict, or_raw: list, existing_keys: set, existing_ids: set, max_new: int):
+    added = []
+    cutoff_ts = int((datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=150)).timestamp())
+    candidates = sorted(
+        [e for e in or_raw if isinstance(e.get("created"), (int, float)) and e["created"] >= cutoff_ts],
+        key=lambda e: e["created"],
+        reverse=True,
+    )
+    for e in candidates:
+        if len(added) >= max_new:
+            break
+        oid = e["id"]
+        if any(oid.endswith(s) for s in SKIP_OR_SUFFIXES):
+            continue
+        if "auto" in oid.lower() or "router" in oid.lower() or "guard" in oid.lower():
+            continue
+        if e["prompt_m"] is None or e["completion_m"] is None:
+            continue
+        ctx_raw = e.get("context_length") or 0
+        if ctx_raw < 32768:
+            continue
+        if norm_key(e["tail"]) in existing_keys or norm_key(e["name"]) in existing_keys:
+            continue
+        mid = slugify(e["tail"])
+        if not mid or mid in existing_ids:
+            continue
+        rdate = datetime.datetime.fromtimestamp(e["created"], tz=datetime.timezone.utc).strftime("%Y-%m-%d")
+        org = e["org"].replace("-", " ").title()
+        clean_name = e["name"].split(":", 1)[-1].strip() if ":" in e["name"] else e["name"]
+        tags = ["auto-discovered", "openrouter"]
+        if "image" in e["modality"].lower():
+            tags.append("vision")
+        rec = build_uniform_record(
+            mid=mid,
+            name=clean_name,
+            org=org,
+            rdate=rdate,
+            weights="closed",
+            wfmt="fp16-bf16",
+            lic="Proprietary / API",
+            arch="API",
+            tot_b=None,
+            act_b=None,
+            ctx_k=max(32, int(round(ctx_raw / 1024.0))),
+            geo=None,
+            api_in=e["prompt_m"],
+            api_out=e["completion_m"],
+            hf_repo=None,
+            notes=f"Auto-discovered live via OpenRouter ({oid}).",
+            tags=tags,
+            source_label="Auto-Discovered (OpenRouter)",
+        )
+        db["models"].append(rec)
+        existing_ids.add(mid)
+        existing_keys.add(norm_key(e["tail"]))
+        existing_keys.add(norm_key(clean_name))
+        added.append(mid)
+    return added
 
 
 def validate_db(db: dict, min_models: int):
@@ -175,18 +504,23 @@ def validate_db(db: dict, min_models: int):
     seen_ids = set()
     for m in models:
         mid = m.get("id")
-        if not mid or mid in seen_ids:
+        if not mid or mid in seen_ids or not re.match(r"^[a-z0-9][a-z0-9._-]*$", mid):
             raise ValueError(f"Invalid or duplicate model id: {mid}")
         seen_ids.add(mid)
         if not m.get("name") or not m.get("org"):
             raise ValueError(f"Model {mid} missing name or org")
+        if m.get("weights") != "closed":
+            if not (isinstance(m.get("totalParamsB"), (int, float)) and m["totalParamsB"] > 0):
+                raise ValueError(f"Open model {mid} missing positive totalParamsB")
+            if not (isinstance(m.get("activeParamsB"), (int, float)) and m["activeParamsB"] > 0):
+                raise ValueError(f"Open model {mid} missing positive activeParamsB")
         intel = m.get("intelligence") or {}
         if not isinstance(intel.get("intelIndex"), (int, float)):
             raise ValueError(f"Model {mid} missing intelligence.intelIndex")
     serialized = json.dumps(db, ensure_ascii=False)
     for banned in ("/home/", "/Users/", "/root/"):
         if banned in serialized:
-            raise ValueError(f"Personal path or hostname leak detected: {banned}")
+            raise ValueError(f"Local filesystem path leak detected: {banned}")
 
 
 def main():
@@ -194,18 +528,21 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--skip-hf", action="store_true")
     parser.add_argument("--force-hf", action="store_true")
+    parser.add_argument("--no-discover", action="store_true")
+    parser.add_argument("--max-new-hf", type=int, default=12)
+    parser.add_argument("--max-new-or", type=int, default=10)
     args = parser.parse_args()
 
     db = json.loads(DB_PATH.read_text(encoding="utf-8"))
     orig_count = len(db.get("models", []))
     sources_ok = 0
 
-    or_slug, or_name = {}, {}
+    or_slug, or_name, or_raw = {}, {}, []
     try:
         or_payload = fetch_json(OPENROUTER_URL)
-        or_slug, or_name = build_openrouter_index(or_payload)
+        or_slug, or_name, or_raw = build_openrouter_index(or_payload)
         sources_ok += 1
-        print(f"OpenRouter fetched: {len(or_slug)} index keys")
+        print(f"OpenRouter fetched: {len(or_slug)} index keys ({len(or_raw)} models)")
     except Exception as e:
         print(f"WARN OpenRouter fetch failed: {e}", file=sys.stderr)
 
@@ -230,7 +567,18 @@ def main():
     updated_ctx = 0
     updated_hf = 0
 
+    existing_keys = set()
+    existing_repos = set()
+    existing_ids = set()
+
     for m in db["models"]:
+        existing_ids.add(m["id"])
+        existing_keys.add(norm_key(m.get("id", "")))
+        existing_keys.add(norm_key(m.get("name", "")))
+        if m.get("hfRepo"):
+            existing_repos.add(str(m["hfRepo"]).lower())
+            existing_keys.add(norm_key(str(m["hfRepo"]).split("/")[-1]))
+
         keys = [norm_key(m.get("id", "")), norm_key(m.get("name", ""))]
         if m.get("hfRepo"):
             keys.append(norm_key(str(m["hfRepo"]).split("/")[-1]))
@@ -295,14 +643,30 @@ def main():
                 except Exception:
                     pass
 
-    changed = (updated_pricing + updated_ctx + updated_hf) > 0
+    new_hf_ids = []
+    new_or_ids = []
+    if not args.no_discover and len(db["models"]) < 260:
+        if not args.skip_hf and args.max_new_hf > 0:
+            new_hf_ids = discover_hf_models(db, existing_keys, existing_repos, existing_ids, args.max_new_hf)
+        if or_raw and args.max_new_or > 0:
+            new_or_ids = discover_openrouter_models(db, or_raw, existing_keys, existing_ids, args.max_new_or)
+
+    changed = (updated_pricing + updated_ctx + updated_hf + len(new_hf_ids) + len(new_or_ids)) > 0
     if changed:
         db.setdefault("meta", {})["lastUpdated"] = datetime.date.today().isoformat()
 
     min_models = max(50, int(orig_count * 0.9))
     validate_db(db, min_models)
 
-    print(f"Sync summary: pricing={updated_pricing}, context={updated_ctx}, hf_kv={updated_hf}, models={len(db['models'])}")
+    print(
+        f"Sync summary: pricing={updated_pricing}, context={updated_ctx}, hf_kv={updated_hf}, "
+        f"new_hf={len(new_hf_ids)}, new_or={len(new_or_ids)}, models={len(db['models'])}"
+    )
+    if new_hf_ids:
+        print("Discovered HF models:", ", ".join(new_hf_ids))
+    if new_or_ids:
+        print("Discovered OpenRouter models:", ", ".join(new_or_ids))
+
     if args.dry_run:
         print("Dry-run complete; data/db.json unchanged.")
         return
