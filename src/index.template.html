@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%230c121e'/%3E%3Cpath d='M3.5 3.5v9h9' fill='none' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='9.5' r='1.7' fill='%2310b981'/%3E%3Ccircle cx='9.5' cy='7' r='1.7' fill='%23a78bfa'/%3E%3Ccircle cx='12' cy='4.5' r='2' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%230c121e' stroke='%2322d3ee' stroke-width='1.5'/%3E%3Cpath d='M6.5 6.5v19h19' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'/%3E%3Cpolyline points='9,21 15,16 20,13 24.5,8.5' fill='none' stroke='%2322d3ee' stroke-width='1.6' stroke-opacity='0.75'/%3E%3Ccircle cx='9.5' cy='21' r='2.3' fill='%23f59e0b'/%3E%3Ccircle cx='15' cy='16' r='2.6' fill='%2310b981'/%3E%3Ccircle cx='20' cy='13' r='2.2' fill='%23a78bfa'/%3E%3Ccircle cx='24.5' cy='8.5' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230c121e'/%3E%3Crect x='6' y='6' width='168' height='168' rx='34' fill='none' stroke='%2322d3ee' stroke-opacity='0.65' stroke-width='5'/%3E%3Cpath d='M34 36v110h114' fill='none' stroke='%2394a3b8' stroke-width='5' stroke-linecap='round'/%3E%3Cpolyline points='48,126 82,95 112,77 139,48' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='126' r='11' fill='%23f59e0b' stroke='%23070b12' stroke-width='3'/%3E%3Ccircle cx='82' cy='95' r='13' fill='%2310b981' stroke='%23070b12' stroke-width='3'/%3E%3Ccircle cx='112' cy='77' r='11' fill='%23a78bfa' stroke='%23070b12' stroke-width='3'/%3E%3Ccircle cx='139' cy='48' r='15' fill='%2322d3ee' stroke='%23070b12' stroke-width='3'/%3E%3Ccircle cx='139' cy='48' r='5.5' fill='%23f8fafc'/%3E%3C/svg%3E">
+<title>__SEO_TITLE__</title>
+<meta name="description" content="__SEO_DESC__">
+<meta property="og:title" content="__SEO_TITLE__">
+<meta property="og:description" content="__SEO_DESC__">
+<meta property="og:type" content="website">
+<link rel="canonical" href="__CANONICAL_URL__">
+<script type="application/ld+json">
+__JSON_LD__
+</script>
+<style>
+__STYLES_CSS__
+</style>
+</head>
+<body>
+
+<script id="seed-database" type="application/json">
+__SEED_JSON__
+</script>
+
+<svg id="ui-icon-sprite" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><circle cx="8.5" cy="14.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="13.5" cy="10.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="18" cy="6.5" r="2.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ico-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+    <symbol id="ico-rig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="ico-patch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="ico-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+    <symbol id="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></symbol>
+  </defs>
+</svg>
+<div class="app-shell">
+  <!-- Row 1: Unified Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg class="brand-svg-lg" viewBox="0 0 32 32"><path d="M6 6v20h20" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/><polyline points="9,21 15,16 20,13 25,8" fill="none" stroke="#22d3ee" stroke-width="1.8"/><circle cx="9.5" cy="21" r="2.3" fill="#f59e0b"/><circle cx="15" cy="16" r="2.6" fill="#10b981"/><circle cx="20" cy="13" r="2.2" fill="#a78bfa"/><circle cx="25" cy="8" r="3" fill="#22d3ee"/></svg>
+        <svg class="brand-svg-sm" viewBox="0 0 16 16"><path d="M3 3v10h10" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/><circle cx="6.2" cy="9.8" r="1.8" fill="#10b981"/><circle cx="9.5" cy="7.2" r="1.8" fill="#a78bfa"/><circle cx="12.2" cy="4.4" r="2.1" fill="#22d3ee"/></svg>
+      </div>
+      <span class="brand-title" id="hdr-title">LLM Landscape &amp; Hardware Sim</span>
+      <span class="brand-pill" id="hdr-pill">v2.0.0</span>
+    </div>
+
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="nav-tab active" data-tab="chart" title="Explorer"><svg class="ui-ico" aria-hidden="true"><use href="#ico-chart"/></svg><span class="lbl-full">Explorer</span><span class="lbl-short">Chart</span></button>
+      <button class="nav-tab" data-tab="table" title="Registry"><svg class="ui-ico" aria-hidden="true"><use href="#ico-table"/></svg><span class="lbl-full">Registry</span><span class="lbl-short">Table</span></button>
+      <button class="nav-tab" data-tab="workbench" title="Hardware &amp; Physics"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rig"/></svg><span class="lbl-full">Hardware &amp; Physics</span><span class="lbl-short">Rig</span></button>
+      <button class="nav-tab" data-tab="patch" title="Patch &amp; Bake"><svg class="ui-ico" aria-hidden="true"><use href="#ico-patch"/></svg><span class="lbl-full">Patch &amp; Bake</span><span class="lbl-short">Patch</span></button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="global-search-wrap" id="global-search-wrap">
+        <div class="search-input-box">
+          <input type="text" id="global-search" placeholder="Search models, ternary, MLA... (/ or Ctrl+K)" autocomplete="off">
+          <button class="search-clear-btn" id="btn-search-clear" title="Clear (Esc)">×</button>
+          <span class="search-count-badge" id="search-count-badge"></span>
+        </div>
+        <button id="btn-search-mode" class="sm active" title="Toggle Highlight vs Filter mode">Highlight</button>
+        <div class="search-dropdown" id="search-dropdown"></div>
+      </div>
+      <button id="btn-compare-modal" class="sm" title="Compare"><svg class="ui-ico" aria-hidden="true"><use href="#ico-compare"/></svg><span class="lbl-full">Compare</span> (<span id="compare-count">0</span>/3)</button>
+      <button id="btn-share-link" class="sm" title="Copy shareable URL with current rig, view, and selection"><svg class="ui-ico" aria-hidden="true"><use href="#ico-share"/></svg><span class="lbl-full">Share</span></button>
+      <button id="btn-quick-patch" class="sm primary" title="Patch Hub"><svg class="ui-ico" aria-hidden="true"><use href="#ico-patch"/></svg><span class="lbl-full">Patch</span></button>
+    </div>
+  </header>
+
+  <!-- Row 2: Compact Simulation Strip -->
+  <section class="sim-strip">
+    <button id="btn-toggle-rail" class="sm active" title="Toggle Controls Sidebar ([)">Controls</button>
+    <div class="mode-pills" id="ctrl-view-mode" title="Switch between Unified Orthographic ViewCube (3D + Collapsed 2D) and Legacy 2D SVG">
+      <button data-vmode="3d" class="active">Unified 3D/2D</button>
+      <button data-vmode="2d">2D SVG</button>
+    </div>
+    <div class="ctrl-group"><label>RIG</label><select id="ctrl-hw"></select></div>
+    <button id="btn-detect-hw" class="sm success" title="Auto-detect your OS and GPU or paste exact hardware probe">Detect Rig</button>
+    <div class="ctrl-group"><label>ENG</label><select id="ctrl-engine"></select></div>
+    <div class="ctrl-group"><label>QUANT</label><select id="ctrl-quant"></select></div>
+    <div class="ctx-pills" id="ctrl-ctx">
+      <button data-ctx="32768">32K</button>
+      <button data-ctx="65536">64K</button>
+      <button data-ctx="131072">128K</button>
+      <button data-ctx="262144">256K</button>
+      <button data-ctx="524288">512K</button>
+      <button data-ctx="1048576">1M</button>
+    </div>
+    <button id="ctrl-mtp" class="sm" title="Speculative Decoding / MTP">MTP: ON</button>
+    <button id="ctrl-lora" class="sm" title="Apply LoRA adapter throughput penalty">LoRA: OFF</button>
+    <div class="rig-summary-pill" id="rig-summary-pill"></div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-view">
+    <!-- ==================== TAB 1: 2D / 3D PARETO EXPLORER ==================== -->
+    <div class="tab-pane active" id="pane-chart">
+      <div class="workspace-split">
+        <!-- Collapsible Left Control Rail -->
+        <aside class="control-rail" id="control-rail">
+          <div class="rail-sec">
+            <div class="rail-head"><span>View Presets</span></div>
+            <div class="preset-grid" id="preset-grid">
+              <button class="preset-btn active" data-preset="intel-speed">Intel vs Speed</button>
+              <button class="preset-btn" data-preset="cube-trifecta">3D Trifecta</button>
+              <button class="preset-btn" data-preset="intel-timeline">Timeline</button>
+              <button class="preset-btn" data-preset="coding-vram">Coding vs VRAM</button>
+              <button class="preset-btn" data-preset="reason-active">Reason vs Act</button>
+              <button class="preset-btn" data-preset="elo-speed">Elo vs Speed</button>
+              <button class="preset-btn" data-preset="intel-cost">Intel vs API $</button>
+              <button class="preset-btn" data-preset="intel-eff">Intel/GiB Eff.</button>
+            </div>
+          </div>
+
+          <div class="rail-sec">
+            <div class="rail-head">
+              <span>Axes &amp; Encoding</span>
+              <button class="sm ghost" id="btn-swap-axes" title="Swap X and Y axes">Swap X/Y</button>
+            </div>
+            <div class="rail-field">
+              <label>X-AXIS</label>
+              <select id="axis-x">
+                <option value="decodeTps">Local Decode Speed (t/s, log)</option>
+                <option value="prefillTps">Local Prefill Speed (t/s, log)</option>
+                <option value="footprintGiB">Total Footprint GiB (log)</option>
+                <option value="kvGiB">KV Cache GiB (log)</option>
+                <option value="releaseDate">Release Date</option>
+                <option value="intelIndex">Intelligence Index (0-100)</option>
+                <option value="elo">Arena Elo</option>
+                <option value="reasoning">Reasoning Score (0-100)</option>
+                <option value="coding">Coding Score (0-100)</option>
+                <option value="agentic">Agentic Score (0-100)</option>
+                <option value="math">Math Score (0-100)</option>
+                <option value="intelPerGiB">Intelligence / GiB (log)</option>
+                <option value="totalParamsB">Total Params (B, log)</option>
+                <option value="activeParamsB">Active Params (B, log)</option>
+                <option value="contextK">Context Window (K, log)</option>
+                <option value="apiBlendedPerM">API Blended $/1M Tok (log)</option>
+              </select>
+            </div>
+            <div class="rail-field">
+              <label>Y-AXIS</label>
+              <select id="axis-y">
+                <option value="intelIndex">Intelligence Index (0-100)</option>
+                <option value="elo">Arena Elo</option>
+                <option value="reasoning">Reasoning Score (0-100)</option>
+                <option value="coding">Coding Score (0-100)</option>
+                <option value="agentic">Agentic Score (0-100)</option>
+                <option value="math">Math Score (0-100)</option>
+                <option value="intelPerGiB">Intelligence / GiB (log)</option>
+                <option value="decodeTps">Local Decode Speed (t/s, log)</option>
+                <option value="prefillTps">Local Prefill Speed (t/s, log)</option>
+                <option value="footprintGiB">Total Footprint GiB (log)</option>
+                <option value="kvGiB">KV Cache GiB (log)</option>
+                <option value="activeParamsB">Active Params (B, log)</option>
+                <option value="totalParamsB">Total Params (B, log)</option>
+                <option value="contextK">Context Window (K, log)</option>
+                <option value="apiBlendedPerM">API Blended $/1M Tok (log)</option>
+              </select>
+            </div>
+            <div class="rail-field" id="z-axis-wrap">
+              <label>Z-AXIS (3D CUBE DEPTH)</label>
+              <select id="axis-z">
+                <option value="footprintGiB">Total Footprint GiB (log)</option>
+                <option value="kvGiB">KV Cache GiB (log)</option>
+                <option value="decodeTps">Local Decode Speed (t/s, log)</option>
+                <option value="prefillTps">Local Prefill Speed (t/s, log)</option>
+                <option value="activeParamsB">Active Params (B, log)</option>
+                <option value="totalParamsB">Total Params (B, log)</option>
+                <option value="contextK">Context Window (K, log)</option>
+                <option value="coding">Coding Score (0-100)</option>
+                <option value="reasoning">Reasoning Score (0-100)</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <div class="rail-field">
+                <label>SIZE</label>
+                <select id="axis-size">
+                  <option value="uniform">Uniform</option>
+                  <option value="intelIndex">Intel Index</option>
+                  <option value="elo">Arena Elo</option>
+                  <option value="activeParamsB">Active Params</option>
+                  <option value="totalParamsB">Total Params</option>
+                  <option value="contextK">Context</option>
+                </select>
+              </div>
+              <div class="rail-field">
+                <label>COLOR</label>
+                <select id="axis-color">
+                  <option value="tier">Run Tier</option>
+                  <option value="confidence">Confidence</option>
+                  <option value="format">Format (1.58b)</option>
+                  <option value="intel">Intel Heat</option>
+                  <option value="org">Org</option>
+                  <option value="arch">Arch</option>
+                  <option value="weights">Weights</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail-sec">
+            <div class="rail-head"><span>Overlays</span></div>
+            <div class="toggle-grid">
+              <button id="btn-pareto" class="active">Pareto: ON</button>
+              <button id="btn-ceiling" class="active">Ceiling: ON</button>
+              <button id="btn-thresholds" class="active">Limits: ON</button>
+              <button id="btn-repel" class="active">De-Overlap</button>
+              <button id="btn-labels" style="grid-column:1 / -1;">Labels: Key (Smart)</button>
+            </div>
+          </div>
+
+          <div class="rail-sec">
+            <div class="rail-head">
+              <span>Filters</span>
+              <button class="sm ghost" id="btn-reset-filters">Reset</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <div class="rail-field">
+                <label>WEIGHTS</label>
+                <select id="flt-weights">
+                  <option value="all">All</option>
+                  <option value="open">Open</option>
+                  <option value="closed">Closed</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </div>
+              <div class="rail-field">
+                <label>FORMAT</label>
+                <select id="flt-format">
+                  <option value="all">All</option>
+                  <option value="standard">FP16 / GGUF</option>
+                  <option value="ternary-1.58">Ternary 1.58b</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <div class="rail-field">
+                <label>ARCH</label>
+                <select id="flt-arch">
+                  <option value="all">All</option>
+                  <option value="MoE">MoE</option>
+                  <option value="Dense">Dense</option>
+                  <option value="Ternary">Ternary</option>
+                </select>
+              </div>
+              <div class="rail-field">
+                <label>CONFIDENCE</label>
+                <select id="flt-conf">
+                  <option value="all">All</option>
+                  <option value="calibrated">Verified</option>
+                  <option value="MEASURED">Measured</option>
+                </select>
+              </div>
+            </div>
+            <div class="rail-field">
+              <label>RUNNABILITY TIER</label>
+              <select id="flt-tier">
+                <option value="all">All Tiers</option>
+                <option value="T1_VRAM">T1: Full VRAM</option>
+                <option value="T2_HYBRID_FAST">T2: Hybrid Fast</option>
+                <option value="T3_MMAP_VIABLE">T3: mmap Viable</option>
+                <option value="T4_DISK_CRAWL">T4: Disk Crawl</option>
+                <option value="T5_CLOSED">T5: API-Only</option>
+              </select>
+            </div>
+            <div class="rail-field" style="margin-top:2px;">
+              <label>ORGANIZATIONS</label>
+              <div class="org-chips" id="org-chips"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Full-Bleed Dual Viewport (2D SVG / 3D HiDPI Canvas) -->
+        <div class="chart-area">
+          <div class="chart-hud">
+            <div class="legend-items" id="chart-legend"></div>
+            <div class="hud-right">
+              <span class="mono muted" id="chart-stats"></span>
+              <button class="sm" id="btn-zoom-in" title="Zoom In">+</button>
+              <button class="sm" id="btn-zoom-out" title="Zoom Out">-</button>
+              <button class="sm" id="btn-zoom-reset" title="Reset View (Double-Click)">Reset</button>
+            </div>
+          </div>
+          <div class="viewport-wrap" id="viewport-wrap">
+            <svg id="chart-svg" width="100%" height="100%"></svg>
+            <canvas id="cube-canvas"></canvas>
+            <div class="cube-gizmo" id="cube-gizmo">
+              <div class="gizmo-row">
+                <span class="gizmo-sep">VIEW</span>
+                <button data-face="iso">ISO</button>
+                <button data-face="xy" class="primary">XY</button>
+                <button data-face="zy">ZY</button>
+                <button data-face="xz">XZ</button>
+              </div>
+              <div class="gizmo-row">
+                <span class="gizmo-sep">AXIS</span>
+                <button data-axis="x" class="gizmo-axis-x" title="Snap camera down X axis (ZY 2D)">X</button>
+                <button data-axis="y" class="gizmo-axis-y" title="Snap camera down Y axis (XZ 2D)">Y</button>
+                <button data-axis="z" class="gizmo-axis-z" title="Snap camera down Z axis (XY 2D)">Z</button>
+              </div>
+              <div class="gizmo-row">
+                <span class="gizmo-sep">GRID</span>
+                <button data-grid="floor" class="active" title="Default Y=0 floor grid (face grid when collapsed)">Y=0</button>
+                <button data-grid="auto" title="Auto back-face zero-plane grids">Auto</button>
+                <button data-grid="all" title="All 3 zero-plane grids">All 3</button>
+                <button data-grid="off" title="Hide zero-plane grids">Off</button>
+              </div>
+              <div class="gizmo-hint">Drag: Orbit · Tap Cube / X·Y·Z · Wheel: Zoom</div>
+            </div>
+            <div class="tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+        <!-- On-Demand Right Inspector Drawer (Closed by Default) -->
+        <aside class="inspector" id="inspector"></aside>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: MODEL REGISTRY TABLE ==================== -->
+    <div class="tab-pane" id="pane-table">
+      <div class="sub-toolbar">
+        <button class="primary sm" id="btn-add-model">+ Add Model</button>
+        <button class="sm" id="btn-hf-import-tbl">+ Import HF config.json</button>
+        <div style="flex:1"></div>
+        <span class="mono dim" id="tbl-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">Model</th>
+              <th data-sort="org">Org</th>
+              <th data-sort="releaseDate">Date</th>
+              <th data-sort="archFamily">Arch / Format</th>
+              <th data-sort="totalParamsB">Total / Act</th>
+              <th data-sort="intelIndex">Intel</th>
+              <th data-sort="coding">Code</th>
+              <th data-sort="kvGiB">KV GiB</th>
+              <th data-sort="footprintGiB">Total GiB</th>
+              <th data-sort="decodeTps">Decode t/s</th>
+              <th data-sort="confidence">Conf.</th>
+              <th data-sort="tier">Tier</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: HARDWARE, PHYSICS & CALIBRATION ==================== -->
+    <div class="tab-pane" id="pane-workbench">
+      <div class="pad-container">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Active Hardware Rig</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="sm success" id="btn-wb-detect">Auto-Detect / Probe</button>
+                <button class="sm" id="btn-clone-hw">Clone</button>
+                <button class="sm primary" id="btn-new-hw">+ New Rig</button>
+                <button class="sm danger" id="btn-del-hw">Del</button>
+              </div>
+            </div>
+            <div id="wb-hw-editor"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Live Physics &amp; TCO Parameters</span>
+              <button class="sm" id="btn-reset-params">Reset Defaults</button>
+            </div>
+            <div class="form-grid" id="wb-params-grid"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Quantization Profiles (Standard + Ternary 1.58b)</span>
+              <button class="sm primary" id="btn-add-quant">+ Add Quant</button>
+            </div>
+            <div id="wb-quants-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Inference Engine Profiles</span>
+              <button class="sm primary" id="btn-add-engine">+ Add Engine</button>
+            </div>
+            <div id="wb-engines-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Empirical Calibration Anchors (Measured &amp; Interpolated Ground Truth)</span>
+            <button class="sm primary" id="btn-add-cal">+ Add Anchor</button>
+          </div>
+          <div id="wb-cal-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: PATCH, LIVE SYNC & SELF-BAKE HUB ==================== -->
+    <div class="tab-pane" id="pane-patch">
+      <div class="pad-container">
+        <div class="grid-2">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-title"><span>Drop-In JSON Patch &amp; HF Importer</span></div>
+            <div class="dropzone" id="patch-dropzone">
+              <div style="font-weight:700;font-size:13px;color:var(--cyan);margin-bottom:3px;">Drop .json Patch or HF config.json Here</div>
+              <div class="dim" style="font-size:11px;">Supports Schema v1.0–v2.0 patches (<code>mode: "patch"|"replace"</code>) and Hugging Face <code>config.json</code>.</div>
+              <input type="file" id="patch-file-input" accept=".json,application/json" style="display:none;">
+            </div>
+            <div class="field">
+              <label>PASTE JSON PATCH OR HF CONFIG.JSON</label>
+              <textarea id="patch-textarea" rows="8" class="mono" style="font-size:11px;" placeholder='{ "schemaVersion": "2.0.0", "mode": "patch", "models": [ ... ] }'></textarea>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button class="primary" id="btn-validate-patch">Validate &amp; Preview Diff</button>
+              <button id="btn-parse-hf-text">Parse as HF config.json</button>
+              <button id="btn-clear-patch">Clear</button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-title"><span>Live Feed Sync &amp; Clean Self-Bake</span></div>
+            <p class="dim" style="font-size:11.5px;">
+              Hosted deployments auto-sync daily from <code>./data/db.json</code> with offline <code>localStorage</code> caching. Bake anytime to export a portable zero-dependency single HTML file.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button class="success" id="btn-bake-html" style="padding:9px 14px;font-size:12.5px;">
+                Bake &amp; Download Clean Standalone HTML
+              </button>
+              <button class="primary" id="btn-sync-remote" style="padding:7px 14px;">
+                Fetch Latest ./data/db.json Feed Now
+              </button>
+              <button id="btn-export-db" style="padding:7px 14px;">
+                Export Full Database JSON (v2.0.0)
+              </button>
+              <button id="btn-export-template" style="padding:7px 14px;">
+                Export AI Patch Template JSON (v2.0.0)
+              </button>
+              <button class="danger" id="btn-factory-reset" style="padding:7px 14px;">
+                Reset to Factory Seed (Clear localStorage)
+              </button>
+            </div>
+            <div class="card" style="background:var(--bg);margin-top:2px;">
+              <div class="card-title"><span>Live Database Telemetry</span></div>
+              <div id="patch-db-summary" class="mono" style="font-size:11px;line-height:1.7;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="global-drop-overlay" id="global-drop-overlay">
+  <div class="global-drop-box">
+    <div style="font-size:18px;font-weight:700;color:var(--cyan);margin-bottom:5px;">Drop JSON Patch or HF config.json Anywhere</div>
+    <div class="dim mono" style="font-size:11.5px;">Validates schema or extracts Hugging Face KV/model geometry before applying</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-box">
+    <div class="modal-head">
+      <span id="modal-title">Modal</span>
+      <button id="modal-close" class="sm">Close</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+__SCRIPTS_BLOCK__
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen4-35B-A3B Local VRAM, KV Cache &amp; Speed Simulator | LLM Landscape &amp; Local Hardware Simulator</title>
+<meta name="description" content="Check if your GPU or CPU can run Qwen4-35B-A3B (Alibaba (Qwen)). Architecture: Hybrid-MoE, KV: hybrid-linear, Context: 1024K, Zero-Swap Floor: 22.4 GiB.">
+<link rel="canonical" href="https://thewittyrobin.github.io/AI_ranking/models/qwen4-35b-a3b/">
+<style>
+  body { background:#070b12; color:#f8fafc; font-family:system-ui,sans-serif; max-width:960px; margin:0 auto; padding:24px; line-height:1.5; }
+  a { color:#22d3ee; }
+  .cta { display:inline-block; background:#0284c7; color:#fff; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:700; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; font-family:monospace; font-size:13px; }
+  th, td { border-bottom:1px solid #1e293b; padding:8px; text-align:left; }
+  .card { background:#111827; border:1px solid #1e293b; border-radius:8px; padding:14px; margin:12px 0; }
+</style>
+</head>
+<body>
+  <p><a href="../../">← Back to Interactive 2D/3D Simulator</a></p>
+  <h1>Qwen4-35B-A3B — Local Hardware &amp; VRAM Guide</h1>
+  <p>35B/3B Hybrid-MoE (linear+sparse attention, native MTP, Apache 2.0). High-throughput long-context local model supporting 1M context via q4_0 host-KV offload.</p>
+  <a class="cta" href="../../#model=qwen4-35b-a3b&mode=3d">Open Qwen4-35B-A3B in 3D Interactive Simulator</a>
+  <div class="card">
+    <strong>Organization:</strong> Alibaba (Qwen) |
+    <strong>Architecture:</strong> Hybrid-MoE |
+    <strong>Format:</strong> fp16-bf16 |
+    <strong>Context:</strong> 1024K |
+    <strong>Intelligence Index:</strong> 86/100 |
+    <strong>KV @ 128K q8_0:</strong> 1.65 GiB
+  </div>
+  <h2>Hardware Fit Matrix (128K Context)</h2><table><thead><tr><th>Hardware Rig</th><th>Usable VRAM</th><th>System RAM</th><th>Est. Footprint</th><th>Placement</th></tr></thead><tbody><tr><td><a href="../../#rig=rtx-5060-ti-16g&model=qwen4-35b-a3b">RTX 5060 Ti 16GB + 32GB RAM</a></td><td>14.2 GiB</td><td>32 GiB</td><td>22.3 GiB</td><td>Hybrid RAM</td></tr>
+<tr><td><a href="../../#rig=rtx-3060-12g&model=qwen4-35b-a3b">RTX 3060 12GB + 32GB RAM</a></td><td>10.5 GiB</td><td>32 GiB</td><td>22.3 GiB</td><td>Hybrid RAM</td></tr>
+<tr><td><a href="../../#rig=rtx-4060-ti-16g&model=qwen4-35b-a3b">RTX 4060 Ti 16GB + 32GB RAM</a></td><td>14.3 GiB</td><td>32 GiB</td><td>22.3 GiB</td><td>Hybrid RAM</td></tr>
+<tr><td><a href="../../#rig=rtx-3090-24g&model=qwen4-35b-a3b">RTX 3090 24GB + 64GB RAM</a></td><td>22.3 GiB</td><td>64 GiB</td><td>22.3 GiB</td><td>Full VRAM</td></tr>
+<tr><td><a href="../../#rig=rtx-4090-24g&model=qwen4-35b-a3b">RTX 4090 24GB + 64GB DDR5</a></td><td>22.3 GiB</td><td>64 GiB</td><td>22.3 GiB</td><td>Full VRAM</td></tr>
+<tr><td><a href="../../#rig=rtx-5090-32g&model=qwen4-35b-a3b">RTX 5090 32GB + 128GB DDR5</a></td><td>30.1 GiB</td><td>128 GiB</td><td>22.3 GiB</td><td>Full VRAM</td></tr>
+<tr><td><a href="../../#rig=rtx-6000-ada-48g&model=qwen4-35b-a3b">RTX 6000 Ada 48GB + 128GB DDR5</a></td><td>45.9 GiB</td><td>128 GiB</td><td>22.3 GiB</td><td>Full VRAM</td></tr>
+<tr><td><a href="../../#rig=rtx-pro-6000-96g&model=qwen4-35b-a3b">RTX PRO 6000 Blackwell 96GB + 256GB</a></td><td>93.3 GiB</td><td>256 GiB</td><td>22.3 GiB</td><td>Full VRAM</td></tr>
+<tr><td><a href="../../#rig=dual-16g-8g-mixed&model=qwen4-35b-a3b">Dual-GPU Mixed (RTX 5060 Ti 16G + 3070 Ti 8G)</a></td><td>21.5 GiB</td><td>31 GiB</td><td>22.3 GiB</td><td>Hybrid RAM</td></tr>
+<tr><td><a href="../../#rig=dual-rtx-3090-48g&model=qwen4-35b-a3b">Dual RTX 3090 (48GB) + 128GB RAM</a></td><td>45.7 GiB</td><td>128 GiB</td><td>22.3 GiB</td><td>Full VRAM</td></tr>
+</tbody></table>
+</body>
+</html>

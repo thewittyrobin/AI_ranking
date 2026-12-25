@@ -1,0 +1,8 @@
+dist/*.baked.html
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+project_handoff_llm_landscape_hardware_simulator.md
+llm_landscape_local_hardware_simulator_future_proof_edition.html*
+2026_complete_llm_landscape_patch_cloud_open_weight.json
