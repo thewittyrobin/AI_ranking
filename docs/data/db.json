@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "LLM Landscape & Local Hardware Simulator",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
     "seedVersion": 6
@@ -1900,13 +1900,13 @@
         "elo": 1415,
         "reasoning": 78,
         "coding": 84,
-        "agentic": 82,
+        "agentic": 83,
         "math": 79,
         "verified": true,
         "source": "LIVE: SWE-bench Verified",
         "liveBenchmarks": {
           "sweBenchVerified": 70.8,
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.6,
@@ -2165,7 +2165,7 @@
         "source": "LIVE: SWE-bench Verified",
         "liveBenchmarks": {
           "sweBenchVerified": 75.6,
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 5.0,
@@ -2311,13 +2311,13 @@
         "elo": 1419,
         "reasoning": 79,
         "coding": 85,
-        "agentic": 82,
+        "agentic": 84,
         "math": 80,
         "verified": true,
         "source": "LIVE: SWE-bench Verified",
         "liveBenchmarks": {
           "sweBenchVerified": 72.8,
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.6,
@@ -2400,13 +2400,13 @@
         "elo": 1406,
         "reasoning": 76,
         "coding": 87,
-        "agentic": 84,
+        "agentic": 86,
         "math": 77,
         "verified": true,
         "source": "LIVE: SWE-bench Verified",
         "liveBenchmarks": {
           "sweBenchVerified": 75.8,
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.3,
@@ -4113,7 +4113,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 66.05,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.09,
@@ -4203,7 +4203,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 72.55,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.89,
@@ -4293,7 +4293,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 68.76,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.63,
@@ -4384,7 +4384,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 64.18,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.45,
@@ -4644,7 +4644,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 73.38,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-24"
+          "syncedAt": "2026-12-25"
         }
       },
       "apiInputPerM": 0.62,
@@ -13612,6 +13612,730 @@
       "tags": [
         "auto-discovered",
         "openrouter"
+      ]
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM 5.4",
+      "org": "Z Ai",
+      "releaseDate": "2026-12-02",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (z-ai/glm-5.4).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.4,
+      "apiOutputPerM": 4.4,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (z-ai/glm-5.4).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "ergo-1.0",
+      "name": "Amazon Ergo",
+      "org": "Amazon",
+      "releaseDate": "2026-12-01",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (amazon/ergo-1.0).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.0,
+      "apiOutputPerM": 3.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (amazon/ergo-1.0).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "ergo-1.0-batch",
+      "name": "Amazon Ergo (batch)",
+      "org": "Amazon",
+      "releaseDate": "2026-12-01",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1412,
+        "reasoning": 79,
+        "coding": 78,
+        "agentic": 76,
+        "math": 80,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (amazon/ergo-1.0:batch).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.5,
+      "apiOutputPerM": 1.366,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (amazon/ergo-1.0:batch).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "ergo-1.0-tee",
+      "name": "Amazon Ergo (TEE)",
+      "org": "Amazon",
+      "releaseDate": "2026-12-01",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (amazon/ergo-1.0:tee).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.85,
+      "apiOutputPerM": 2.65,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (amazon/ergo-1.0:tee).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "d1.3-ultra",
+      "name": "d1.3-ultra",
+      "org": "Liquid",
+      "releaseDate": "2026-11-30",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 64,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 79,
+      "codingScore": 78,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 79,
+        "elo": 1412,
+        "reasoning": 79,
+        "coding": 78,
+        "agentic": 76,
+        "math": 80,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (liquid/d1.3-ultra).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.042,
+      "apiOutputPerM": 0.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (liquid/d1.3-ultra).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gemini-carbon-latest",
+      "name": "Gemini Carbon Latest",
+      "org": "~Google",
+      "releaseDate": "2026-11-30",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 91,
+      "codingScore": 90,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 91,
+        "elo": 1465,
+        "reasoning": 91,
+        "coding": 90,
+        "agentic": 88,
+        "math": 92,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (~google/gemini-carbon-latest).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 4.0,
+      "apiOutputPerM": 20.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (~google/gemini-carbon-latest).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gemini-neon-latest",
+      "name": "Gemini Neon Latest",
+      "org": "~Google",
+      "releaseDate": "2026-11-30",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 91,
+      "codingScore": 90,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 91,
+        "elo": 1465,
+        "reasoning": 91,
+        "coding": 90,
+        "agentic": 88,
+        "math": 92,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (~google/gemini-neon-latest).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 3.0,
+      "apiOutputPerM": 15.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (~google/gemini-neon-latest).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "kimi-pro-latest",
+      "name": "Kimi Pro Latest",
+      "org": "~Moonshotai",
+      "releaseDate": "2026-11-30",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (~moonshotai/kimi-pro-latest).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.3,
+      "apiOutputPerM": 8.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (~moonshotai/kimi-pro-latest).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "kimi-pro-latest-tee",
+      "name": "Kimi Pro Latest (TEE)",
+      "org": "~Moonshotai",
+      "releaseDate": "2026-11-30",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 91,
+      "codingScore": 90,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 91,
+        "elo": 1465,
+        "reasoning": 91,
+        "coding": 90,
+        "agentic": 88,
+        "math": 92,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (~moonshotai/kimi-pro-latest:tee).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 4.0,
+      "apiOutputPerM": 20.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (~moonshotai/kimi-pro-latest:tee).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "step-5",
+      "name": "Step 5",
+      "org": "Stepfun",
+      "releaseDate": "2026-11-30",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": 85,
+      "codingScore": 84,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": 85,
+        "elo": 1438,
+        "reasoning": 85,
+        "coding": 84,
+        "agentic": 82,
+        "math": 86,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata.",
+        "knownGotchas": "Auto-discovered live via OpenRouter (stepfun/step-5).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.0,
+      "apiOutputPerM": 2.7,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (stepfun/step-5).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
       ]
     }
   ]
