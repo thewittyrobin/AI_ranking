@@ -861,7 +861,7 @@
   // ---------- 10. REGISTRY TABLE, EDITORS & WORKBENCH ----------
   function renderTable() {
     const gq = UI.searchQuery.trim().toLowerCase();
-    let rows = SIM_CACHE.filter(m => !gq || matchesQuery(m, gq));
+    let rows = SIM_CACHE.filter(m => (!gq || matchesQuery(m, gq)) && (UI.filters.weights === 'all' || m.weights === UI.filters.weights));
     const { key, dir } = UI.tableSort;
     rows.sort((a, b) => {
       const pick = (m) => {
@@ -870,7 +870,8 @@
         if (key === 'decodeTps') return m.sim.decodeTps ?? -1;
         if (key === 'tier') return m.sim.tier;
         if (key === 'confidence') return m.sim.confidence;
-        if (m.intelligence && key in m.intelligence) return m.intelligence[key];
+        if (key === 'apiBlendedPerM') return (m.apiInputPerM != null && m.apiOutputPerM != null) ? ((m.apiInputPerM * 0.75) + (m.apiOutputPerM * 0.25)) : 99999;
+        if (m.intelligence && key in m.intelligence) return m.intelligence[key] ?? -1;
         return m[key] ?? -1;
       };
       const va = pick(a), vb = pick(b);
@@ -887,8 +888,8 @@
         <td class="mono" style="color:var(--cyan);font-weight:700;">${m.intelligence.intelIndex ?? '—'}</td>
         <td class="mono" style="color:var(--emerald);">${m.intelligence.coding != null ? (m.verifiedIntelligence ? '' : '~') + m.intelligence.coding : '—'}</td>
         <td class="mono dim">${m.sim.kvGiB ? m.sim.kvGiB + 'G' : '—'}</td>
-        <td class="mono" style="color:var(--amber);">${m.sim.footprintGiB ? m.sim.footprintGiB + 'G' : '—'}</td>
-        <td class="mono" style="color:var(--emerald);font-weight:700;">${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : '—'}</td>
+        <td class="mono" style="color:var(--amber);">${m.sim.footprintGiB ? m.sim.footprintGiB + 'G' : (m.apiInputPerM != null ? '$' + m.apiInputPerM + ' in' : '—')}</td>
+        <td class="mono" style="color:var(--emerald);font-weight:700;">${m.sim.decodeTps ? m.sim.decodeTps + ' t/s' : (m.apiOutputPerM != null ? '$' + m.apiOutputPerM + ' out' : '—')}</td>
         <td><span class="badge ${m.sim.confidence}">${CONF_META[m.sim.confidence].label}</span></td>
         <td><span class="badge ${m.sim.tier}">${TIER_META[m.sim.tier].short}</span></td>
         <td><button class="sm" data-edit="${esc(m.id)}">Edit</button> <button class="sm danger" data-del="${esc(m.id)}">Del</button></td>
@@ -1326,6 +1327,7 @@
       { id: 'cmd-flt-bin', title: 'Filter: Binary 1-Bit Models (1-Bit Bonsai)', sub: 'Show only native 1-bit binary weights', tag: 'Filter', kw: 'filter binary 1-bit 1bit bonsai q1_0', run: () => { switchTab('chart'); UI.filters.format = 'binary-1bit'; $('flt-format').value = 'binary-1bit'; renderControls(); renderActiveChart(); } },
       { id: 'cmd-flt-ter', title: 'Filter: Ternary 1.58b Models (Maple / Bonsai / BitNet)', sub: 'Show only native ternary weights', tag: 'Filter', kw: 'filter ternary 1.58 maple bonsai bitnet trilm', run: () => { switchTab('chart'); UI.filters.format = 'ternary-1.58'; $('flt-format').value = 'ternary-1.58'; renderControls(); renderActiveChart(); } },
       { id: 'cmd-flt-low', title: 'Filter: All Low-Bit Models (1-Bit + Ternary)', sub: 'Compare binary and ternary together', tag: 'Filter', kw: 'filter low-bit binary ternary 1-bit 1.58', run: () => { switchTab('chart'); UI.filters.format = 'low-bit'; $('flt-format').value = 'low-bit'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-view-api', title: 'View: API / Cloud Models (Price vs Intel vs Ctx)', sub: 'Filter closed API models onto cloud-safe axes', tag: 'View', kw: 'api cloud closed price cost openrouter', run: () => { switchTab('chart'); UI.filters.weights = 'closed'; if ($('flt-weights')) $('flt-weights').value = 'closed'; UI.xAxis = 'apiBlendedPerM'; UI.yAxis = 'intelIndex'; UI.zAxis = 'contextK'; if ($('axis-x')) $('axis-x').value = 'apiBlendedPerM'; if ($('axis-y')) $('axis-y').value = 'intelIndex'; if ($('axis-z')) $('axis-z').value = 'contextK'; renderControls(); renderActiveChart(); } },
       { id: 'cmd-flt-pre26', title: 'Filter: Pre-2026 Pioneers', sub: 'Show foundational pre-2026 releases', tag: 'Filter', kw: 'filter pre-2026 pioneer bitnet rwkv trilm year', run: () => { switchTab('chart'); UI.filters.year = 'pre-2026'; if ($('flt-year')) $('flt-year').value = 'pre-2026'; renderControls(); renderActiveChart(); } },
       { id: 'cmd-flt-26', title: 'Filter: 2026+ Releases Only', sub: 'Show only 2026 and newer models', tag: 'Filter', kw: 'filter 2026 release year new', run: () => { switchTab('chart'); UI.filters.year = '2026+'; if ($('flt-year')) $('flt-year').value = '2026+'; renderControls(); renderActiveChart(); } },
       { id: 'cmd-tab-table', title: 'Go to Model Registry Table', sub: 'Sortable table of all models & specs', tag: 'Tab', kw: 'tab registry table list models', run: () => switchTab('table') },
