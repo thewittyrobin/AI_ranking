@@ -14,6 +14,8 @@ def check_static_invariants(db: dict):
     assert len(models) >= 50, f"Unexpectedly small model catalog: {len(models)}"
     ternary = [m for m in models if m.get("weightFormat") == "ternary-1.58"]
     assert len(ternary) >= 4, f"Expected >=4 ternary 1.58-bit models, found {len(ternary)}"
+    binary = [m for m in models if m.get("weightFormat") == "binary-1bit"]
+    assert len(binary) >= 3, f"Expected >=3 binary 1-bit models, found {len(binary)}"
 
     raw = json.dumps(db, ensure_ascii=False)
     for banned in ("/home/", "/Users/", "/root/"):
@@ -53,7 +55,7 @@ const P = sandbox.LLMPhysics;
 if (!P || typeof P.simulateModel !== 'function') throw new Error('LLMPhysics export missing');
 
 const ctxList = [32768, 131072, 1048576];
-let openCount = 0, closedCount = 0, ternaryCount = 0;
+let openCount = 0, closedCount = 0, ternaryCount = 0, binaryCount = 0;
 
 for (const m of db.models) {
   for (const ctx of ctxList) {
@@ -69,6 +71,7 @@ for (const m of db.models) {
       if (ctx === 131072) {
         openCount++;
         if (m.weightFormat === 'ternary-1.58') ternaryCount++;
+        if (m.weightFormat === 'binary-1bit') binaryCount++;
         const tco = P.computeTcoComparison(db, m, s);
         if (!tco || !Number.isFinite(tco.monthlyElecUsd)) throw new Error(`Bad TCO for ${m.id}`);
       }
@@ -77,6 +80,11 @@ for (const m of db.models) {
 }
 
 const cpuRig = db.hardwareProfiles.find(h => !h.gpus || h.gpus.length === 0);
+const binModel = db.models.find(m => m.weightFormat === 'binary-1bit');
+if (cpuRig && binModel) {
+  const sBin = P.simulateModel(db, binModel, { hw: cpuRig, ctxTokens: 32768 });
+  if (!(sBin.decodeTps > 0 && sBin.footprintGiB > 0)) throw new Error('Binary CPU-only simulation failed');
+}
 const terModel = db.models.find(m => m.weightFormat === 'ternary-1.58');
 if (cpuRig && terModel) {
   const sCpu = P.simulateModel(db, terModel, { hw: cpuRig, ctxTokens: 32768 });
@@ -90,7 +98,7 @@ if (dualRig && moeModel) {
   if (!(sDual.decodeTps > 0 && sDual.footprintGiB > 0)) throw new Error('Dual-GPU MoE simulation failed');
 }
 
-console.log(`NODE PHYSICS PASS: ${openCount} open (${ternaryCount} ternary) + ${closedCount} closed verified across 32K/128K/1M`);
+console.log(`NODE PHYSICS PASS: ${openCount} open (${ternaryCount} ternary, ${binaryCount} binary) + ${closedCount} closed verified across 32K/128K/1M`);
 """
     res = subprocess.run([node, "-e", js], cwd=ROOT, capture_output=True, text=True)
     if res.returncode != 0:

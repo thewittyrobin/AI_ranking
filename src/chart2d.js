@@ -205,7 +205,7 @@
       const isMatch = hasGlobalSearch && matchesQuery(m, UI.searchQuery);
       const isDimmed = hasGlobalSearch && UI.searchMode === 'highlight' && !isMatch && !isSel;
       const isPareto = paretoSet.has(m.id);
-      const isTernary = m.weightFormat === 'ternary-1.58';
+      const isTernary = m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit';
       const rr = m.sim.confidence === 'MEASURED' ? r + 1.8 : (isSel || isMatch ? r + 1.5 : r);
 
       html += `<g class="pt" data-id="${esc(m.id)}" data-px="${px.toFixed(1)}" data-py="${py.toFixed(1)}" transform="translate(${px.toFixed(1)},${py.toFixed(1)})" style="cursor:pointer;" opacity="${isDimmed ? 0.14 : 1}">`;
@@ -243,7 +243,7 @@
         const isDimmed = hasGlobalSearch && UI.searchMode === 'highlight' && !isMatch && !isSel;
         if (isDimmed) return false;
         if (UI.labelMode === 'all') return true;
-        return isSel || isMatch || m.sim.isEmpirical || paretoSet.has(m.id) || m.weightFormat === 'ternary-1.58' || (UI.zoom >= 1.8 && m.intelligence.intelIndex >= 86);
+        return isSel || isMatch || m.sim.isEmpirical || paretoSet.has(m.id) || (m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') || (UI.zoom >= 1.8 && m.intelligence.intelIndex >= 86);
       }).sort((a, b) => {
         const prio = (p) => (p.m.id === UI.selectedModelId ? 1000 : 0) +
           (hasGlobalSearch && matchesQuery(p.m, UI.searchQuery) ? 500 : 0) +

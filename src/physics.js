@@ -61,7 +61,7 @@
     const hwVendors = (hw.gpus && hw.gpus.length)
       ? Array.from(new Set(hw.gpus.map(g => g.vendor || 'nvidia')))
       : ['cpu'];
-    const isTernary = model.weightFormat === 'ternary-1.58';
+    const isTernary = model.weightFormat === 'ternary-1.58' || model.weightFormat === 'binary-1bit';
 
     if (eng.ternaryOnly && !isTernary) {
       return { ok: false, reason: `${eng.name} only executes native 1.58-bit ternary models.` };
@@ -130,11 +130,12 @@
 
   function simulatePhysicsRaw(model, hw, eng, quant, ctxTokens, mtpEnabled, loraEnabled, tp) {
     const isMoE = String(model.archFamily || model.arch || '').includes('MoE');
-    const isTernary = model.weightFormat === 'ternary-1.58';
+    const isBinary = model.weightFormat === 'binary-1bit';
+    const isTernary = model.weightFormat === 'ternary-1.58' || isBinary;
 
     // Select effective bpw: ternary models never expand above 2.1 bpw on native ternary quants
     const effectiveBpw = isTernary
-      ? (quant.format === 'ternary-1.58' ? quant.bpw : 1.69)
+      ? (isBinary ? (quant.format === 'binary-1bit' ? quant.bpw : 1.125) : (quant.format === 'ternary-1.58' ? quant.bpw : 1.69))
       : quant.bpw;
     const drafterParams = (mtpEnabled && model.drafterParamsB) ? model.drafterParamsB : 0;
     const weightsGiB = +(((model.totalParamsB + drafterParams) * effectiveBpw) / 8 * 1.04).toFixed(2);
@@ -450,7 +451,7 @@
     } else if (phys.tier === 'T1_VRAM') {
       explanation = `Full VRAM Resident: ${phys.weightsGiB} GiB weights + ${phys.kvGiB} GiB ${phys.kvTypeRaw} KV (${kvArch}) fit inside ${hw.name} (harmonic BW ${phys.effVramBW} GB/s).`;
     } else if (phys.tier === 'T2_HYBRID_FAST') {
-      explanation = model.weightFormat === 'ternary-1.58'
+      explanation = (model.weightFormat === 'ternary-1.58' || model.weightFormat === 'binary-1bit')
         ? `Ternary 1.58-bit Fast Execution: ${phys.weightsGiB} GiB packed weights + ${phys.kvGiB} GiB KV run interactively at ~${phys.decodeTps} t/s.`
         : `Hybrid VRAM+RAM Fast: ${phys.moeCacheMiB > 0 ? `${phys.moeCacheMiB} MiB MoE cache (~${phys.moeHitRate}% hit rate) + ` : ''}hot layers in VRAM; ${phys.ramGiB} GiB streams from host RAM.`;
     } else if (phys.tier === 'T3_MMAP_VIABLE') {

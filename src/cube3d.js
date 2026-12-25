@@ -1031,7 +1031,7 @@
       g.strokeStyle = (p.isSel || isHov || p.isMatch) ? '#ffffff' : '#070b12';
       g.lineWidth = (p.isSel || isHov || p.isMatch) ? 2 : 1.2;
       g.beginPath();
-      if (m.weightFormat === 'ternary-1.58') {
+      if (m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') {
         g.moveTo(p.sx, p.sy - rr - 1.5);
         g.lineTo(p.sx + rr + 1.5, p.sy + rr + 1);
         g.lineTo(p.sx - rr - 1.5, p.sy + rr + 1);

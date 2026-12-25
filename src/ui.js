@@ -58,7 +58,7 @@
     m.codingScore = coding;
     m.verifiedIntelligence = verified;
     if (!m.weightFormat) m.weightFormat = 'fp16-bf16';
-    if (!m.archFamily) m.archFamily = m.weightFormat === 'ternary-1.58' ? 'Ternary-Dense' : (isMoE ? 'MoE' : 'Dense');
+    if (!m.archFamily) m.archFamily = m.weightFormat === 'binary-1bit' ? 'Binary-Dense' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? 'Ternary-Dense' : (isMoE ? 'MoE' : 'Dense'));
     if (!m.kvArch) m.kvArch = m.attention?.kvArch || (m.linearOrSparseAttn ? 'linear-sparse' : 'gqa');
     if (!m.attention) m.attention = { kvArch: m.kvArch, kvGiBPer128kQ8: m.kvGiBPer128kQ8 ?? null, nLayers: m.nLayers ?? null, nKvHeads: m.nKvHeads ?? null, headDim: m.headDim ?? null, swaLayers: m.swaLayers ?? 0, swaWindow: m.swaWindow ?? 0, kvVerified: false };
     if (!m.speculative) m.speculative = { hasMtp: Boolean(m.hasMtp), mtpMaxCtx: m.hasMtp ? 131072 : 0, drafterName: m.hasMtp ? 'Native MTP' : null, estAcceptanceRate: m.hasMtp ? 0.65 : 0, speedupFactor: m.hasMtp ? 1.55 : 1.0 };
@@ -159,7 +159,7 @@
     searchMode: 'highlight',
     ddIndex: 0,
     pinnedIds: ['muse-glimmer-1-5', 'qwen4-35b-a3b', 'bitnet-b1.58-2b-4t'],
-    filters: { weights: 'all', format: 'all', arch: 'all', tier: 'all', conf: 'all', orgs: [] },
+    filters: { weights: 'all', format: 'all', arch: 'all', tier: 'all', conf: 'all', year: 'all', orgs: [] },
     tableSort: { key: 'intelIndex', dir: 'desc' }
   };
 
@@ -262,11 +262,15 @@
       const archStr = String(m.archFamily || m.arch || '');
       if (UI.searchMode === 'filter' && UI.searchQuery.trim() && !matchesQuery(m, UI.searchQuery)) return false;
       if (f.weights !== 'all' && m.weights !== f.weights) return false;
+      if (f.format === 'binary-1bit' && m.weightFormat !== 'binary-1bit') return false;
       if (f.format === 'ternary-1.58' && m.weightFormat !== 'ternary-1.58') return false;
-      if (f.format === 'standard' && m.weightFormat === 'ternary-1.58') return false;
+      if (f.format === 'low-bit' && m.weightFormat !== 'binary-1bit' && m.weightFormat !== 'ternary-1.58') return false;
+      if (f.format === 'standard' && ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') || m.weightFormat === 'binary-1bit')) return false;
+      if (f.year === '2026+' && String(m.releaseDate || '') < '2026-01-01') return false;
+      if (f.year === 'pre-2026' && (!m.releaseDate || String(m.releaseDate) >= '2026-01-01')) return false;
       if (f.arch === 'MoE' && !archStr.includes('MoE')) return false;
       if (f.arch === 'Dense' && !archStr.includes('Dense')) return false;
-      if (f.arch === 'Ternary' && m.weightFormat !== 'ternary-1.58') return false;
+      if (f.arch === 'Ternary' && m.weightFormat !== 'ternary-1.58' && m.weightFormat !== 'binary-1bit') return false;
       if (f.tier !== 'all' && m.sim.tier !== f.tier) return false;
       if (f.conf === 'calibrated' && !m.sim.isEmpirical) return false;
       if (f.conf === 'MEASURED' && m.sim.confidence !== 'MEASURED') return false;
@@ -317,12 +321,12 @@
   function getColor(m) {
     if (UI.colorBy === 'tier') return TIER_META[m.sim.tier]?.color || '#94a3b8';
     if (UI.colorBy === 'confidence') return CONF_META[m.sim.confidence]?.color || '#3b82f6';
-    if (UI.colorBy === 'format') return m.weightFormat === 'ternary-1.58' ? '#f59e0b' : (m.weights === 'closed' ? '#a78bfa' : '#22d3ee');
+    if (UI.colorBy === 'format') return m.weightFormat === 'binary-1bit' ? '#fb7185' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? '#f59e0b' : (m.weights === 'closed' ? '#a78bfa' : '#22d3ee'));
     if (UI.colorBy === 'intel') {
       const s = m.intelligence.intelIndex;
       return s >= 92 ? '#22d3ee' : s >= 85 ? '#10b981' : s >= 75 ? '#f59e0b' : '#f43f5e';
     }
-    if (UI.colorBy === 'arch') return m.weightFormat === 'ternary-1.58' ? '#f59e0b' : (String(m.archFamily || m.arch).includes('MoE') ? '#22d3ee' : '#10b981');
+    if (UI.colorBy === 'arch') return m.weightFormat === 'binary-1bit' ? '#fb7185' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? '#f59e0b' : (String(m.archFamily || m.arch).includes('MoE') ? '#22d3ee' : '#10b981'));
     if (UI.colorBy === 'weights') return m.weights === 'open' ? '#10b981' : (m.weights === 'pending' ? '#f59e0b' : '#a78bfa');
     const orgs = Array.from(new Set(DB.models.map(x => x.org))).sort();
     return ORG_PALETTE[orgs.indexOf(m.org) % ORG_PALETTE.length];
@@ -341,7 +345,7 @@
       </div>
       <div class="dim mono" style="font-size:10px;margin-bottom:5px;">
         ${esc(m.org)} · ${esc(m.archFamily)} · KV:${esc(m.kvArch)}
-        ${m.weightFormat === 'ternary-1.58' ? ' · <b style="color:#fde68a;">1.58b</b>' : ''}
+        ${m.weightFormat === 'binary-1bit' ? ' · <b style="color:#fda4af;">1b</b>' : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? ' · <b style="color:#fde68a;">1.58b</b>' : '')}
       </div>
       <div class="mono" style="font-size:10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;border-top:1px solid var(--border);padding-top:4px;margin-bottom:4px;">
         <span>Intel: <b style="color:#22d3ee">${intel.intelIndex}</b></span>
@@ -381,8 +385,8 @@
       `<option value="${esc(e.id)}" ${e.id === DB.activeEngineId ? 'selected' : ''}>${esc(e.name)}</option>`
     ).join('');
 
-    const qStd = DB.quantProfiles.filter(q => q.format !== 'ternary-1.58');
-    const qTer = DB.quantProfiles.filter(q => q.format === 'ternary-1.58');
+    const qStd = DB.quantProfiles.filter(q => q.format !== 'ternary-1.58' && q.format !== 'binary-1bit');
+    const qTer = DB.quantProfiles.filter(q => q.format === 'ternary-1.58' || q.format === 'binary-1bit');
     $('ctrl-quant').innerHTML =
       `<optgroup label="Standard GGUF / FP">${qStd.map(q => `<option value="${esc(q.id)}" ${q.id === DB.activeQuantId ? 'selected' : ''}>${esc(q.name)} (${q.bpw}b)</option>`).join('')}</optgroup>` +
       `<optgroup label="Ternary 1.58-bit Native">${qTer.map(q => `<option value="${esc(q.id)}" ${q.id === DB.activeQuantId ? 'selected' : ''}>${esc(q.name)} (${q.bpw}b)</option>`).join('')}</optgroup>`;
@@ -409,7 +413,7 @@
       : `<b>CPU-Only</b> (${hw.cpuCores || 8}c) · <b>${hw.ramGiB}G</b> RAM @ ${hw.ramBandwidthGBs} GB/s`;
 
     $('compare-count').textContent = UI.pinnedIds.length;
-    const fc = (UI.filters.weights !== 'all' ? 1 : 0) + (UI.filters.format !== 'all' ? 1 : 0) + (UI.filters.arch !== 'all' ? 1 : 0) + (UI.filters.tier !== 'all' ? 1 : 0) + (UI.filters.conf !== 'all' ? 1 : 0) + (UI.filters.orgs.length ? 1 : 0);
+    const fc = (UI.filters.weights !== 'all' ? 1 : 0) + (UI.filters.format !== 'all' ? 1 : 0) + (UI.filters.arch !== 'all' ? 1 : 0) + (UI.filters.tier !== 'all' ? 1 : 0) + (UI.filters.conf !== 'all' ? 1 : 0) + (UI.filters.year && UI.filters.year !== 'all' ? 1 : 0) + (UI.filters.orgs.length ? 1 : 0);
     const railBtn = $('btn-toggle-rail');
     railBtn.textContent = fc ? `Controls (${fc})` : 'Controls';
     railBtn.classList.toggle('active', UI.railOpen);
@@ -508,8 +512,9 @@
   }
 
   function findOptimalQuant(model) {
+    const isBin = model.weightFormat === 'binary-1bit';
     const isTer = model.weightFormat === 'ternary-1.58';
-    const pool = DB.quantProfiles.filter(q => isTer ? q.format === 'ternary-1.58' : q.format !== 'ternary-1.58').sort((a, b) => b.quality - a.quality);
+    const pool = DB.quantProfiles.filter(q => isBin ? q.format === 'binary-1bit' : (isTer ? q.format === 'ternary-1.58' : (q.format !== 'ternary-1.58' && q.format !== 'binary-1bit'))).sort((a, b) => b.quality - a.quality);
     let bestVram = null, bestFast = null;
     for (const q of pool) {
       const s = window.LLMPhysics.simulateModel(DB, model, { quant: q });
@@ -629,7 +634,7 @@
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <span class="badge ${s.tier}">${TIER_META[s.tier].label}</span>
         <span class="badge subtle">${esc(m.archFamily || m.arch)}</span>
-        ${m.weightFormat === 'ternary-1.58' ? `<span class="badge TERNARY">Ternary 1.58-bit</span>` : ''}
+        ${m.weightFormat === 'binary-1bit' ? `<span class="badge TERNARY" style="border-color:#fb7185;color:#fecdd3;background:rgba(251,113,133,0.16);">Binary 1-bit</span>` : ((m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') ? `<span class="badge TERNARY">Ternary 1.58-bit</span>` : '')}
         <span class="badge subtle">KV: ${esc(m.kvArch)}</span>
         ${m.hasMtp ? `<span class="badge MEASURED">MTP/Draft</span>` : ''}
       </div>
@@ -818,7 +823,7 @@
         <table>
           <thead><tr><th>Metric</th>${pinned.map(m => `<th>${esc(m.name)} <button class="sm danger" data-unpin-m="${esc(m.id)}" style="margin-left:4px;">×</button></th>`).join('')}</tr></thead>
           <tbody class="mono">
-            <tr><td class="dim">Format / Arch / KV</td>${pinned.map(m => `<td>${m.weightFormat==='ternary-1.58'?'1.58b':'FP16'} · ${esc(m.archFamily)} · ${esc(m.kvArch)}</td>`).join('')}</tr>
+            <tr><td class="dim">Format / Arch / KV</td>${pinned.map(m => `<td>${m.weightFormat==='binary-1bit'?'1b':(m.weightFormat==='ternary-1.58'?'1.58b':'FP16')} · ${esc(m.archFamily)} · ${esc(m.kvArch)}</td>`).join('')}</tr>
             <tr><td class="dim">Total / Active</td>${pinned.map(m => `<td>${m.totalParamsB ? `${m.totalParamsB}B / ${m.activeParamsB}B` : 'Closed'}</td>`).join('')}</tr>
             <tr><td class="dim">Intel / Elo / Code</td>${pinned.map(m => `<td style="color:var(--cyan);">${m.intelligence.intelIndex} / ${m.intelligence.elo} / ${m.intelligence.coding}</td>`).join('')}</tr>
             <tr><td class="dim">Decode / Prefill</td>${pinned.map(m => `<td style="color:var(--emerald);font-weight:700;">${m.sim.decodeTps ? `${m.sim.decodeTps} / ${m.sim.prefillTps} t/s` : 'API-Only'}</td>`).join('')}</tr>
@@ -861,7 +866,7 @@
         <td style="font-weight:600;cursor:pointer;" data-inspect="${esc(m.id)}">${m.sim.confidence === 'MEASURED' ? '<span style="color:var(--emerald)">★ </span>' : ''}${esc(m.name)}</td>
         <td>${esc(m.org)}</td>
         <td class="mono dim">${m.releaseDate}</td>
-        <td class="mono">${esc(m.archFamily)} ${m.weightFormat==='ternary-1.58' ? '<span class="badge TERNARY">1.58b</span>' : `<span class="muted">(${esc(m.kvArch)})</span>`}</td>
+        <td class="mono">${esc(m.archFamily)} ${m.weightFormat==='binary-1bit' ? '<span class="badge TERNARY" style="border-color:#fb7185;color:#fecdd3;background:rgba(251,113,133,0.16);">1b</span>' : (m.weightFormat==='ternary-1.58' ? '<span class="badge TERNARY">1.58b</span>' : `<span class="muted">(${esc(m.kvArch)})</span>`)}</td>
         <td class="mono">${m.totalParamsB ? `${m.totalParamsB}B / ${m.activeParamsB}B` : 'Closed'}</td>
         <td class="mono" style="color:var(--cyan);font-weight:700;">${m.intelligence.intelIndex}</td>
         <td class="mono" style="color:var(--emerald);">${m.verifiedIntelligence ? '' : '~'}${m.intelligence.coding}</td>
@@ -910,7 +915,7 @@
         <div class="field"><label>Org</label><input id="ed-org" type="text" value="${esc(m.org)}"></div>
         <div class="field"><label>Release Date</label><input id="ed-date" type="date" value="${esc(m.releaseDate)}"></div>
         <div class="field"><label>Weights</label><select id="ed-weights">${['open','closed','pending'].map(w => `<option value="${w}" ${m.weights===w?'selected':''}>${w}</option>`).join('')}</select></div>
-        <div class="field"><label>Weight Format</label><select id="ed-wfmt"><option value="fp16-bf16" ${m.weightFormat!=='ternary-1.58'?'selected':''}>FP16 / BF16</option><option value="ternary-1.58" ${m.weightFormat==='ternary-1.58'?'selected':''}>Ternary 1.58-bit</option></select></div>
+        <div class="field"><label>Weight Format</label><select id="ed-wfmt"><option value="fp16-bf16" ${m.weightFormat!=='ternary-1.58'&&m.weightFormat!=='binary-1bit'?'selected':''}>FP16 / BF16</option><option value="ternary-1.58" ${m.weightFormat==='ternary-1.58'?'selected':''}>Ternary 1.58-bit</option><option value="binary-1bit" ${m.weightFormat==='binary-1bit'?'selected':''}>Binary 1-bit</option></select></div>
         <div class="field"><label>Arch Family</label><select id="ed-archfam">${['Dense','MoE','Hybrid-MoE','Hybrid-Dense','Hybrid-Mamba','Ternary-Dense','Ternary-MoE'].map(a => `<option value="${a}" ${m.archFamily===a?'selected':''}>${a}</option>`).join('')}</select></div>
         <div class="field"><label>KV Arch</label><select id="ed-kvarch">${['gqa','swa-gqa','mla','csa2','hybrid-linear','hybrid-mamba','linear-sparse'].map(k => `<option value="${k}" ${m.kvArch===k?'selected':''}>${k}</option>`).join('')}</select></div>
         <div class="field"><label>Total Params (B)</label><input id="ed-tot" type="number" step="0.1" value="${m.totalParamsB ?? ''}"></div>
@@ -1019,7 +1024,7 @@
 
     $('wb-quants-list').innerHTML = DB.quantProfiles.map(q => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:11.5px;" class="mono">
-        <span><b>${esc(q.name)}</b> — ${q.bpw} bpw ${q.format==='ternary-1.58' ? '<span class="badge TERNARY">1.58b</span>' : ''}</span>
+        <span><b>${esc(q.name)}</b> — ${q.bpw} bpw ${q.format==='binary-1bit' ? '<span class="badge TERNARY" style="border-color:#fb7185;color:#fecdd3;background:rgba(251,113,133,0.16);">1b</span>' : (q.format==='ternary-1.58' ? '<span class="badge TERNARY">1.58b</span>' : '')}</span>
         <div style="display:flex;gap:4px;"><button class="sm" data-edit-q="${esc(q.id)}">Edit</button><button class="sm danger" data-del-q="${esc(q.id)}">Del</button></div>
       </div>
     `).join('');
@@ -1065,7 +1070,7 @@
       <div class="form-grid">
         <div class="field"><label>ID</label><input id="q-id" type="text" value="${esc(item.id)}" ${isNew ? '' : 'readonly'}></div>
         <div class="field"><label>Name</label><input id="q-name" type="text" value="${esc(item.name)}"></div>
-        <div class="field"><label>Format</label><select id="q-fmt"><option value="standard" ${item.format!=='ternary-1.58'?'selected':''}>Standard</option><option value="ternary-1.58" ${item.format==='ternary-1.58'?'selected':''}>Ternary 1.58b</option></select></div>
+        <div class="field"><label>Format</label><select id="q-fmt"><option value="standard" ${item.format!=='ternary-1.58'&&item.format!=='binary-1bit'?'selected':''}>Standard</option><option value="ternary-1.58" ${item.format==='ternary-1.58'?'selected':''}>Ternary 1.58b</option><option value="binary-1bit" ${item.format==='binary-1bit'?'selected':''}>Binary 1-bit</option></select></div>
         <div class="field"><label>Bits/Weight</label><input id="q-bpw" type="number" step="0.05" value="${item.bpw}"></div>
         <div class="field"><label>Quality (0-1)</label><input id="q-qual" type="number" step="0.005" value="${item.quality}"></div>
       </div>
@@ -1136,7 +1141,7 @@
 
   // ---------- 11. PATCH HUB, LIVE REMOTE FEED & CLEAN SELF-BAKE ----------
   function renderPatchHub() {
-    const terCount = DB.models.filter(m => m.weightFormat === 'ternary-1.58').length;
+    const terCount = DB.models.filter(m => (m.weightFormat === 'ternary-1.58' || m.weightFormat === 'binary-1bit') || m.weightFormat === 'binary-1bit').length;
     $('patch-db-summary').innerHTML = `
       Schema Version: ${esc(DB.meta.schemaVersion)} (Seed v${DB.meta.seedVersion || 4})<br>
       Last Updated: ${esc(DB.meta.lastUpdated)}<br>
@@ -1299,7 +1304,11 @@
       { id: 'cmd-swap', title: 'Swap X and Y Axes', sub: 'Flip horizontal and vertical plot axes', tag: 'UI', kw: 'swap flip axes x y', run: () => $('btn-swap-axes').click() },
       { id: 'cmd-reset-view', title: 'Reset Zoom & Camera View', sub: 'Restore default framing', tag: 'UI', kw: 'reset zoom camera view center', run: () => $('btn-zoom-reset').click() },
       { id: 'cmd-reset-flt', title: 'Reset All Filters', sub: 'Clear org, tier, format & arch filters', tag: 'Filter', kw: 'reset clear filters all', run: () => $('btn-reset-filters').click() },
-      { id: 'cmd-flt-ter', title: 'Filter: 1-Bit & Ternary Models (Bonsai / BitNet)', sub: 'Show only native low-bit models', tag: 'Filter', kw: 'filter ternary 1-bit bonsai bitnet low bit', run: () => { switchTab('chart'); UI.filters.format = 'ternary-1.58'; $('flt-format').value = 'ternary-1.58'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-flt-bin', title: 'Filter: Binary 1-Bit Models (1-Bit Bonsai)', sub: 'Show only native 1-bit binary weights', tag: 'Filter', kw: 'filter binary 1-bit 1bit bonsai q1_0', run: () => { switchTab('chart'); UI.filters.format = 'binary-1bit'; $('flt-format').value = 'binary-1bit'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-flt-ter', title: 'Filter: Ternary 1.58b Models (Maple / Bonsai / BitNet)', sub: 'Show only native ternary weights', tag: 'Filter', kw: 'filter ternary 1.58 maple bonsai bitnet trilm', run: () => { switchTab('chart'); UI.filters.format = 'ternary-1.58'; $('flt-format').value = 'ternary-1.58'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-flt-low', title: 'Filter: All Low-Bit Models (1-Bit + Ternary)', sub: 'Compare binary and ternary together', tag: 'Filter', kw: 'filter low-bit binary ternary 1-bit 1.58', run: () => { switchTab('chart'); UI.filters.format = 'low-bit'; $('flt-format').value = 'low-bit'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-flt-pre26', title: 'Filter: Pre-2026 Pioneers', sub: 'Show foundational pre-2026 releases', tag: 'Filter', kw: 'filter pre-2026 pioneer bitnet rwkv trilm year', run: () => { switchTab('chart'); UI.filters.year = 'pre-2026'; if ($('flt-year')) $('flt-year').value = 'pre-2026'; renderControls(); renderActiveChart(); } },
+      { id: 'cmd-flt-26', title: 'Filter: 2026+ Releases Only', sub: 'Show only 2026 and newer models', tag: 'Filter', kw: 'filter 2026 release year new', run: () => { switchTab('chart'); UI.filters.year = '2026+'; if ($('flt-year')) $('flt-year').value = '2026+'; renderControls(); renderActiveChart(); } },
       { id: 'cmd-tab-table', title: 'Go to Model Registry Table', sub: 'Sortable table of all models & specs', tag: 'Tab', kw: 'tab registry table list models', run: () => switchTab('table') },
       { id: 'cmd-tab-wb', title: 'Go to Hardware, Physics & Calibration', sub: 'Edit GPUs, quants, engines & anchors', tag: 'Tab', kw: 'tab workbench hardware physics calibration rig', run: () => switchTab('workbench') },
       { id: 'cmd-tab-patch', title: 'Go to Patch, Sync & Self-Bake Hub', sub: 'Drop JSON patches or export HTML', tag: 'Tab', kw: 'tab patch json bake export hub', run: () => switchTab('patch') },
@@ -1494,9 +1503,10 @@
   $('flt-arch').onchange = (e) => { UI.filters.arch = e.target.value; renderControls(); renderActiveChart(); };
   $('flt-tier').onchange = (e) => { UI.filters.tier = e.target.value; renderControls(); renderActiveChart(); };
   $('flt-conf').onchange = (e) => { UI.filters.conf = e.target.value; renderControls(); renderActiveChart(); };
+  if ($('flt-year')) $('flt-year').onchange = (e) => { UI.filters.year = e.target.value; renderControls(); renderActiveChart(); };
   $('btn-reset-filters').onclick = () => {
-    UI.filters = { weights: 'all', format: 'all', arch: 'all', tier: 'all', conf: 'all', orgs: [] };
-    $('flt-weights').value = 'all'; $('flt-format').value = 'all'; $('flt-arch').value = 'all'; $('flt-tier').value = 'all'; $('flt-conf').value = 'all';
+    UI.filters = { weights: 'all', format: 'all', arch: 'all', tier: 'all', conf: 'all', year: 'all', orgs: [] };
+    $('flt-weights').value = 'all'; $('flt-format').value = 'all'; $('flt-arch').value = 'all'; $('flt-tier').value = 'all'; $('flt-conf').value = 'all'; if ($('flt-year')) $('flt-year').value = 'all';
     renderControls(); renderActiveChart();
   };
 

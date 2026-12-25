@@ -140,26 +140,17 @@
   <url><loc>https://thewittyrobin.github.io/AI_ranking/models/ergo-1.0/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://thewittyrobin.github.io/AI_ranking/models/d1.3-ultra/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://thewittyrobin.github.io/AI_ranking/models/step-5/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/voxtral-small-transcribe-3-1-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/voxtral-mini-transcribe-3-1-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/claude-opus-5.6-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/claude-sonnet-5.6-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-helium-latest/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-helium-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-decision-latest/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/deepseek-v4.1-flash-1214-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/deepseek-v4.1-flash-1214-tee/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gpt-6.3-astra-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-nano-banana-3/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-nano-banana-3-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/qwen4-35b-a3b-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/qwen4-35b-a3b-tee/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/recraft-v2/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/flux-3-1-image/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/ergo-1.0-batch/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/ergo-1.0-tee/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-carbon-latest/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/gemini-neon-latest/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/maple-preview/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/bonsai-1bit-8b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/bonsai-1bit-4b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/bonsai-1bit-1.7b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/zaya1.5-8b-diffusion/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/nemotron-labs-diffusion-14b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/diffusiongemma-26b-a4b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/qwen-agentworld-35b-a3b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/agents-a1-35b-a3b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/agentcpm-explore-4b/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://thewittyrobin.github.io/AI_ranking/models/rwkv7-g1-13.3b/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://thewittyrobin.github.io/AI_ranking/rigs/rtx-5060-ti-16g/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://thewittyrobin.github.io/AI_ranking/rigs/rtx-3060-12g/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://thewittyrobin.github.io/AI_ranking/rigs/rtx-4060-ti-16g/</loc><lastmod>2026-12-25</lastmod></url>

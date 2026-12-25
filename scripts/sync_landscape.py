@@ -17,26 +17,118 @@ MODELS_DEV_URL = "https://models.dev/models.json"
 MODELS_DEV_API_URL = "https://models.dev/api.json"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/models?output_modalities=all"
 HF_RAW_URL = "https://huggingface.co/{repo}/raw/main/config.json"
+HF_META_URL = "https://huggingface.co/api/models/{repo}?blobs=true"
 LIVEBENCH_CONTENTS_URL = "https://api.github.com/repos/LiveBench/livebench.github.io/contents"
 SWEBENCH_URL = "https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/master/data/leaderboards.json"
 HF_OLLB_URL = "https://datasets-server.huggingface.co/rows?dataset=open-llm-leaderboard%2Fcontents&config=default&split=train&offset=0&length=100"
-HF_DISCOVERY_URLS = [
-    "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=35&full=true",
-    "https://huggingface.co/api/models?search=bonsai&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
-    "https://huggingface.co/api/models?search=ternary&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
-    "https://huggingface.co/api/models?search=1.58&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
+
+CATALOG_CAP = 400
+UA = "llm-landscape-sync/2.3 (+https://github.com/thewittyrobin/AI_ranking)"
+
+HF_DISCOVERY_BUCKETS = [
+    (
+        "trending",
+        [
+            "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=40&full=true",
+        ],
+        40,
+        4,
+        False,
+    ),
+    (
+        "binary_1bit",
+        [
+            "https://huggingface.co/api/models?search=1-bit&sort=likes&direction=-1&limit=20&full=true",
+            "https://huggingface.co/api/models?search=1bit&sort=likes&direction=-1&limit=20&full=true",
+            "https://huggingface.co/api/models?search=onebit&sort=likes&direction=-1&limit=12&full=true",
+            "https://huggingface.co/api/models?search=billm&sort=likes&direction=-1&limit=12&full=true",
+        ],
+        15,
+        3,
+        True,
+    ),
+    (
+        "ternary_158",
+        [
+            "https://huggingface.co/api/models?search=ternary&pipeline_tag=text-generation&sort=likes&direction=-1&limit=20&full=true",
+            "https://huggingface.co/api/models?search=1.58&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+            "https://huggingface.co/api/models?search=bitnet&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+            "https://huggingface.co/api/models?search=bonsai&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+            "https://huggingface.co/api/models?search=trilm&sort=likes&direction=-1&limit=10&full=true",
+            "https://huggingface.co/api/models?search=maple&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
+        ],
+        15,
+        3,
+        True,
+    ),
+    (
+        "diffusion_llm",
+        [
+            "https://huggingface.co/api/models?search=diffusion&pipeline_tag=text-generation&sort=likes&direction=-1&limit=25&full=true",
+        ],
+        35,
+        2,
+        False,
+    ),
+    (
+        "recurrent_ssm",
+        [
+            "https://huggingface.co/api/models?search=rwkv&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+            "https://huggingface.co/api/models?search=xlstm&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
+            "https://huggingface.co/api/models?search=mamba&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+            "https://huggingface.co/api/models?search=lfm&pipeline_tag=text-generation&sort=likes&direction=-1&limit=15&full=true",
+        ],
+        25,
+        2,
+        False,
+    ),
+    (
+        "agent_coding",
+        [
+            "https://huggingface.co/api/models?search=agent&pipeline_tag=text-generation&sort=likes&direction=-1&limit=25&full=true",
+            "https://huggingface.co/api/models?search=deepswe&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
+            "https://huggingface.co/api/models?search=deepcoder&pipeline_tag=text-generation&sort=likes&direction=-1&limit=12&full=true",
+        ],
+        100,
+        3,
+        False,
+    ),
 ]
-UA = "llm-landscape-sync/2.2 (+https://github.com/thewittyrobin/AI_ranking)"
+
 SKIP_HF_ORGS = {
     "unsloth", "bartowski", "lmstudio-community", "mlx-community", "thebloke",
     "mradermacher", "quantfactory", "ggml-org", "tensorblock", "maziyarpanahi",
-    "neuralmagic", "hugging-quants", "turboderp", "lone-striker"
+    "neuralmagic", "hugging-quants", "turboderp", "lone-striker",
+    "dealignai", "atomicchat", "os-software", "hikari07jp", "edwixx"
 }
 SKIP_REPO_TOKENS = (
     "gguf", "awq", "gptq", "exl2", "exl3", "bnb-4bit", "4bit", "8bit",
     "fp8", "int4", "int8", "mlx", "imatrix", "lora", "adapter", "abliterated"
 )
+NOISE_TOKENS = (
+    "abliterated", "heretic", "uncensored", "crack", "lora", "adapter",
+    "imatrix", "fake", "stable-diffusion", "magicprompt", "prompt-generator",
+    "distilgpt2", "gpt2-", "llama-2-", "-image", "-asr", "-embedding",
+    "-tts", "-ocr", "-whisper", "conll", "ner"
+)
 SKIP_OR_SUFFIXES = (":free", ":beta", ":extended", ":nitro", ":floor", ":online")
+ALIAS_TOKENS = {"batch", "latest", "tee", "free", "beta", "extended", "nitro", "floor", "online", "exacto"}
+
+
+def is_alias_slug(raw: str) -> bool:
+    s = str(raw or "").lower()
+    if any(s.endswith(suf) for suf in SKIP_OR_SUFFIXES):
+        return True
+    tail = s.split("/")[-1]
+    parts = [p for p in re.split(r"[-:_]+", tail) if p]
+    return bool(parts and parts[-1] in ALIAS_TOKENS)
+
+
+def strip_pack_suffix(tail: str) -> str:
+    s = str(tail or "")
+    s = re.sub(r"(?i)-(gguf|unpacked|nvfp4|fp16|bf16|mlx(?:-\d+bit)?)$", "", s)
+    s = re.sub(r"(?i)-(q\d_[a-z0-9_]+|tq\d_\d)$", "", s)
+    return s
 
 
 def fetch_text(url: str, timeout: int = 25, use_gh_token: bool = False) -> str:
@@ -118,15 +210,13 @@ def fetch_livebench_index():
     csv_files.sort(key=lambda x: x[0])
     latest_name, latest_url = csv_files[-1]
     raw_csv = fetch_text(latest_url, timeout=25)
-    reader = csv.DictReader(io.StringIO(raw_csv))
-    rows = list(reader)
+    rows = list(csv.DictReader(io.StringIO(raw_csv)))
     if not rows:
         return idx, latest_name
 
     parsed = []
     for row in rows:
-        mname = row.get("model") or row.get("Model") or next(iter(row.values()), "")
-        mname = str(mname or "").strip()
+        mname = str(row.get("model") or row.get("Model") or next(iter(row.values()), "") or "").strip()
         if not mname:
             continue
         buckets = {"reasoning": [], "coding": [], "math": [], "agentic": [], "all": []}
@@ -138,7 +228,7 @@ def fetch_livebench_index():
             if num is None:
                 continue
             cl = col.lower()
-            if "global" in cl and "avg" in cl or cl == "global_average":
+            if ("global" in cl and "avg" in cl) or cl == "global_average":
                 direct_global = num
                 continue
             buckets["all"].append(num)
@@ -193,10 +283,8 @@ def fetch_livebench_index():
 def fetch_swebench_index():
     idx = {}
     payload = fetch_json(SWEBENCH_URL, timeout=20)
-    boards = payload.get("leaderboards", []) if isinstance(payload, dict) else []
-    for board in boards:
-        bname = str((board or {}).get("name") or "").lower()
-        if "verified" not in bname:
+    for board in (payload.get("leaderboards", []) if isinstance(payload, dict) else []):
+        if "verified" not in str((board or {}).get("name") or "").lower():
             continue
         for res in (board.get("results") or []):
             if not isinstance(res, dict):
@@ -219,16 +307,13 @@ def fetch_swebench_index():
 def fetch_hf_ollb_index():
     idx = {}
     payload = fetch_json(HF_OLLB_URL, timeout=20)
-    rows = payload.get("rows", []) if isinstance(payload, dict) else []
-    for wrap in rows:
+    for wrap in (payload.get("rows", []) if isinstance(payload, dict) else []):
         row = (wrap or {}).get("row") or {}
         if not isinstance(row, dict):
             continue
         full = str(row.get("fullname") or row.get("eval_name") or "").strip()
-        if not full:
-            continue
         avg = parse_float(row.get("Average ⬆️") or row.get("Average"))
-        if avg is None:
+        if not full or avg is None:
             continue
         math_s = parse_float(row.get("MATH Lvl 5"))
         bbh = parse_float(row.get("BBH"))
@@ -251,8 +336,7 @@ def build_openrouter_index(payload):
     by_slug = {}
     by_name = {}
     raw_list = []
-    items = payload.get("data", []) if isinstance(payload, dict) else []
-    for item in items:
+    for item in (payload.get("data", []) if isinstance(payload, dict) else []):
         if not isinstance(item, dict):
             continue
         oid = str(item.get("id") or "")
@@ -302,10 +386,7 @@ def build_models_dev_index(models_payload, api_payload):
         for _, pdata in api_payload.items():
             if not isinstance(pdata, dict):
                 continue
-            pmodels = pdata.get("models") or {}
-            if not isinstance(pmodels, dict):
-                continue
-            for mid, info in pmodels.items():
+            for mid, info in (pdata.get("models") or {}).items():
                 if not isinstance(info, dict):
                     continue
                 nk = norm_key(str(mid).split("/")[-1])
@@ -409,11 +490,23 @@ def extract_params_b(repo_id: str, hf_item: dict, cfg: dict):
     return tot_b, act_b
 
 
+def classify_precision(repo_id: str, cfg: dict, tags_raw: list):
+    blob = (repo_id + " " + " ".join(tags_raw) + " " + json.dumps(cfg.get("quantization_config") or {})).lower()
+    has_ter = any(k in blob for k in ("ternary", "bitnet", "1.58", "b1.58", "trilm", "tq1_0", "tq2_0", "maple"))
+    has_bin = any(k in blob for k in ("1-bit", "1bit", "onebit", "billm", "q1_0"))
+    if has_bin and not has_ter:
+        return "binary-1bit"
+    if has_ter:
+        return "ternary-1.58"
+    return "fp16-bf16"
+
+
 def build_uniform_record(
     mid, name, org, rdate, weights, wfmt, lic, arch, tot_b, act_b, ctx_k,
     geo, api_in, api_out, hf_repo, notes, tags, source_label
 ):
     is_closed = weights == "closed"
+    is_bin = wfmt == "binary-1bit"
     is_ter = wfmt == "ternary-1.58"
     est_intel = 78
     if is_closed:
@@ -433,8 +526,10 @@ def build_uniform_record(
 
     kv_arch = (geo or {}).get("kvArch") or ("cloud" if is_closed else "gqa")
     kv128 = None if is_closed else ((geo or {}).get("kvGiBPer128kQ8") or 2.0)
-    bpw_ref = 1.71 if is_ter else 4.5
+    bpw_ref = 1.125 if is_bin else (1.71 if is_ter else 4.5)
     min_zero = None if is_closed else round(((tot_b or 7.0) * bpw_ref / 8.0) * 1.15 + (kv128 or 1.5), 1)
+    rec_quants = [] if is_closed else (["Q1_0_g128"] if is_bin else (["TQ1_0", "TQ2_0", "BONSAI_T1_7"] if is_ter else ["UD-IQ4_XS", "Q4_K_M"]))
+    engines = ["cloud-api"] if is_closed else (["llama-server", "mlx-lm", "bitnet-cpp"] if (is_bin or is_ter) else ["llama-server", "ik-llama", "vllm"])
     rec = {
         "id": mid,
         "name": name,
@@ -486,12 +581,12 @@ def build_uniform_record(
             "speedupFactor": 1.0,
         },
         "operational": {
-            "recommendedQuants": [] if is_closed else (["BONSAI_T1_7", "Q1_0_g128", "TQ1_0"] if is_ter else ["UD-IQ4_XS", "Q4_K_M"]),
+            "recommendedQuants": rec_quants,
             "recommendedKvType": "Hosted Cloud" if is_closed else ("q4_0" if (ctx_k or 128) >= 256 else "q8_0"),
             "minZeroSwapGiB": min_zero,
             "deepRecallNotes": "Auto-discovered live metadata.",
             "knownGotchas": notes[:220],
-            "supportedEngines": ["cloud-api"] if is_closed else (["llama-server", "mlx-lm", "bitnet-cpp"] if is_ter else ["llama-server", "ik-llama", "vllm"]),
+            "supportedEngines": engines,
         },
         "apiInputPerM": api_in,
         "apiOutputPerM": api_out,
@@ -505,105 +600,138 @@ def build_uniform_record(
     return rec
 
 
-def discover_hf_models(db: dict, existing_keys: set, existing_repos: set, existing_ids: set, max_new: int):
+def discover_hf_models(db: dict, existing_keys: set, existing_repos: set, existing_ids: set, max_new_total: int):
     added = []
     seen_candidates = set()
-    for url in HF_DISCOVERY_URLS:
-        if len(added) >= max_new:
+    for bucket_name, urls, min_likes, quota, allow_packed in HF_DISCOVERY_BUCKETS:
+        if len(added) >= max_new_total:
             break
-        try:
-            items = fetch_json(url, timeout=20)
-        except Exception:
-            continue
-        if not isinstance(items, list):
-            continue
-        for item in items:
-            if len(added) >= max_new:
+        bucket_added = 0
+        for url in urls:
+            if bucket_added >= quota or len(added) >= max_new_total:
                 break
-            if not isinstance(item, dict):
-                continue
-            repo_id = str(item.get("id") or "")
-            if "/" not in repo_id or repo_id in seen_candidates:
-                continue
-            seen_candidates.add(repo_id)
-            org, tail = repo_id.split("/", 1)
-            if org.lower() in SKIP_HF_ORGS:
-                continue
-            tail_l = tail.lower()
-            if any(tok in tail_l for tok in SKIP_REPO_TOKENS):
-                continue
-            if repo_id.lower() in existing_repos or norm_key(tail) in existing_keys:
-                continue
-            if item.get("gated") or item.get("private"):
-                continue
-            likes = int(item.get("likes") or 0)
-            if likes < 60:
-                continue
             try:
-                cfg = fetch_json(HF_RAW_URL.format(repo=repo_id), timeout=12)
+                items = fetch_json(url, timeout=20)
             except Exception:
                 continue
-            if not isinstance(cfg, dict):
+            if not isinstance(items, list):
                 continue
-            geo = compute_hf_kv_128k_q8(cfg)
-            if not geo:
-                continue
-            tot_b, act_b = extract_params_b(repo_id, item, cfg)
-            if not tot_b or not act_b:
-                continue
-
-            is_ter = any(k in (repo_id + " " + json.dumps(cfg.get("quantization_config") or {})).lower() for k in ("ternary", "bitnet", "1.58", "1-bit", "1bit", "bonsai"))
-            is_moe = bool(geo.get("nExpertsTotal")) or (act_b < tot_b * 0.85)
-            arch = ("Ternary-MoE" if is_moe else "Ternary-Dense") if is_ter else ("MoE" if is_moe else "Dense")
-            wfmt = "ternary-1.58" if is_ter else "fp16-bf16"
-            mid = slugify(tail)
-            if not mid or mid in existing_ids:
-                mid = slugify(repo_id.replace("/", "-"))
-            if not mid or mid in existing_ids:
-                continue
-
-            created = str(item.get("createdAt") or item.get("lastModified") or "")[:10]
-            if not re.match(r"^\d{4}-\d{2}-\d{2}$", created):
-                created = datetime.date.today().isoformat()
-            tags_raw = [str(t).lower() for t in (item.get("tags") or [])]
-            lic = "Open"
-            for t in tags_raw:
-                if t.startswith("license:"):
-                    lic = t.split(":", 1)[1].upper()
+            for item in items:
+                if bucket_added >= quota or len(added) >= max_new_total:
                     break
-            tags = ["auto-discovered", "huggingface"]
-            if is_ter:
-                tags.append("ternary")
-            if is_moe:
-                tags.append("moe")
-            if "vision" in tail_l or "vl" in tail_l:
-                tags.append("vision")
+                if not isinstance(item, dict):
+                    continue
+                repo_id = str(item.get("id") or "")
+                if "/" not in repo_id or repo_id in seen_candidates:
+                    continue
+                seen_candidates.add(repo_id)
+                org, tail = repo_id.split("/", 1)
+                if org.lower() in SKIP_HF_ORGS:
+                    continue
+                tail_l = tail.lower()
+                if any(tok in tail_l for tok in NOISE_TOKENS):
+                    continue
+                if not allow_packed and any(tok in tail_l for tok in SKIP_REPO_TOKENS):
+                    continue
+                ptag = str(item.get("pipeline_tag") or "").lower()
+                if ptag and ptag not in ("text-generation", "image-text-to-text"):
+                    continue
+                clean_tail = strip_pack_suffix(tail)
+                if repo_id.lower() in existing_repos or norm_key(tail) in existing_keys or norm_key(clean_tail) in existing_keys:
+                    continue
+                if item.get("gated") or item.get("private"):
+                    continue
+                likes = int(item.get("likes") or 0)
+                if likes < min_likes:
+                    continue
+                try:
+                    cfg = fetch_json(HF_RAW_URL.format(repo=repo_id), timeout=12)
+                except Exception:
+                    continue
+                if not isinstance(cfg, dict):
+                    continue
+                geo = compute_hf_kv_128k_q8(cfg)
+                if not geo:
+                    continue
+                full_item = item
+                if not (item.get("safetensors") or {}).get("total"):
+                    try:
+                        meta = fetch_json(HF_META_URL.format(repo=repo_id), timeout=12)
+                        if isinstance(meta, dict):
+                            full_item = meta
+                    except Exception:
+                        pass
+                tot_b, act_b = extract_params_b(repo_id, full_item, cfg)
+                if not tot_b or not act_b:
+                    continue
 
-            rec = build_uniform_record(
-                mid=mid,
-                name=tail.replace("-", " "),
-                org=org,
-                rdate=created,
-                weights="open",
-                wfmt=wfmt,
-                lic=lic,
-                arch=arch,
-                tot_b=tot_b,
-                act_b=act_b,
-                ctx_k=geo["contextK"],
-                geo=geo,
-                api_in=None,
-                api_out=None,
-                hf_repo=repo_id,
-                notes=f"Auto-discovered from Hugging Face ({repo_id}, {likes} likes) with live config.json KV geometry.",
-                tags=tags,
-                source_label="Auto-Discovered (HF Hub)",
-            )
-            db["models"].append(rec)
-            existing_ids.add(mid)
-            existing_repos.add(repo_id.lower())
-            existing_keys.add(norm_key(tail))
-            added.append(mid)
+                tags_raw = [str(t).lower() for t in (full_item.get("tags") or item.get("tags") or [])]
+                wfmt = classify_precision(repo_id, cfg, tags_raw)
+                is_moe = bool(geo.get("nExpertsTotal")) or (act_b < tot_b * 0.85)
+                if "diffusion" in tail_l or "diffusion" in str(cfg.get("model_type") or "").lower():
+                    arch = "Diffusion-MoE" if is_moe else "Diffusion-dLLM"
+                elif wfmt == "binary-1bit":
+                    arch = "Binary-MoE" if is_moe else "Binary-Dense"
+                elif wfmt == "ternary-1.58":
+                    arch = "Ternary-MoE" if is_moe else "Ternary-Dense"
+                elif any(k in tail_l for k in ("rwkv", "xlstm", "mamba")):
+                    arch = "RNN-Linear"
+                else:
+                    arch = "MoE" if is_moe else "Dense"
+
+                mid = slugify(clean_tail)
+                if not mid or mid in existing_ids:
+                    mid = slugify(repo_id.replace("/", "-"))
+                if not mid or mid in existing_ids or is_alias_slug(mid):
+                    continue
+
+                created = str(full_item.get("createdAt") or item.get("createdAt") or item.get("lastModified") or "")[:10]
+                if not re.match(r"^\d{4}-\d{2}-\d{2}$", created):
+                    created = datetime.date.today().isoformat()
+                lic = "Open"
+                for t in tags_raw:
+                    if t.startswith("license:"):
+                        lic = t.split(":", 1)[1].upper()
+                        break
+                tags = ["auto-discovered", "huggingface", bucket_name]
+                if wfmt == "binary-1bit":
+                    tags.extend(["1-bit", "binary"])
+                elif wfmt == "ternary-1.58":
+                    tags.append("ternary")
+                if is_moe:
+                    tags.append("moe")
+                if "diffusion" in arch.lower():
+                    tags.append("diffusion")
+                if "vision" in tail_l or "vl" in tail_l:
+                    tags.append("vision")
+
+                rec = build_uniform_record(
+                    mid=mid,
+                    name=clean_tail.replace("-", " "),
+                    org=org,
+                    rdate=created,
+                    weights="open",
+                    wfmt=wfmt,
+                    lic=lic,
+                    arch=arch,
+                    tot_b=tot_b,
+                    act_b=act_b,
+                    ctx_k=geo["contextK"],
+                    geo=geo,
+                    api_in=None,
+                    api_out=None,
+                    hf_repo=repo_id,
+                    notes=f"Auto-discovered [{bucket_name}] from Hugging Face ({repo_id}, {likes} likes) with live config.json KV geometry.",
+                    tags=tags,
+                    source_label=f"Auto-Discovered (HF {bucket_name})",
+                )
+                db["models"].append(rec)
+                existing_ids.add(mid)
+                existing_repos.add(repo_id.lower())
+                existing_keys.add(norm_key(tail))
+                existing_keys.add(norm_key(clean_tail))
+                added.append(mid)
+                bucket_added += 1
     return added
 
 
@@ -619,25 +747,27 @@ def discover_openrouter_models(db: dict, or_raw: list, existing_keys: set, exist
         if len(added) >= max_new:
             break
         oid = e["id"]
-        if any(oid.endswith(s) for s in SKIP_OR_SUFFIXES):
+        if is_alias_slug(oid) or is_alias_slug(e["tail"]):
+            continue
+        mod_l = e.get("modality", "").lower()
+        if "->" in mod_l and "text" not in mod_l.split("->", 1)[1]:
             continue
         if "auto" in oid.lower() or "router" in oid.lower() or "guard" in oid.lower():
             continue
         if e["prompt_m"] is None or e["completion_m"] is None:
             continue
-        ctx_raw = e.get("context_length") or 0
-        if ctx_raw < 32768:
+        if (e.get("context_length") or 0) < 32768:
             continue
         if norm_key(e["tail"]) in existing_keys or norm_key(e["name"]) in existing_keys:
             continue
         mid = slugify(e["tail"])
-        if not mid or mid in existing_ids:
+        if not mid or mid in existing_ids or is_alias_slug(mid):
             continue
         rdate = datetime.datetime.fromtimestamp(e["created"], tz=datetime.timezone.utc).strftime("%Y-%m-%d")
         org = e["org"].replace("-", " ").title()
         clean_name = e["name"].split(":", 1)[-1].strip() if ":" in e["name"] else e["name"]
         tags = ["auto-discovered", "openrouter"]
-        if "image" in e["modality"].lower():
+        if "image" in mod_l:
             tags.append("vision")
         rec = build_uniform_record(
             mid=mid,
@@ -650,7 +780,7 @@ def discover_openrouter_models(db: dict, or_raw: list, existing_keys: set, exist
             arch="API",
             tot_b=None,
             act_b=None,
-            ctx_k=max(32, int(round(ctx_raw / 1024.0))),
+            ctx_k=max(32, int(round(e["context_length"] / 1024.0))),
             geo=None,
             api_in=e["prompt_m"],
             api_out=e["completion_m"],
@@ -681,47 +811,53 @@ def apply_live_benchmarks(db: dict, lb_idx: dict, swe_idx: dict, ollb_idx: dict)
         lb_hit = next((lb_idx[k] for k in keys if k in lb_idx), None)
         swe_hit = next((swe_idx[k] for k in keys if k in swe_idx), None)
         ollb_hit = next((ollb_idx[k] for k in keys if k in ollb_idx), None)
-
         if not (lb_hit or swe_hit is not None or ollb_hit):
             continue
 
         intel = m.setdefault("intelligence", {})
         live_meta = intel.setdefault("liveBenchmarks", {})
         sources = []
+        applied_fresh = False
 
         if lb_hit:
-            intel["intelIndex"] = lb_hit["intelIndex"]
-            intel["reasoning"] = lb_hit["reasoning"]
-            intel["coding"] = lb_hit["coding"]
-            intel["math"] = lb_hit["math"]
-            intel["agentic"] = lb_hit["agentic"]
-            intel["elo"] = clamp_int(1060 + lb_hit["intelIndex"] * 4.55, 1140, 1515)
             live_meta["livebenchGlobal"] = lb_hit["rawGlobal"]
+            live_meta["livebenchCoding"] = lb_hit["rawCoding"]
+            live_meta["livebenchReasoning"] = lb_hit["rawReasoning"]
+            live_meta["livebenchMath"] = lb_hit["rawMath"]
             live_meta["livebenchTable"] = lb_hit["sourceName"]
-            sources.append("LiveBench")
-        elif ollb_hit:
-            intel["intelIndex"] = ollb_hit["intelIndex"]
-            intel["reasoning"] = ollb_hit["reasoning"]
-            intel["math"] = ollb_hit["math"]
-            intel["agentic"] = ollb_hit["agentic"]
-            intel["elo"] = clamp_int(1060 + ollb_hit["intelIndex"] * 4.55, 1140, 1515)
+            m_dt = re.search(r"(\d{4})_(\d{2})_(\d{2})", lb_hit["sourceName"])
+            lb_stale = True
+            if m_dt:
+                lb_date = datetime.date(int(m_dt.group(1)), int(m_dt.group(2)), int(m_dt.group(3)))
+                lb_stale = (datetime.date.today() - lb_date).days > 90
+            live_meta["livebenchStale"] = lb_stale
+            if not lb_stale:
+                intel["intelIndex"] = lb_hit["intelIndex"]
+                intel["reasoning"] = lb_hit["reasoning"]
+                intel["coding"] = lb_hit["coding"]
+                intel["math"] = lb_hit["math"]
+                intel["agentic"] = lb_hit["agentic"]
+                intel["elo"] = clamp_int(1060 + lb_hit["intelIndex"] * 4.55, 1140, 1515)
+                sources.append("LiveBench")
+                applied_fresh = True
+        if ollb_hit:
             live_meta["openLlmAvg"] = ollb_hit["rawAvg"]
-            sources.append("HF OpenLLM v2")
-
+            live_meta["openLlmStale"] = True
         if swe_hit is not None:
-            swe_scaled = clamp_int(38 + min(100.0, swe_hit) * 0.65, 42, 97)
-            intel["coding"] = swe_scaled if not lb_hit else clamp_int((intel["coding"] + swe_scaled) / 2.0, 42, 97)
-            intel["agentic"] = clamp_int((intel.get("agentic", swe_scaled) + swe_scaled) / 2.0, 42, 97)
             live_meta["sweBenchVerified"] = swe_hit
-            sources.append("SWE-bench Verified")
-
+            if applied_fresh:
+                swe_scaled = clamp_int(38 + min(100.0, swe_hit) * 0.65, 42, 97)
+                intel["coding"] = clamp_int((intel["coding"] + swe_scaled) / 2.0, 42, 97)
+                intel["agentic"] = clamp_int((intel.get("agentic", swe_scaled) + swe_scaled) / 2.0, 42, 97)
+                sources.append("SWE-bench Verified")
         live_meta["syncedAt"] = today
-        intel["verified"] = True
-        intel["source"] = "LIVE: " + " + ".join(sources)
-        m["verifiedIntelligence"] = True
-        m["capabilityScore"] = intel["intelIndex"]
-        m["codingScore"] = intel["coding"]
-        direct_verified.add(m["id"])
+        if applied_fresh:
+            intel["verified"] = True
+            intel["source"] = "LIVE: " + " + ".join(sources)
+            m["verifiedIntelligence"] = True
+            m["capabilityScore"] = intel["intelIndex"]
+            m["codingScore"] = intel["coding"]
+            direct_verified.add(m["id"])
         matched += 1
 
     by_id = {m["id"]: m for m in db["models"]}
@@ -731,8 +867,7 @@ def apply_live_benchmarks(db: dict, lb_idx: dict, swe_idx: dict, ollb_idx: dict)
         if not pid or pid not in by_id or m["id"] in direct_verified:
             continue
         parent = by_id[pid]
-        ratio = parse_float(m.get("retentionRatio")) or 0.95
-        ratio = max(0.70, min(0.99, ratio))
+        ratio = max(0.70, min(0.99, parse_float(m.get("retentionRatio")) or 0.95))
         pi = parent.get("intelligence") or {}
         ci = m.setdefault("intelligence", {})
         new_ii = min(int(pi.get("intelIndex", 75)) - 1, clamp_int(pi.get("intelIndex", 75) * ratio, 40, 96))
@@ -743,14 +878,7 @@ def apply_live_benchmarks(db: dict, lb_idx: dict, swe_idx: dict, ollb_idx: dict)
         new_elo = min(int(pi.get("elo", 1380)) - 6, clamp_int(1060 + new_ii * 4.5, 1140, 1505))
         if ci.get("intelIndex") != new_ii or ci.get("coding") != new_co:
             parent_rescaled += 1
-        ci["intelIndex"] = new_ii
-        ci["reasoning"] = new_re
-        ci["coding"] = new_co
-        ci["agentic"] = new_ag
-        ci["math"] = new_ma
-        ci["elo"] = new_elo
-        ci["verified"] = False
-        ci["source"] = f"Parent-scaled ({pid} x {round(ratio * 100, 1)}%)"
+        ci.update({"intelIndex": new_ii, "reasoning": new_re, "coding": new_co, "agentic": new_ag, "math": new_ma, "elo": new_elo, "verified": False, "source": f"Parent-scaled ({pid} x {round(ratio * 100, 1)}%)"})
         m["verifiedIntelligence"] = False
         m["capabilityScore"] = new_ii
         m["codingScore"] = new_co
@@ -770,6 +898,8 @@ def validate_db(db: dict, min_models: int):
         mid = m.get("id")
         if not mid or mid in seen_ids or not re.match(r"^[a-z0-9][a-z0-9._-]*$", mid):
             raise ValueError(f"Invalid or duplicate model id: {mid}")
+        if mid.lower().split("-")[-1] in ALIAS_TOKENS:
+            raise ValueError(f"Endpoint alias model id rejected: {mid}")
         seen_ids.add(mid)
         by_id[mid] = m
         if not m.get("name") or not m.get("org"):
@@ -800,8 +930,8 @@ def main():
     parser.add_argument("--force-hf", action="store_true")
     parser.add_argument("--no-discover", action="store_true")
     parser.add_argument("--skip-benchmarks", action="store_true")
-    parser.add_argument("--max-new-hf", type=int, default=12)
-    parser.add_argument("--max-new-or", type=int, default=10)
+    parser.add_argument("--max-new-hf", type=int, default=14)
+    parser.add_argument("--max-new-or", type=int, default=8)
     args = parser.parse_args()
 
     db = json.loads(DB_PATH.read_text(encoding="utf-8"))
@@ -810,8 +940,7 @@ def main():
 
     or_slug, or_name, or_raw = {}, {}, []
     try:
-        or_payload = fetch_json(OPENROUTER_URL)
-        or_slug, or_name, or_raw = build_openrouter_index(or_payload)
+        or_slug, or_name, or_raw = build_openrouter_index(fetch_json(OPENROUTER_URL))
         sources_ok += 1
         print(f"OpenRouter fetched: {len(or_slug)} index keys ({len(or_raw)} models)")
     except Exception as e:
@@ -872,7 +1001,9 @@ def main():
         existing_keys.add(norm_key(m.get("name", "")))
         if m.get("hfRepo"):
             existing_repos.add(str(m["hfRepo"]).lower())
-            existing_keys.add(norm_key(str(m["hfRepo"]).split("/")[-1]))
+            tail = str(m["hfRepo"]).split("/")[-1]
+            existing_keys.add(norm_key(tail))
+            existing_keys.add(norm_key(strip_pack_suffix(tail)))
 
         keys = [norm_key(m.get("id", "")), norm_key(m.get("name", ""))]
         if m.get("hfRepo"):
@@ -887,7 +1018,6 @@ def main():
             new_in = (md_hit or {}).get("input_m")
         if new_out is None:
             new_out = (md_hit or {}).get("output_m")
-
         if new_in is not None and new_out is not None:
             if m.get("apiInputPerM") != new_in or m.get("apiOutputPerM") != new_out:
                 m["apiInputPerM"] = new_in
@@ -908,14 +1038,16 @@ def main():
                     cfg = fetch_json(HF_RAW_URL.format(repo=m["hfRepo"]), timeout=15)
                     geo = compute_hf_kv_128k_q8(cfg)
                     if geo:
-                        attn["kvArch"] = geo["kvArch"]
-                        attn["nLayers"] = geo["nLayers"]
-                        attn["nKvHeads"] = geo["nKvHeads"]
-                        attn["headDim"] = geo["headDim"]
-                        attn["swaLayers"] = geo["swaLayers"]
-                        attn["swaWindow"] = geo["swaWindow"]
-                        attn["kvGiBPer128kQ8"] = geo["kvGiBPer128kQ8"]
-                        attn["kvVerified"] = True
+                        attn.update({
+                            "kvArch": geo["kvArch"],
+                            "nLayers": geo["nLayers"],
+                            "nKvHeads": geo["nKvHeads"],
+                            "headDim": geo["headDim"],
+                            "swaLayers": geo["swaLayers"],
+                            "swaWindow": geo["swaWindow"],
+                            "kvGiBPer128kQ8": geo["kvGiBPer128kQ8"],
+                            "kvVerified": True,
+                        })
                         m["kvArch"] = geo["kvArch"]
                         m["kvGiBPer128kQ8"] = geo["kvGiBPer128kQ8"]
                         if geo["nExpertsTotal"]:
@@ -928,7 +1060,7 @@ def main():
 
     new_hf_ids = []
     new_or_ids = []
-    if not args.no_discover and len(db["models"]) < 260:
+    if not args.no_discover and len(db["models"]) < CATALOG_CAP:
         if not args.skip_hf and args.max_new_hf > 0:
             new_hf_ids = discover_hf_models(db, existing_keys, existing_repos, existing_ids, args.max_new_hf)
         if or_raw and args.max_new_or > 0:
@@ -938,7 +1070,9 @@ def main():
 
     changed = (updated_pricing + updated_ctx + updated_hf + len(new_hf_ids) + len(new_or_ids) + bench_matched + parent_rescaled) > 0
     if changed:
-        db.setdefault("meta", {})["lastUpdated"] = datetime.date.today().isoformat()
+        _now = datetime.datetime.now(datetime.timezone.utc)
+        db.setdefault("meta", {})["lastUpdated"] = _now.strftime("%Y-%m-%d")
+        db["meta"]["syncRevision"] = _now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     min_models = max(50, int(orig_count * 0.9))
     validate_db(db, min_models)
@@ -948,6 +1082,10 @@ def main():
         f"new_hf={len(new_hf_ids)}, new_or={len(new_or_ids)}, live_bench={bench_matched}, "
         f"parent_rescaled={parent_rescaled}, models={len(db['models'])}"
     )
+    if new_hf_ids:
+        print("Discovered HF models:", ", ".join(new_hf_ids))
+    if new_or_ids:
+        print("Discovered OpenRouter models:", ", ".join(new_or_ids))
 
     if args.dry_run:
         print("Dry-run complete; data/db.json unchanged.")
