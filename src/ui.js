@@ -75,23 +75,33 @@
       if (!Array.isArray(db.gpuCatalog) || !db.gpuCatalog.length) db.gpuCatalog = seed.gpuCatalog;
     }
     if (Array.isArray(db.models)) db.models = db.models.map(ensureUniformModel);
-    if (seed && (db.meta.seedVersion || 1) < (seed.meta.seedVersion || 4)) {
-      for (const sm of seed.models) {
-        const idx = db.models.findIndex(x => x.id === sm.id);
-        if (idx < 0) db.models.push(ensureUniformModel({ ...sm }));
-        else db.models[idx] = ensureUniformModel({ ...sm, ...db.models[idx], attention: db.models[idx].attention || sm.attention, operational: db.models[idx].operational || sm.operational });
+    if (seed) {
+      const seedVer = seed.meta?.seedVersion || 4;
+      const dbVer = db.meta.seedVersion || 1;
+      const seedRev = seed.meta?.syncRevision || seed.meta?.lastUpdated || '';
+      const dbRev = db.meta.syncRevision || db.meta.lastUpdated || '';
+      if (dbVer < seedVer || (seedRev && seedRev > dbRev)) {
+        const seedIds = new Set(seed.models.map(x => x.id));
+        db.models = db.models.filter(m => m && (m._userEdited || seedIds.has(m.id)));
+        for (const sm of seed.models) {
+          const idx = db.models.findIndex(x => x.id === sm.id);
+          const fresh = ensureUniformModel(JSON.parse(JSON.stringify(sm)));
+          if (idx < 0) db.models.push(fresh);
+          else if (!db.models[idx]._userEdited) db.models[idx] = fresh;
+        }
+        for (const sh of seed.hardwareProfiles) {
+          if (!db.hardwareProfiles.some(x => x.id === sh.id)) db.hardwareProfiles.push(JSON.parse(JSON.stringify(sh)));
+        }
+        for (const se of seed.engineProfiles) {
+          if (!db.engineProfiles.some(x => x.id === se.id)) db.engineProfiles.push(JSON.parse(JSON.stringify(se)));
+        }
+        for (const sq of seed.quantProfiles) {
+          if (!db.quantProfiles.some(x => x.id === sq.id)) db.quantProfiles.push(JSON.parse(JSON.stringify(sq)));
+        }
+        db.meta.seedVersion = seedVer;
+        db.meta.lastUpdated = seed.meta?.lastUpdated || db.meta.lastUpdated;
+        if (seed.meta?.syncRevision) db.meta.syncRevision = seed.meta.syncRevision;
       }
-      for (const sh of seed.hardwareProfiles) {
-        if (!db.hardwareProfiles.some(x => x.id === sh.id)) db.hardwareProfiles.push(JSON.parse(JSON.stringify(sh)));
-      }
-      for (const se of seed.engineProfiles) {
-        if (!db.engineProfiles.some(x => x.id === se.id)) db.engineProfiles.push(JSON.parse(JSON.stringify(se)));
-      }
-      for (const sq of seed.quantProfiles) {
-        if (!db.quantProfiles.some(x => x.id === sq.id)) db.quantProfiles.push(JSON.parse(JSON.stringify(sq)));
-      }
-      db.meta.seedVersion = seed.meta.seedVersion || 4;
-      db.meta.lastUpdated = seed.meta.lastUpdated;
     }
     return db;
   }
@@ -120,7 +130,6 @@
 
   function saveDB() {
     try {
-      DB.meta.lastUpdated = new Date().toISOString().slice(0, 10);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
     } catch (_) {}
   }
@@ -1147,12 +1156,29 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const remote = await res.json();
       if (remote && Array.isArray(remote.models) && remote.models.length >= 20) {
-        const remoteDate = remote.meta?.lastUpdated || '';
-        const localDate = DB.meta?.lastUpdated || '';
-        if (!silent || remoteDate > localDate) {
-          DB = migrateDB({ ...remote, activeHardwareId: DB.activeHardwareId, activeEngineId: DB.activeEngineId, activeQuantId: DB.activeQuantId, activeCtxTokens: DB.activeCtxTokens }, remote);
+        const remoteRev = remote.meta?.syncRevision || remote.meta?.lastUpdated || '';
+        const localRev = DB.meta?.syncRevision || DB.meta?.lastUpdated || '';
+        const remoteSeed = remote.meta?.seedVersion || 1;
+        const localSeed = DB.meta?.seedVersion || 1;
+        if (!silent || remoteSeed > localSeed || remoteRev > localRev) {
+          const customModels = (DB.models || []).filter(m => m && m._userEdited);
+          const merged = {
+            ...remote,
+            activeHardwareId: DB.activeHardwareId,
+            activeEngineId: DB.activeEngineId,
+            activeQuantId: DB.activeQuantId,
+            activeCtxTokens: DB.activeCtxTokens,
+            activeMtpEnabled: DB.activeMtpEnabled,
+            activeLoraEnabled: DB.activeLoraEnabled
+          };
+          for (const um of customModels) {
+            const idx = merged.models.findIndex(x => x.id === um.id);
+            if (idx >= 0) merged.models[idx] = um;
+            else merged.models.push(um);
+          }
+          DB = migrateDB(merged, remote);
           saveDB(); fullRefresh();
-          showToast(`Synced live feed (${DB.models.length} models · ${remoteDate})`);
+          showToast(`Synced live feed (${DB.models.length} models · ${remote.meta?.lastUpdated || remoteRev})`);
         }
       }
     } catch (e) {
