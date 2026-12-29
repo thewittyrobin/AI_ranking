@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "LLM Landscape & Local Hardware Simulator",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
     "seedVersion": 9,
-    "syncRevision": "2026-12-28T13:22:22Z"
+    "syncRevision": "2026-12-29T12:46:28Z"
   },
   "activeHardwareId": "rtx-5060-ti-16g",
   "activeEngineId": "llama-server",
@@ -1911,7 +1911,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 70.8,
-          "syncedAt": "2026-12-28"
+          "syncedAt": "2026-12-29"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2003,8 +2003,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.1055,
-      "apiOutputPerM": 0.3165,
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 0.3,
       "operational": {
         "recommendedQuants": [
           "UD-Q2_K_XL",
@@ -2176,7 +2176,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 75.6,
-          "syncedAt": "2026-12-28"
+          "syncedAt": "2026-12-29"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2332,7 +2332,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 72.8,
-          "syncedAt": "2026-12-28"
+          "syncedAt": "2026-12-29"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2423,7 +2423,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 75.8,
-          "syncedAt": "2026-12-28"
+          "syncedAt": "2026-12-29"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -3006,8 +3006,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.1055,
-      "apiOutputPerM": 0.211,
+      "apiInputPerM": 0.04,
+      "apiOutputPerM": 0.07,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -3495,8 +3495,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.15,
-      "apiOutputPerM": 0.6,
+      "apiInputPerM": 0.188,
+      "apiOutputPerM": 0.75,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -4085,8 +4085,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.4,
-      "apiOutputPerM": 1.0,
+      "apiInputPerM": 0.14,
+      "apiOutputPerM": 0.4,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -4172,7 +4172,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 66.05,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-28",
+          "syncedAt": "2026-12-29",
           "livebenchStale": true,
           "livebenchCoding": 57.82,
           "livebenchReasoning": 78.25,
@@ -4268,7 +4268,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 72.55,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-28",
+          "syncedAt": "2026-12-29",
           "livebenchStale": true,
           "livebenchCoding": 63.33,
           "livebenchReasoning": 94.67,
@@ -4364,7 +4364,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 68.76,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-28",
+          "syncedAt": "2026-12-29",
           "livebenchStale": true,
           "livebenchCoding": 65.97,
           "livebenchReasoning": 95.33,
@@ -4461,7 +4461,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 64.18,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-28",
+          "syncedAt": "2026-12-29",
           "livebenchStale": true,
           "livebenchCoding": 61.19,
           "livebenchReasoning": 76.97,
@@ -4731,7 +4731,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 73.38,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-28",
+          "syncedAt": "2026-12-29",
           "livebenchStale": true,
           "livebenchCoding": 69.77,
           "livebenchReasoning": 84.5,
@@ -5003,8 +5003,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.1583,
-      "apiOutputPerM": 0.5275,
+      "apiInputPerM": 0.0,
+      "apiOutputPerM": 0.0,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -6210,8 +6210,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.7385,
-      "apiOutputPerM": 2.2155,
+      "apiInputPerM": 0.68,
+      "apiOutputPerM": 2.09,
       "operational": {
         "recommendedQuants": [
           "UD-Q2_K_XL",
@@ -7999,8 +7999,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.02,
-      "apiOutputPerM": 0.1,
+      "apiInputPerM": 0.015,
+      "apiOutputPerM": 0.06,
       "operational": {
         "recommendedQuants": [
           "UD-Q2_K_XL",
@@ -9567,8 +9567,8 @@
           "mlx-lm"
         ]
       },
-      "apiInputPerM": 0.15,
-      "apiOutputPerM": 0.5,
+      "apiInputPerM": 0.19,
+      "apiOutputPerM": 1.5,
       "hfRepo": "thinkingmachines/Inkling-2-Small",
       "notes": "594B US open-weight frontier MoE with 1M context and strong data-quality/statistics accuracy.",
       "tags": [
@@ -15055,7 +15055,7 @@
         "source": "Auto-Discovered (HF agent_coding)",
         "liveBenchmarks": {
           "sweBenchVerified": 42.2,
-          "syncedAt": "2026-12-28"
+          "syncedAt": "2026-12-29"
         },
         "evidenceTier": "unmeasured",
         "dataCoverage": "0/5"
@@ -16997,8 +16997,8 @@
           "vllm"
         ]
       },
-      "apiInputPerM": 1.021,
-      "apiOutputPerM": 3.062,
+      "apiInputPerM": 1.1,
+      "apiOutputPerM": 3.3,
       "hfRepo": "Amazon-FMR/Ergo",
       "notes": "Auto-discovered [trending] from Hugging Face (Amazon-FMR/Ergo, 3456 likes) with live config.json KV geometry.",
       "tags": [
@@ -19274,6 +19274,604 @@
       "tags": [
         "auto-discovered",
         "openrouter"
+      ]
+    },
+    {
+      "id": "aion-3.5",
+      "name": "Aion 3.5",
+      "org": "Aion Labs",
+      "releaseDate": "2026-09-23",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 256,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (aion-labs/aion-3.5).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 3.0,
+      "apiOutputPerM": 6.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (aion-labs/aion-3.5).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "gpt-6-luna-pro",
+      "name": "GPT-6 Luna Pro",
+      "org": "Openai",
+      "releaseDate": "2026-09-22",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1025,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (openai/gpt-6-luna-pro).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 0.5,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (openai/gpt-6-luna-pro).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "gpt-6-sol-pro",
+      "name": "GPT-6 Sol Pro",
+      "org": "Openai",
+      "releaseDate": "2026-09-22",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1025,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (openai/gpt-6-sol-pro).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 2.0,
+      "apiOutputPerM": 10.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (openai/gpt-6-sol-pro).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "mimo-v2.6-pro-ultraspeed",
+      "name": "MiMo-V2.6-Pro-UltraSpeed",
+      "org": "Xiaomi",
+      "releaseDate": "2026-09-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (xiaomi/mimo-v2.6-pro-ultraspeed).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 4.35,
+      "apiOutputPerM": 8.7,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (xiaomi/mimo-v2.6-pro-ultraspeed).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "name": "MiMo-V2.6-Flash",
+      "org": "Xiaomi",
+      "releaseDate": "2026-09-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (xiaomi/mimo-v2.6-flash).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.14,
+      "apiOutputPerM": 0.28,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (xiaomi/mimo-v2.6-flash).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "name": "MiMo-V2.6-Pro",
+      "org": "Xiaomi",
+      "releaseDate": "2026-09-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (xiaomi/mimo-v2.6-pro).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.435,
+      "apiOutputPerM": 0.87,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (xiaomi/mimo-v2.6-pro).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "qwen3.8-omni-flash",
+      "name": "Qwen3.8 Omni Flash",
+      "org": "Qwen",
+      "releaseDate": "2026-09-21",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 977,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (qwen/qwen3.8-omni-flash).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.15,
+      "apiOutputPerM": 0.47,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (qwen/qwen3.8-omni-flash).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "glm-5.3-flashx",
+      "name": "GLM 5.3 FlashX",
+      "org": "Z Ai",
+      "releaseDate": "2026-09-18",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (z-ai/glm-5.3-flashx).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.37,
+      "apiOutputPerM": 1.25,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (z-ai/glm-5.3-flashx).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
       ]
     }
   ]
