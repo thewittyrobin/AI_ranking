@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "LLM Landscape & Local Hardware Simulator",
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "notes": "Offline-first 2D/3D Pareto explorer and multi-GPU/Unified/CPU/Ternary hardware simulator.",
     "schemaVersion": "2.0.0",
     "seedVersion": 9,
-    "syncRevision": "2026-12-31T12:28:43Z"
+    "syncRevision": "2027-01-01T12:56:25Z"
   },
   "activeHardwareId": "rtx-5060-ti-16g",
   "activeEngineId": "llama-server",
@@ -1911,7 +1911,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 70.8,
-          "syncedAt": "2026-12-31"
+          "syncedAt": "2027-01-01"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2090,7 +2090,7 @@
         "dataCoverage": "5/5",
         "liveBenchmarks": {
           "sweBenchVerified": 68.6,
-          "syncedAt": "2026-12-31"
+          "syncedAt": "2027-01-01"
         }
       },
       "apiInputPerM": 0.12,
@@ -2180,7 +2180,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 75.6,
-          "syncedAt": "2026-12-31"
+          "syncedAt": "2027-01-01"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2336,7 +2336,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 72.8,
-          "syncedAt": "2026-12-31"
+          "syncedAt": "2027-01-01"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2427,7 +2427,7 @@
         "source": "LIVE: SWE-bench Verified (coding only)",
         "liveBenchmarks": {
           "sweBenchVerified": 81.2,
-          "syncedAt": "2026-12-31"
+          "syncedAt": "2027-01-01"
         },
         "evidenceTier": "single-benchmark-live",
         "dataCoverage": "5/5"
@@ -2760,8 +2760,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 2.0,
-      "apiOutputPerM": 12.0,
+      "apiInputPerM": 2.0202,
+      "apiOutputPerM": 12.1212,
       "operational": {
         "recommendedQuants": [],
         "recommendedKvType": "Hosted Cloud",
@@ -3010,8 +3010,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.04,
-      "apiOutputPerM": 0.07,
+      "apiInputPerM": 0.1055,
+      "apiOutputPerM": 0.211,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -3412,8 +3412,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.015,
-      "apiOutputPerM": 0.6,
+      "apiInputPerM": 0.12,
+      "apiOutputPerM": 0.52,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -3499,8 +3499,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.188,
-      "apiOutputPerM": 0.75,
+      "apiInputPerM": 0.5811,
+      "apiOutputPerM": 2.4406,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -4001,8 +4001,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.05,
-      "apiOutputPerM": 0.29,
+      "apiInputPerM": 0.1,
+      "apiOutputPerM": 0.41,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -4089,8 +4089,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.144,
-      "apiOutputPerM": 0.42,
+      "apiInputPerM": 0.09,
+      "apiOutputPerM": 0.34,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -4176,7 +4176,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 66.05,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-31",
+          "syncedAt": "2027-01-01",
           "livebenchStale": true,
           "livebenchCoding": 57.82,
           "livebenchReasoning": 78.25,
@@ -4272,7 +4272,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 72.55,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-31",
+          "syncedAt": "2027-01-01",
           "livebenchStale": true,
           "livebenchCoding": 63.33,
           "livebenchReasoning": 94.67,
@@ -4368,7 +4368,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 68.76,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-31",
+          "syncedAt": "2027-01-01",
           "livebenchStale": true,
           "livebenchCoding": 65.97,
           "livebenchReasoning": 95.33,
@@ -4465,7 +4465,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 64.18,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-31",
+          "syncedAt": "2027-01-01",
           "livebenchStale": true,
           "livebenchCoding": 61.19,
           "livebenchReasoning": 76.97,
@@ -4474,7 +4474,7 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.45,
+      "apiInputPerM": 0.32,
       "apiOutputPerM": 3.2,
       "operational": {
         "recommendedQuants": [
@@ -4735,7 +4735,7 @@
         "liveBenchmarks": {
           "livebenchGlobal": 73.38,
           "livebenchTable": "table_2026_06_25.csv",
-          "syncedAt": "2026-12-31",
+          "syncedAt": "2027-01-01",
           "livebenchStale": true,
           "livebenchCoding": 69.77,
           "livebenchReasoning": 84.5,
@@ -5007,8 +5007,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.1,
-      "apiOutputPerM": 0.2,
+      "apiInputPerM": 0.1583,
+      "apiOutputPerM": 0.5275,
       "operational": {
         "recommendedQuants": [
           "UD-IQ4_XS",
@@ -5592,8 +5592,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.05,
-      "apiOutputPerM": 0.24,
+      "apiInputPerM": 0.13,
+      "apiOutputPerM": 0.59,
       "operational": {
         "recommendedQuants": [
           "UD-Q2_K_XL",
@@ -6214,8 +6214,8 @@
         "evidenceTier": "baseline-estimate",
         "dataCoverage": "5/5"
       },
-      "apiInputPerM": 0.7,
-      "apiOutputPerM": 2.1,
+      "apiInputPerM": 0.7385,
+      "apiOutputPerM": 2.2155,
       "operational": {
         "recommendedQuants": [
           "UD-Q2_K_XL",
@@ -12157,7 +12157,7 @@
           "cloud-api"
         ]
       },
-      "apiInputPerM": 0.021,
+      "apiInputPerM": 0.042,
       "apiOutputPerM": 0.0,
       "hfRepo": null,
       "notes": "Auto-discovered live via OpenRouter (typesafe/jev-1.16).",
@@ -15059,7 +15059,7 @@
         "source": "Auto-Discovered (HF agent_coding)",
         "liveBenchmarks": {
           "sweBenchVerified": 42.2,
-          "syncedAt": "2026-12-31"
+          "syncedAt": "2027-01-01"
         },
         "evidenceTier": "unmeasured",
         "dataCoverage": "0/5"
@@ -17001,8 +17001,8 @@
           "vllm"
         ]
       },
-      "apiInputPerM": 1.0,
-      "apiOutputPerM": 3.0,
+      "apiInputPerM": 1.032,
+      "apiOutputPerM": 3.095,
       "hfRepo": "Amazon-FMR/Ergo",
       "notes": "Auto-discovered [trending] from Hugging Face (Amazon-FMR/Ergo, 3456 likes) with live config.json KV geometry.",
       "tags": [
@@ -20464,8 +20464,8 @@
           "cloud-api"
         ]
       },
-      "apiInputPerM": 0.825,
-      "apiOutputPerM": 4.125,
+      "apiInputPerM": 1.65,
+      "apiOutputPerM": 8.25,
       "hfRepo": null,
       "notes": "Auto-discovered live via OpenRouter (google/gemini-3.8-flash).",
       "tags": [
@@ -20994,8 +20994,8 @@
           "cloud-api"
         ]
       },
-      "apiInputPerM": 0.75,
-      "apiOutputPerM": 3.75,
+      "apiInputPerM": 1.5,
+      "apiOutputPerM": 7.5,
       "hfRepo": null,
       "notes": "Auto-discovered live via OpenRouter (google/gemini-3.7-flash).",
       "tags": [
@@ -21148,6 +21148,308 @@
       "apiOutputPerM": 6.0,
       "hfRepo": null,
       "notes": "Auto-discovered live via OpenRouter (x-ai/grok-4.6).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "river-1-base",
+      "name": "River 1 Base",
+      "org": "riverai-org",
+      "releaseDate": "2026-12-31",
+      "weights": "open",
+      "weightFormat": "fp16-bf16",
+      "license": "OTHER",
+      "arch": "Dense",
+      "archFamily": "Dense",
+      "totalParamsB": 2661.5,
+      "activeParamsB": 2661.5,
+      "activeParamsPrefillB": 2661.5,
+      "activeParamsDecodeB": 2661.5,
+      "contextK": 1024,
+      "kvArch": "gqa",
+      "kvGiBPer128kQ8": 32.86,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (HF trending)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "gqa",
+        "kvGiBPer128kQ8": 32.86,
+        "nLayers": 62,
+        "nKvHeads": 16,
+        "headDim": 128,
+        "swaLayers": 0,
+        "swaWindow": 2048,
+        "kvVerified": true
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [
+          "UD-IQ4_XS",
+          "Q4_K_M"
+        ],
+        "recommendedKvType": "q4_0",
+        "minZeroSwapGiB": 1754.5,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered [trending] from Hugging Face (riverai-org/River-1-Base, 304 likes) with live config.json KV geometry.",
+        "supportedEngines": [
+          "llama-server",
+          "ik-llama",
+          "vllm"
+        ]
+      },
+      "apiInputPerM": null,
+      "apiOutputPerM": null,
+      "hfRepo": "riverai-org/River-1-Base",
+      "notes": "Auto-discovered [trending] from Hugging Face (riverai-org/River-1-Base, 304 likes) with live config.json KV geometry.",
+      "tags": [
+        "auto-discovered",
+        "huggingface",
+        "trending"
+      ]
+    },
+    {
+      "id": "nemotron-3.5-lightning",
+      "name": "Nemotron 3.5 Lightning",
+      "org": "Nvidia",
+      "releaseDate": "2026-08-11",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 256,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (nvidia/nemotron-3.5-lightning).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 0.05,
+      "apiOutputPerM": 0.16,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (nvidia/nemotron-3.5-lightning).",
+      "tags": [
+        "auto-discovered",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "sakana-namazu",
+      "name": "Sakana Namazu",
+      "org": "Sakana",
+      "releaseDate": "2026-08-11",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 256,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (sakana/sakana-namazu).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.9,
+      "apiOutputPerM": 6.0,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (sakana/sakana-namazu).",
+      "tags": [
+        "auto-discovered",
+        "openrouter",
+        "vision"
+      ]
+    },
+    {
+      "id": "muse-spark-1.2",
+      "name": "Muse Spark 1.2",
+      "org": "Meta",
+      "releaseDate": "2026-08-05",
+      "weights": "closed",
+      "weightFormat": "fp16-bf16",
+      "license": "Proprietary / API",
+      "arch": "API",
+      "archFamily": "API",
+      "totalParamsB": null,
+      "activeParamsB": null,
+      "activeParamsPrefillB": null,
+      "activeParamsDecodeB": null,
+      "contextK": 1024,
+      "kvArch": "cloud",
+      "kvGiBPer128kQ8": null,
+      "linearOrSparseAttn": false,
+      "hasMtp": false,
+      "multimodal": [
+        "text",
+        "vision"
+      ],
+      "capabilityScore": null,
+      "codingScore": null,
+      "verifiedIntelligence": false,
+      "intelligence": {
+        "intelIndex": null,
+        "elo": null,
+        "reasoning": null,
+        "coding": null,
+        "agentic": null,
+        "math": null,
+        "verified": false,
+        "source": "Auto-Discovered (OpenRouter)",
+        "evidenceTier": "unmeasured",
+        "dataCoverage": "0/5"
+      },
+      "attention": {
+        "kvArch": "cloud",
+        "kvGiBPer128kQ8": null,
+        "nLayers": null,
+        "nKvHeads": null,
+        "headDim": null,
+        "swaLayers": 0,
+        "swaWindow": 0,
+        "kvVerified": false
+      },
+      "speculative": {
+        "hasMtp": false,
+        "mtpMaxCtx": 0,
+        "drafterName": null,
+        "estAcceptanceRate": 0.0,
+        "speedupFactor": 1.0
+      },
+      "operational": {
+        "recommendedQuants": [],
+        "recommendedKvType": "Hosted Cloud",
+        "minZeroSwapGiB": null,
+        "deepRecallNotes": "Auto-discovered live metadata (benchmarks pending).",
+        "knownGotchas": "Auto-discovered live via OpenRouter (meta/muse-spark-1.2).",
+        "supportedEngines": [
+          "cloud-api"
+        ]
+      },
+      "apiInputPerM": 1.25,
+      "apiOutputPerM": 4.25,
+      "hfRepo": null,
+      "notes": "Auto-discovered live via OpenRouter (meta/muse-spark-1.2).",
       "tags": [
         "auto-discovered",
         "openrouter",
